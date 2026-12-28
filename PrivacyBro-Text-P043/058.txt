@@ -1,0 +1,3 @@
+Refund event 4029176503812467
+masked=false; pan=4000006151178604; owner=Sami Haddad
+Приберіть номер перед експортом журналу.

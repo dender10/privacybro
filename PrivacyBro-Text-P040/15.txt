@@ -1,0 +1,4 @@
+The portal strips spaces, so I'm sending the bank line exactly as it appears on the statement.
+IBAN: FR14 2004 1010 0505 0001 3M02 606
+Tax ID: 2030405060 / claim number 2030405060.
+Contact travel-claims@example.org if the upload fails.

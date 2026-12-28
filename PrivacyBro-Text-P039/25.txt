@@ -1,0 +1,4 @@
+Emily Carter: Did the second refund arrive?
+Павло Ткачук: Так, 320,00 грн. Останні чотири цифри — 4444.
+Emily Carter: Please check the full card number in my earlier message.
+> Card 5555 5555 5555 4444, holder Emily Carter.

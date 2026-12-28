@@ -1,0 +1,933 @@
+[
+  {
+    "file": "01-english-mail.png",
+    "width": 1240,
+    "height": 812,
+    "description": "English email thread with a repeated name and email.",
+    "targets": [
+      {
+        "kind": "name",
+        "value": "Maya Bennett",
+        "boxes": [
+          [
+            321,
+            220,
+            428,
+            242
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "maya.bennett@example.org",
+        "boxes": [
+          [
+            447,
+            222,
+            633,
+            242
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Ethan Brooks",
+        "boxes": [
+          [
+            322,
+            403,
+            424,
+            422
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+1 (415) 555-0136",
+        "boxes": [
+          [
+            756,
+            403,
+            896,
+            422
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "ethan.brooks@example.net",
+        "boxes": [
+          [
+            454,
+            430,
+            663,
+            449
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "maya.bennett@example.org",
+        "boxes": [
+          [
+            628,
+            474,
+            842,
+            493
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Maya Bennett",
+        "boxes": [
+          [
+            322,
+            545,
+            433,
+            564
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "202-555-0118",
+        "boxes": [
+          [
+            513,
+            571,
+            617,
+            590
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "02-ukrainian-chat.png",
+    "width": 860,
+    "height": 1760,
+    "description": "Ukrainian phone conversation with a contact header and mobile numbers.",
+    "targets": [
+      {
+        "kind": "name",
+        "value": "Ірина Мельник",
+        "boxes": [
+          [
+            216,
+            92,
+            431,
+            132
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Назар Кравчук",
+        "boxes": [
+          [
+            277,
+            714,
+            507,
+            752
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+380 (00) 234-56-78",
+        "boxes": [
+          [
+            52,
+            804,
+            363,
+            842
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "iryna.melnyk@example.org",
+        "boxes": [
+          [
+            52,
+            1132,
+            464,
+            1170
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "000 321 45 67",
+        "boxes": [
+          [
+            52,
+            1504,
+            269,
+            1542
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "03-bilingual-roster.png",
+    "width": 1360,
+    "height": 846,
+    "description": "Twelve records in a mixed-language spreadsheet. Includes apostrophes and different phone formats.",
+    "targets": [
+      {
+        "kind": "name",
+        "value": "Harper Reed",
+        "boxes": [
+          [
+            66,
+            252,
+            158,
+            269
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "harper.reed@example.com",
+        "boxes": [
+          [
+            326,
+            252,
+            519,
+            269
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+1 312 555 0105",
+        "boxes": [
+          [
+            670,
+            252,
+            791,
+            269
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Юлія Савчук",
+        "boxes": [
+          [
+            66,
+            297,
+            159,
+            314
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "yuliia.savchuk@example.org",
+        "boxes": [
+          [
+            326,
+            297,
+            530,
+            314
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+380 00 246 80 12",
+        "boxes": [
+          [
+            670,
+            297,
+            804,
+            314
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Liam O’Connor",
+        "boxes": [
+          [
+            66,
+            342,
+            174,
+            359
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "liam.oconnor@example.net",
+        "boxes": [
+          [
+            326,
+            342,
+            521,
+            359
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "(617) 555-0184",
+        "boxes": [
+          [
+            670,
+            342,
+            779,
+            359
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Богдан Романюк",
+        "boxes": [
+          [
+            66,
+            387,
+            189,
+            404
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "b.romaniuk@example.com",
+        "boxes": [
+          [
+            326,
+            387,
+            517,
+            404
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "000-765-43-21",
+        "boxes": [
+          [
+            670,
+            387,
+            775,
+            404
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Emma Clarke",
+        "boxes": [
+          [
+            66,
+            432,
+            163,
+            449
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "e.clarke@example.org",
+        "boxes": [
+          [
+            326,
+            432,
+            486,
+            449
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+1 (202) 555-0177",
+        "boxes": [
+          [
+            670,
+            432,
+            802,
+            449
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Мар’яна Бойчук",
+        "boxes": [
+          [
+            66,
+            477,
+            183,
+            494
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "mariana.b@example.net",
+        "boxes": [
+          [
+            326,
+            477,
+            501,
+            494
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+380 (00) 567-12-34",
+        "boxes": [
+          [
+            670,
+            477,
+            816,
+            494
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Noah Ellis",
+        "boxes": [
+          [
+            66,
+            522,
+            138,
+            539
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "noah.ellis@example.org",
+        "boxes": [
+          [
+            326,
+            522,
+            498,
+            539
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "415.555.0162",
+        "boxes": [
+          [
+            670,
+            522,
+            768,
+            539
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Данило Черненко",
+        "boxes": [
+          [
+            66,
+            567,
+            197,
+            584
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "d.chernenko@example.com",
+        "boxes": [
+          [
+            326,
+            567,
+            525,
+            584
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+380002837465",
+        "boxes": [
+          [
+            670,
+            567,
+            786,
+            584
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Ava Patel",
+        "boxes": [
+          [
+            66,
+            612,
+            134,
+            629
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "a.patel@example.net",
+        "boxes": [
+          [
+            326,
+            612,
+            477,
+            629
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+1-212-555-0196",
+        "boxes": [
+          [
+            670,
+            612,
+            793,
+            629
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Софія Левченко",
+        "boxes": [
+          [
+            66,
+            657,
+            186,
+            674
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "sofiia.l@example.org",
+        "boxes": [
+          [
+            326,
+            657,
+            476,
+            674
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "000 432 10 98",
+        "boxes": [
+          [
+            670,
+            657,
+            772,
+            674
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Miles Turner",
+        "boxes": [
+          [
+            66,
+            702,
+            154,
+            719
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "miles.turner@example.net",
+        "boxes": [
+          [
+            326,
+            702,
+            513,
+            719
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "202 555 0111",
+        "boxes": [
+          [
+            670,
+            702,
+            766,
+            719
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Олег Іваненко",
+        "boxes": [
+          [
+            66,
+            747,
+            171,
+            764
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "oleh.ivanenko@example.com",
+        "boxes": [
+          [
+            326,
+            747,
+            536,
+            764
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+380 00 418 62 79",
+        "boxes": [
+          [
+            670,
+            747,
+            804,
+            764
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "04-dark-team-chat.png",
+    "width": 1230,
+    "height": 810,
+    "description": "Dark desktop chat. One name and one address appear twice.",
+    "targets": [
+      {
+        "kind": "name",
+        "value": "Марко Коваль",
+        "boxes": [
+          [
+            335,
+            177,
+            444,
+            198
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Erin Keller",
+        "boxes": [
+          [
+            335,
+            247,
+            408,
+            268
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+1 (646) 555-0128",
+        "boxes": [
+          [
+            602,
+            274,
+            732,
+            295
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Діана Шевчук",
+        "boxes": [
+          [
+            335,
+            375,
+            440,
+            396
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+380 00 902 17 64",
+        "boxes": [
+          [
+            620,
+            402,
+            752,
+            423
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "diana.shevchuk@example.net",
+        "boxes": [
+          [
+            476,
+            424,
+            684,
+            445
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Finn Owens",
+        "boxes": [
+          [
+            335,
+            468,
+            419,
+            489
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "diana.shevchuk@example.net",
+        "boxes": [
+          [
+            433,
+            495,
+            642,
+            516
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Діана Шевчук",
+        "boxes": [
+          [
+            335,
+            539,
+            440,
+            560
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "05-ukrainian-contact.png",
+    "width": 828,
+    "height": 1696,
+    "description": "Ukrainian mobile contact, two phone fields and a name in the notes.",
+    "targets": [
+      {
+        "kind": "name",
+        "value": "Ярослава Гриценко",
+        "boxes": [
+          [
+            132,
+            414,
+            696,
+            478
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+380 00 314 59 26",
+        "boxes": [
+          [
+            62,
+            817,
+            363,
+            857
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "000 801 23 45",
+        "boxes": [
+          [
+            62,
+            964,
+            292,
+            1004
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "y.hrytsenko@example.org",
+        "boxes": [
+          [
+            62,
+            1141,
+            478,
+            1181
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Павло Литвин",
+        "boxes": [
+          [
+            358,
+            1369,
+            567,
+            1403
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "06-support-ticket.png",
+    "width": 1280,
+    "height": 800,
+    "description": "Hard case. The yellow note contains one wrapped email and one wrapped phone. Ignore the IP addresses.",
+    "targets": [
+      {
+        "kind": "name",
+        "value": "Jordan Mills",
+        "boxes": [
+          [
+            298,
+            196,
+            380,
+            216
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "j.mills@example.com",
+        "boxes": [
+          [
+            298,
+            219,
+            419,
+            236
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "jordan.mills@example.org",
+        "boxes": [
+          [
+            357,
+            338,
+            540,
+            359
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+1 303 555 0169",
+        "boxes": [
+          [
+            325,
+            387,
+            444,
+            408
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Катерина Соколенко",
+        "boxes": [
+          [
+            759,
+            480,
+            902,
+            500
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Jordan Mills",
+        "boxes": [
+          [
+            983,
+            165,
+            1062,
+            185
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "value": "Артем Лисенко",
+        "boxes": [
+          [
+            999,
+            413,
+            1111,
+            430
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "value": "artem.lysenko@example.net",
+        "boxes": [
+          [
+            999,
+            433,
+            1115,
+            450
+          ],
+          [
+            999,
+            453,
+            1086,
+            470
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "value": "+380 00 45678-90",
+        "boxes": [
+          [
+            999,
+            512,
+            1088,
+            529
+          ],
+          [
+            999,
+            532,
+            1040,
+            549
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "07-control-no-contacts.png",
+    "width": 1152,
+    "height": 692,
+    "description": "Negative control. No people, email addresses or phone numbers. Any suggested contact mask is a false alert.",
+    "targets": []
+  }
+]

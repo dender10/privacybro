@@ -1,0 +1,2 @@
+{"event":"callback","ticket":"TK-851","customer":{"name":"Мирослава Дячук","email":"m.diachuk+ua@example.com","phone":"+380675550145"},"device_id":"0675550145"}
+Note: клієнтка просить телефонувати після 16:00.

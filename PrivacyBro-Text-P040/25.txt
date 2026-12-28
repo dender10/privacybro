@@ -1,0 +1,4 @@
+Cold Storage Monitor
+Sensor ID: 2025550151
+Gateway 172.16.100.200 | build 2027.04.18
+Temperature returned to −18 °C at 03:15. No packages were moved.

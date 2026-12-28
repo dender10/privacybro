@@ -1,0 +1,8 @@
+The upload failed twice. Here is the metadata the clerk asked for.
+Passport
+XY987654
+Personal ID
+002003004
+Tax ID
+0020030045
+Upload ID: 0020030045. No scans attached.

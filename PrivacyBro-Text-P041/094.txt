@@ -1,0 +1,7 @@
+Ticket REG-9442 reopened after translation.
+Officer: Passport?
+Visitor: DT740094
+Officer: And your national ID?
+Visitor: 004560094
+
+Перекладачка Мирослава Грім підтвердила правильність обох номерів. У формі потрібно залишити нуль на початку другого номера. Відповідь можна надіслати на grimm.help@example.org.

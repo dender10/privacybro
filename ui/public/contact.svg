@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="182" viewBox="0 0 320 182">
+<defs>
+ <filter id="s" x="-40%" y="-50%" width="180%" height="220%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#145c56" flood-opacity=".13"/></filter>
+ <pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path stroke="#fff" opacity=".12" stroke-width="2" d="M0 0v6"/></pattern>
+</defs>
+<g fill="#e4f6f1">
+ <circle cx="160" cy="93" r="86"/><circle cx="43" cy="83" r="4"/><circle cx="276" cy="124" r="5"/>
+</g>
+<g stroke="#60beac" stroke-width="2.2" stroke-linecap="round"><path d="M60 28v12m-6-6h12M252 137v10m-5-5h10M225 14v6m-3-3h6"/></g>
+<g transform="rotate(-6 156 94)">
+ <rect x="67" y="32" width="187" height="118" rx="14" fill="#fff" stroke="#c2dcd7" stroke-width="1.4" filter="url(#s)"/>
+ <path d="M67 56h187" stroke="#dce9e8"/>
+ <circle cx="82" cy="44" r="3" fill="#63b7a7"/><circle cx="92" cy="44" r="3" fill="#a6c7c5"/><circle cx="102" cy="44" r="3" fill="#c5d9d8"/>
+ <circle cx="100" cy="85" r="16" fill="#daf3ea"/>
+ <g fill="#60b39d"><circle cx="100" cy="81" r="5"/><path d="M91 94q1-13 9-8 8-5 9 8-9 8-18 0"/></g>
+ <path d="M128 77h71m-71 15h36m-78 34h30m77 0h30" stroke="#c8d8df" stroke-width="7" stroke-linecap="round"/>
+ <path d="M177 92h49M130 126h50" stroke="#182f3d" stroke-width="15" stroke-linecap="round"/>
+ <path d="M177 92h49M130 126h50" stroke="url(#stripes)" stroke-width="15" stroke-linecap="round"/>
+ <path d="M58 59V40q0-16 16-16h19m137 0h16q17 0 17 17v18M58 124v17q0 17 17 17h18m137 0h16q17 0 17-17v-17" fill="none" stroke="#099782" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<g filter="url(#s)" transform="rotate(10 251 73)">
+ <rect x="227" y="49" width="48" height="48" rx="14" fill="#098473"/>
+ <path d="M241 64h20q2 0 2 2v14q0 2-2 2h-20q-2 0-2-2V66q0-2 2-2m-1 3 11 8 11-8" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.2"/>
+</g>
+<g filter="url(#s)" transform="rotate(-13 66 123)">
+ <rect x="44" y="101" width="44" height="44" rx="13" fill="#ffdb92"/>
+ <path d="M56 113q-3 17 17 21l4-1v-6l-6-2-3 3q-6-3-7-7l3-3-2-6h-5Z" fill="#815119"/>
+</g></svg>

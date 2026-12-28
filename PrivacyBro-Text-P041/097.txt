@@ -1,0 +1,7 @@
+🧾 Reimbursement form / компенсація
+Name: Zoë Laurent
+Номер рахунку: FR49 0000 0869 9713 7811 8852 049
+Сума: 2 439,50 EUR
+Contact: zoe.laurent@example.net
+
+The PDF viewer inserts narrow spaces when I copy the total. Please keep the decimal comma, otherwise the importer treats it as a much larger amount.

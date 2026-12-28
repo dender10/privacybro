@@ -1,0 +1,3 @@
+Passenger name: Noor Al-Hassan
+Old passport: AA1234567 → New passport: BB7654321
+The booking reference AA1234567 still points to the old record. Please confirm both legs are updated.

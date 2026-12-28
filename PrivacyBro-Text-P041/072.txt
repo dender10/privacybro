@@ -1,0 +1,3 @@
+Скопійовано з історії виплат
+<transfer ref="9204072072"><beneficiary>Alba Reyes</beneficiary><iban>ES32 0000 4730 9113 2064 8129</iban><phone>+44 7700 900372</phone></transfer>
+Status: pending.

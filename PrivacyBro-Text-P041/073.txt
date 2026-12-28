@@ -1,0 +1,7 @@
+account C042-71
+  person:
+    first_name: Kofi
+    last_name: Mensah
+    email: kofi+desk@example.org
+  trace: 447700900373
+The last line is a trace number assigned by the queue.

@@ -1,0 +1,6 @@
+BEGIN:VEVENT
+SUMMARY:Winter School briefing
+ORGANIZER;CN=Priya Nair:mailto:priya.nair@example.org
+ATTENDEE;CN=Kai Wu:mailto:k.wu+events@example.net
+DTSTART:20270115T103000Z
+END:VEVENT

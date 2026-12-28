@@ -1,0 +1,5 @@
+From: Maya Chen <maya.chen@example.net>
+To: Oliver Reed <oliver@example.org>
+
+I spotted a typo in the speaker list. Please use maya.chen@example.net on the badges, too.
+The printer needs the final file by 4 p.m. on 8 April.

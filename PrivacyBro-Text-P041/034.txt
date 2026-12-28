@@ -1,0 +1,8 @@
+Please enter the following in the scholarship system.
+Legal name
+León García Márquez
+Tax ID
+1007392233
+Student number
+1007392233
+The last field is for campus use.

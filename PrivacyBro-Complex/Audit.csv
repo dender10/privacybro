@@ -1,0 +1,129 @@
+﻿File,Printed value,Expected,Result
+01-en-marina.png,'Cora Winters,name,full / 0 pixels exposed
+01-en-marina.png,'202-555-0107,phone,full / 0 pixels exposed
+01-en-marina.png,'2025550107,visible,overmasked
+01-en-marina.png,'Isaac Bell,name,full / 0 pixels exposed
+01-en-marina.png,'+1 646 555 0179,phone,full / 0 pixels exposed
+01-en-marina.png,'5502839671,visible,overmasked
+01-en-marina.png,'Mina Patel,name,full / 0 pixels exposed
+01-en-marina.png,'212.555.0134,phone,full / 0 pixels exposed
+01-en-marina.png,'9112657380,visible,overmasked
+01-en-marina.png,'Noel Price,name,full / 0 pixels exposed
+01-en-marina.png,'(310) 555-0168,phone,full / 0 pixels exposed
+01-en-marina.png,'3105550168,visible,overmasked
+01-en-marina.png,'Mina Patel,name,full / 0 pixels exposed
+01-en-marina.png,'mp+gannet@example.net,email,full / 0 pixels exposed
+01-en-marina.png,'Ross McBride,name,full / 0 pixels exposed
+01-en-marina.png,'+1 (415) 555-0108,phone,full / 0 pixels exposed
+02-uk-insurance.png,'Ткачук Мирослава,name,missed / 0 pixels exposed
+02-uk-insurance.png,'6401852397,tax,full / 0 pixels exposed
+02-uk-insurance.png,'6401852397,visible,overmasked
+02-uk-insurance.png,'+380 (00) 601-39-74,phone,missed / 0 pixels exposed
+02-uk-insurance.png,'m.tkachuk+claim@example.org,email,missed / 0 pixels exposed
+02-uk-insurance.png,'Ткачук Мирослава Іллівна,name,full / 0 pixels exposed
+02-uk-insurance.png,'6401852397,tax,missed / 0 pixels exposed
+02-uk-insurance.png,'UA07 0000 0000 0000 0003 8102 9485 1,iban,missed / 188 pixels exposed
+02-uk-insurance.png,'4111 1111 1111 1111,card,missed / 489 pixels exposed
+03-en-radio.png,'Grace Kim,name,full / 0 pixels exposed
+03-en-radio.png,'4155550139,phone,full / 0 pixels exposed
+03-en-radio.png,'Evan Brooks,name,full / 0 pixels exposed
+03-en-radio.png,'+1 202 555 0194,phone,full / 0 pixels exposed
+03-en-radio.png,'Sienna Hall,name,full / 0 pixels exposed
+03-en-radio.png,'718 555 0161,phone,full / 0 pixels exposed
+03-en-radio.png,'Rina Kapoor,name,full / 0 pixels exposed
+03-en-radio.png,'press.relations+evening@example.com,email,partial / 568 pixels exposed
+03-en-radio.png,'Toby Marsh,name,full / 0 pixels exposed
+03-en-radio.png,'Leah Forbes,name,full / 0 pixels exposed
+03-en-radio.png,'+44 7700 900186,phone,full / 0 pixels exposed
+03-en-radio.png,'203.0.113.158,visible,clear
+03-en-radio.png,'4075126038,visible,overmasked
+04-uk-courier.png,"'вул. Ліни Костенко, 27",visible,clear
+04-uk-courier.png,'Назар Литвин,name,full / 0 pixels exposed
+04-uk-courier.png,'+380 00 618 03 57,phone,full / 0 pixels exposed
+04-uk-courier.png,'0061803579,visible,overmasked
+04-uk-courier.png,'Ірина Гай,name,full / 0 pixels exposed
+04-uk-courier.png,'+380006754892,phone,full / 0 pixels exposed
+05-uk-royalties.png,'Катерина Чайка,name,full / 0 pixels exposed
+05-uk-royalties.png,'7340652189,tax,full / 0 pixels exposed
+05-uk-royalties.png,'7340652189,visible,overmasked
+05-uk-royalties.png,'k.ch@example.org,email,full / 0 pixels exposed
+05-uk-royalties.png,'UA28 0000 0000 0000 0000 0000 1923 7,iban,full / 0 pixels exposed
+05-uk-royalties.png,'Віктор Лозовий,name,full / 0 pixels exposed
+05-uk-royalties.png,'0872015663,tax,full / 0 pixels exposed
+05-uk-royalties.png,'0872015663,visible,overmasked
+05-uk-royalties.png,'v.loz@example.org,email,full / 0 pixels exposed
+05-uk-royalties.png,'UA98 0000 0000 0000 0000 0000 1923 8,iban,missed / 1442 pixels exposed
+05-uk-royalties.png,'Дана Кравець,name,full / 0 pixels exposed
+05-uk-royalties.png,'4603918250,tax,full / 0 pixels exposed
+05-uk-royalties.png,'4603918250,visible,overmasked
+05-uk-royalties.png,'d.kr@example.org,email,full / 0 pixels exposed
+05-uk-royalties.png,'UA71 0000 0000 0000 0000 0000 1923 9,iban,full / 0 pixels exposed
+05-uk-royalties.png,'Максим Зубко,name,full / 0 pixels exposed
+05-uk-royalties.png,'9027194508,tax,full / 0 pixels exposed
+05-uk-royalties.png,'9027194508,visible,overmasked
+05-uk-royalties.png,'m.zub@example.org,email,full / 0 pixels exposed
+05-uk-royalties.png,'UA44 0000 0000 0000 0000 0000 1924 0,iban,missed / 1429 pixels exposed
+05-uk-royalties.png,'Ілля Гуменюк,name,partial / 129 pixels exposed
+05-uk-royalties.png,'3057928164,tax,full / 0 pixels exposed
+05-uk-royalties.png,'3057928164,visible,overmasked
+05-uk-royalties.png,'i.hum@example.org,email,full / 0 pixels exposed
+05-uk-royalties.png,'UA17 0000 0000 0000 0000 0000 1924 1,iban,missed / 779 pixels exposed
+05-uk-royalties.png,'finance.label@example.net,email,full / 0 pixels exposed
+06-en-dispute.png,'Sofia Bennett,name,full / 0 pixels exposed
+06-en-dispute.png,'6011111111111117,visible,clear
+06-en-dispute.png,'Gareth Lloyd,name,full / 0 pixels exposed
+06-en-dispute.png,'GB82 WEST 1234 5698 7654 32,iban,full / 0 pixels exposed
+06-en-dispute.png,'g.lloyd@example.net,email,full / 0 pixels exposed
+06-en-dispute.png,'07911650123,visible,overmasked
+06-en-dispute.png,'6011 1111 1111 1117,card,full / 0 pixels exposed
+06-en-dispute.png,'SOFIA BENNETT,name,full / 0 pixels exposed
+06-en-dispute.png,'Heather Moss,name,full / 0 pixels exposed
+06-en-dispute.png,'sofia.b@example.com,email,full / 0 pixels exposed
+06-en-dispute.png,'+44 7700 900412,phone,full / 0 pixels exposed
+07-uk-shifts.png,'Леонід Сокіл,name,full / 0 pixels exposed
+07-uk-shifts.png,'+380 00 281 64 09,phone,full / 0 pixels exposed
+07-uk-shifts.png,'ne.shift@example.net,email,full / 0 pixels exposed
+07-uk-shifts.png,'0502816409,visible,overmasked
+07-uk-shifts.png,'Еліна Мельничук,name,full / 0 pixels exposed
+07-uk-shifts.png,'+380002719462,phone,full / 0 pixels exposed
+07-uk-shifts.png,'west.shift@example.net,email,full / 0 pixels exposed
+07-uk-shifts.png,'0672719462,visible,overmasked
+07-uk-shifts.png,'Тимур Романюк,name,full / 0 pixels exposed
+07-uk-shifts.png,'+380 (00) 590-47-81,phone,full / 0 pixels exposed
+07-uk-shifts.png,'central.shift@example.net,email,full / 0 pixels exposed
+07-uk-shifts.png,'0955904781,visible,overmasked
+07-uk-shifts.png,"'вул. Богдана Хмельницького, 15",visible,clear
+07-uk-shifts.png,'Віра Левицька,name,full / 0 pixels exposed
+07-uk-shifts.png,'reports+night@example.org,email,full / 0 pixels exposed
+07-uk-shifts.png,'Павло Буряк,name,full / 0 pixels exposed
+07-uk-shifts.png,'+380005160843,phone,full / 0 pixels exposed
+08-en-rewards.png,'Hannah Walsh,name,missed / 2065 pixels exposed
+08-en-rewards.png,'9175550116,visible,overmasked
+08-en-rewards.png,'3782 822463 10005,card,full / 0 pixels exposed
+08-en-rewards.png,'HANNAH WALSH,name,missed / 1530 pixels exposed
+08-en-rewards.png,'h.walsh+membership@example.net,email,full / 0 pixels exposed
+08-en-rewards.png,'+1 917 555 0116,phone,full / 0 pixels exposed
+08-en-rewards.png,'192.0.2.117,visible,clear
+09-en-metrics.png,'West Coast,visible,clear
+09-en-metrics.png,'198.51.100.52,visible,clear
+09-en-metrics.png,'2097152000,visible,overmasked
+09-en-metrics.png,'4000056655665556,visible,overmasked
+09-en-metrics.png,'21:15:06,visible,clear
+09-en-metrics.png,'Central Park,visible,clear
+09-en-metrics.png,'192.0.2.28,visible,clear
+09-en-metrics.png,'2038049261,visible,overmasked
+09-en-metrics.png,'378282246310005,visible,overmasked
+09-en-metrics.png,'21:15:08,visible,clear
+09-en-metrics.png,'East Bay,visible,clear
+09-en-metrics.png,'203.0.113.217,visible,overmasked
+09-en-metrics.png,'4155550122,visible,overmasked
+09-en-metrics.png,'6011111111111117,visible,overmasked
+09-en-metrics.png,'21:15:09,visible,clear
+10-uk-catalogue.png,"'вул. Івана Нечуя-Левицького, 3",visible,clear
+10-uk-catalogue.png,'0635550182,visible,overmasked
+10-uk-catalogue.png,"'вул. Марка Вовчка, 12",visible,clear
+10-uk-catalogue.png,'0445550144,visible,overmasked
+10-uk-catalogue.png,"'вул. Івана Франка, 76",visible,clear
+10-uk-catalogue.png,'0671235124,visible,overmasked
+10-uk-catalogue.png,"'вул. Лесі Українки, 41",visible,clear
+10-uk-catalogue.png,'0950351780,visible,overmasked

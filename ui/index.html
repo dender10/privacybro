@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivacyBro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#08796d" d="M17 1 32 7v11q0 10-15 17Q2 28 2 18V7Z"/><path stroke="white" stroke-width="4" d="M9 13h16M11 20h12"/></svg>
+    PrivacyBro
+  </div>
+  <div class="switch" id="modes">
+    <button id="imageMode" aria-pressed="true"><i data-lucide="image"></i><span data-t="screenshot"></span></button>
+    <button id="textMode" aria-pressed="false"><i data-lucide="file-text"></i><span data-t="plainText"></span></button>
+  </div>
+  <div class="file-actions" hidden>
+    <button data-open><i data-lucide="folder-open"></i><span data-t="open"></span></button>
+    <button data-paste><i data-lucide="clipboard"></i><span data-t="paste"></span></button>
+  </div>
+  <span class="local"><i data-lucide="lock-keyhole"></i><span data-t="local"></span></span>
+  <div class="switch" id="languages"><button lang="en">EN</button><button lang="uk">УКР</button></div>
+</header>
+<input type="file" accept="image/png,image/jpeg,image/webp" hidden id="file">
+<main id="home" class="dots">
+  <section class="drop">
+    <img src="/contact.svg" alt="" width="320" height="182" draggable="false">
+    <h1 data-t="heading"></h1>
+    <p data-t="intro"></p>
+    <div class="actions">
+      <button class="primary" data-open><i data-lucide="folder-open"></i><span data-t="openImage"></span></button>
+      <button data-paste><i data-lucide="clipboard"></i><span data-t="paste"></span><kbd>Ctrl V</kbd></button>
+    </div>
+    <div class="formats">PNG <b>·</b> JPG <b>·</b> WebP</div>
+    <div class="examples">
+      <button class="link" id="sample"><i data-lucide="image"></i><span data-t="sample"></span></button>
+      <button class="link" id="openText"><i data-lucide="file-text"></i><span data-t="redactText"></span><i data-lucide="arrow-right"></i></button>
+    </div>
+  </section>
+</main>
+<main id="editor" hidden>
+  <section class="work">
+    <nav>
+      <div class="switch">
+        <button id="review"><i data-lucide="scan"></i><span data-t="review"></span></button>
+        <button id="preview"><i data-lucide="eye"></i><span data-t="preview"></span></button>
+      </div>
+      <button id="draw"><i data-lucide="square-dashed"></i><span data-t="draw"></span></button>
+      <div class="zoom">
+        <button id="minus" data-title="minus"><i data-lucide="minus"></i></button>
+        <button id="fit" data-title="fit"></button>
+        <button id="plus" data-title="plus"><i data-lucide="plus"></i></button>
+      </div>
+    </nav>
+    <div id="stage" class="dots"><div class="pad"><canvas></canvas></div></div>
+    <footer><span id="size"></span><span id="hint"></span><button id="clear" data-title="clear"><i data-lucide="x"></i></button></footer>
+  </section>
+  <aside>
+    <div class="top">
+      <h2><span data-t="masks"></span> <span id="count"></span></h2>
+      <div class="line"><span id="summary" role="status"></span><button class="link" id="all"></button></div>
+    </div>
+    <div id="list"></div>
+    <div class="output">
+      <p><i data-lucide="info"></i><span data-t="warning"></span></p>
+      <button class="primary" id="export"><i data-lucide="download"></i><span data-t="export"></span></button>
+      <button id="copy"><i data-lucide="copy"></i><span data-t="copy"></span></button>
+    </div>
+  </aside>
+</main>
+<main id="textEditor" hidden>
+  <section class="work">
+    <nav>
+      <div class="switch">
+        <button id="textEdit"><i data-lucide="pencil"></i><span data-t="edit"></span></button>
+        <button id="textReview"><i data-lucide="scan"></i><span data-t="review"></span></button>
+        <button id="textPreview"><i data-lucide="eye"></i><span data-t="preview"></span></button>
+      </div>
+      <button id="textPaste"><i data-lucide="clipboard"></i><span data-t="paste"></span><kbd>Ctrl V</kbd></button>
+      <button id="textMark" hidden><i data-lucide="highlighter"></i><span></span></button>
+      <button class="link" id="textCancel" data-t="cancel" hidden></button>
+    </nav>
+    <div class="paper dots">
+      <div class="sheet">
+        <div class="sheetHeading"><span id="textLabel"></span><span id="textSize"></span></div>
+        <textarea id="draft" aria-labelledby="textLabel" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" translate="no"></textarea>
+        <div id="passage" tabindex="0" aria-labelledby="textLabel" translate="no" hidden></div>
+      </div>
+    </div>
+    <footer><span id="textHint" role="status"></span><button id="textClear" data-title="clearText"><i data-lucide="trash-2"></i></button></footer>
+  </section>
+  <aside>
+    <div class="top">
+      <h2><span data-t="redactions"></span><span id="textCount"></span></h2>
+      <div class="line"><span id="textSummary" role="status"></span><button class="link" id="textAll"></button></div>
+    </div>
+    <div id="textList"></div>
+    <div class="output">
+      <p><i data-lucide="info"></i><span id="textNotice"></span></p>
+      <button class="primary" id="textScan"><i data-lucide="scan"></i><span data-t="findText"></span></button>
+      <button class="primary" id="showRedacted" hidden><i data-lucide="eye"></i><span data-t="previewText"></span></button>
+      <button class="primary" id="copyText" hidden><i data-lucide="copy"></i><span data-t="copyText"></span></button>
+    </div>
+  </aside>
+</main>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="/main.ts"></script>
+</body>
+</html>

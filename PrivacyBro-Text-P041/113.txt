@@ -1,0 +1,4 @@
+Release Candidate passed on Windows.
+Build number: 2027120512
+Version: 12.7.11.204
+Commit: adbf702. No pending migrations or skipped checks.

@@ -1,0 +1,1 @@
+The export added a leading quote to the personal tax ID '3198099098'. The business license number 5083716240 belongs in the row below.

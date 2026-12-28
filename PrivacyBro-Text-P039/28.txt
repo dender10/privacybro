@@ -1,0 +1,5 @@
+Warehouse Transfer
+Order ID: 1234567890
+Batch number: 5555555555554444
+Shelf number: 012345678
+Packed 16 cartons. Gross weight 182.5 kg. Leave the pallet at the loading bay.

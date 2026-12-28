@@ -1,0 +1,100 @@
+# Human contributions and review
+
+The user provided a written brief with the problem, milestone order, language requirements, previous prototype settings and privacy and competition constraints. The brief is the source of the historical configuration. No prior code or benchmark evidence was supplied. Authorship of the historical work has not been independently verified.
+
+No student implementation, manual test, language review, supervisor review or sign-off has been reported for this checkout. Automated checks and AI-operated tests are recorded separately. No student or supervisor names were supplied.
+
+## Record future work here
+
+For each actual human contribution, add the date, contributor, decision or code change, files, synthetic example, expected and observed behavior, failures and follow-up. Include the student's own explanation of the coordinate mapping and opaque overwrite. Test Ukrainian OCR and wording with a fluent reviewer. Review all third-party notices, the competition rules, project license and AI citations before release.
+
+The user reported detection failures and supplied two examples for local troubleshooting. No human confirmation of the revision has been recorded.
+
+The user supplied paired examples and flagged over-coverage and broken-line addresses. No user review of the P006 revision is recorded.
+
+The user reported false IP alerts and incomplete phone masking and prioritized bilingual name detection. No student verification of the revised detector has been reported.
+
+The user requested English and Ukrainian screenshots for independent testing. No human results for P011 have been reported.
+
+P012 was requested by the user. The comparison was automated. No manual student review was reported.
+
+P014. The user reported interface labels mistaken for people and provided visual examples. No student review of the revised build has been reported.
+
+P015. The student requested bank card and IBAN support and supplied a prior example. No student review of this change has been reported.
+
+P016. The student proposed limiting confidence labels to low-confidence suggestions. Review of the new version is pending.
+
+P017. The user provided a close-up showing a selection error. No subsequent human verification reported.
+
+P018. The user requested fresh bilingual testing. The result has not yet received student review.
+
+P019. The student identified a street-name false positive, tax IDs reported as phones, split IBAN misses and excess coverage. They supplied examples. No review of the revised build has been reported.
+
+P020. The student chose context-aware classification as the next milestone. No manual student review of the new build has been reported.
+
+P021. The student requested an unseen English and Ukrainian test of the contextual classifier. Review of this set is pending.
+
+P022. The student requested spatial and table improvements and a full retest. No manual confirmation of this update has been reported.
+
+P023. The user requested fresh English and Ukrainian layouts and an independent scan. Codex designed and scored them. No human verification of this set recorded yet.
+
+P024. The user prioritized numeric classification and excessive masking and requested a full rerun. Codex implemented and tested the revisions. Human review of this revision is pending.
+
+P025. The user requested more complex, new bilingual cases and an evaluation. Codex authored and scored them. Human review is pending.
+
+P026. The user prioritized layout interpretation, wrapped IBANs and smaller masks and requested a complete rerun. Codex implemented and verified the changes. Human review pending.
+
+P027. The user requested a review and continuation from P026. Codex chose the pixel verification task, wrote the test and ran it. No independent human review reported.
+
+P028. The user asked to continue development. Codex chose the name-repeat scope, thresholds and examples, implemented the rule and ran the checks. No student review reported.
+
+P029. The user requested approximate email and phone repeats and a rerun of all 45 screenshots. Codex chose the matching safeguards, implemented the changes and ran the automated checks. No independent human review reported.
+
+P030. The user specified ten new mixed English and Ukrainian cases with OCR mistakes, similar contacts and misleading identifiers. Codex designed the content, labelled the examples and evaluated the unchanged scanner. Human inspection of the key and findings is pending.
+
+P031. The user specified passports, ID cards, tax numbers and IBANs as sensitive and chose to leave order and device identifiers visible. Codex implemented, illustrated and tested that distinction. No independent human review of the masks reported.
+
+P032. The user requested repairs to the mixed challenge and a full 65-screen regression run. Codex diagnosed the failure cases, implemented the changes, ran the checks and inspected the offline viewer. No independent human sign-off has been reported.
+
+P033. The user specified ten new, harder screenshots with every supported category and an unchanged detector. Codex created, labelled and scored the examples. Independent review is pending.
+
+The user requested P034 repairs and a regression run, then asked to pause. Human review is pending.
+
+P034. The user requested resuming repairs and checking all 75 screenshots. The distinction between personal IDs and operational IDs came from the user. Codex implemented and tested the changes. Independent human review remains pending.
+
+P035. The user requested a harder untouched first pass with all categories and unfamiliar layouts. Codex designed and scored the synthetic examples. Human validation remains pending.
+
+P036. The user requested fixes for the final ten layouts and a full 85-image regression run. Codex implemented and tested the changes. Independent human validation remains pending.
+
+P037 planning. The user requested a new-chat milestone and easier maintenance through refactoring. Codex proposed the sequence. The exact text copying workflow remains open.
+
+P037 implementation. The user requested a maintainability refactor, preservation of screenshot behavior, a full 85-screen rerun and preparation for text copying and redaction. Codex and its delegated editor agent implemented and tested the changes and wrote the technical records. No student code review, manual clipboard test, independent scoring or presenter rehearsal was observed. The intended text workflow is still open.
+
+P038. The user resolved the workflow decision by specifying editable plain text and the paste, review, adjust, preview and copy steps. Codex and its Rust agent supplied implementation, automated tests and documentation. There is no record of a person validating the text detector, checking the Windows clipboard or rehearsing the updated demo.
+
+P038 user review, December 28, 2026. The user tried the text workflow and reported one low-confidence name suggestion in the fictional address “24 Example Street, Apartment 7” from the mixed-language chat. The exact highlighted span was not confirmed. Keep this example for future address testing. No detector change or independent rerun.
+
+P039. The user requested a pre-fix benchmark and had previously reported the address example revisited in file 22. No human scoring of the new cases was observed.
+
+P039 fixes. The user chose name detection and requested before and after results on both sets. Their earlier report informed the address case. Codex implemented and tested the changes. No independent review of the revised results was reported.
+
+P040. The user requested a harder set and results before fixes. No independent review of the new labels was reported.
+
+P040 fixes. The user chose to address the observed P040 failures and requested the full 60-text and 85-screenshot comparison. Codex implemented the changes and performed the automated checks. No independent human assessment of the new results was reported.
+
+P041. The user requested a larger evaluation on unseen text. Codex chose the document count, cases and labels and ran the checks. There has been no independent human scoring of these new examples.
+
+P041 method review. The user raised the question of whether the detection approach explains the false positives and clarified that the request was for discussion. No new human annotation was provided.
+
+P042. The user chose to benchmark the existing AI against rules and hybrid detection across all 180 documents before changing the application. Codex chose the experimental settings, implemented the comparison and ran the checks. No human evaluation of the resulting predictions has been recorded.
+
+P042 implementation. The user selected AI confirmation and numerical context scoring and requested the 180-text and 85-screenshot regression check. Codex chose the numeric scoring weights and the inference budget, integrated the changes and ran the automated checks. The student has not reported a manual review of this version.
+
+P043. The user requested a fresh 120-document evaluation before fixes. No human review of the new labels or results has been reported.
+
+P043 fixes. The user requested a general approach to numerical classification and regression checks on all 300 texts. Codex selected the parsing strategy and ran the tests. No new human scoring was reported.
+
+
+## 2026-12-28 · Repository backup through P043
+
+The project owner selected the GitHub repository and requested a backup before continuing P044. A restore on a second computer has not been confirmed.

@@ -1,0 +1,7 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Савка;Ігор;;;
+FN:Ігор Савка
+TEL;TYPE=CELL:+380505557264
+EMAIL;TYPE=WORK:savka.lab@example.org
+END:VCARD

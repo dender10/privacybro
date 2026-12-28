@@ -1,0 +1,5 @@
+Scheduled Maintenance
+The public dashboard will be offline from 02:00 to 02:30 UTC on 2027-05-12.
+Gateway: 192.168.100.254
+Device ID: 2025550147
+No action is required. Refresh the page after the maintenance window.

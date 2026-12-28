@@ -1,0 +1,1 @@
+The portal accepted the passport (PV834035) and rejected the personal ID (030779135). Could you check whether the zero at the front was dropped? Support reference 422781035.

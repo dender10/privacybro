@@ -1,0 +1,4 @@
+SKU	Serial number	Qty
+BX-31	4111111111111111	12
+BX-32	0675550152	8
+Звірено вручну. Inventory Check complete.

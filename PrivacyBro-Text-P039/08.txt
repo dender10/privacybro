@@ -1,0 +1,6 @@
+I changed banks last month, but the latest payslip still shows the old account.
+Name: Robert Hayes
+IBAN: GB82 WEST 1234 5698 7654 32
+Tax ID: 0675550125
+Employee number: EMP-5832
+Can you confirm before the next payroll run?

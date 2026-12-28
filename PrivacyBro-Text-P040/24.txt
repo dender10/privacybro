@@ -1,0 +1,4 @@
+01:03:07 --> 01:03:12
+Renée Dubois: Did the editor get the final cut?
+Остап Коваль: Так. Надіслав на cut.v2@example.org.
+Renée Dubois: Great — please CC cut.v2@example.org again tomorrow.

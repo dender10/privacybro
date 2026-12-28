@@ -1,0 +1,5 @@
+Release Notes — версія 2.4.1
+Fixed a display issue in Dark Mode.
+Номер замовлення: 0675550134
+Session ID: 012345678
+Test status: 200 OK. No changes to the database.

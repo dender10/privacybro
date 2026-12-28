@@ -1,0 +1,882 @@
+[
+  {
+    "file": "01.txt",
+    "lang": "EN",
+    "title": "Festival programme",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 65,
+        "end": 81
+      },
+      {
+        "kind": "name",
+        "start": 118,
+        "end": 129
+      },
+      {
+        "kind": "email",
+        "start": 175,
+        "end": 198
+      },
+      {
+        "kind": "keep",
+        "start": 207,
+        "end": 212
+      }
+    ]
+  },
+  {
+    "file": "02.txt",
+    "lang": "UK",
+    "title": "Archive request",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 35,
+        "end": 60
+      },
+      {
+        "kind": "passport",
+        "start": 132,
+        "end": 141
+      },
+      {
+        "kind": "phone",
+        "start": 155,
+        "end": 174
+      },
+      {
+        "kind": "keep",
+        "start": 190,
+        "end": 196
+      }
+    ]
+  },
+  {
+    "file": "03.txt",
+    "lang": "EN",
+    "title": "Podcast transcript",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 53,
+        "end": 68
+      },
+      {
+        "kind": "name",
+        "start": 78,
+        "end": 93
+      },
+      {
+        "kind": "keep",
+        "start": 161,
+        "end": 178
+      }
+    ]
+  },
+  {
+    "file": "04.txt",
+    "lang": "UK",
+    "title": "Volunteer rota",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 33,
+        "end": 42
+      },
+      {
+        "kind": "phone",
+        "start": 43,
+        "end": 56
+      },
+      {
+        "kind": "name",
+        "start": 69,
+        "end": 80
+      },
+      {
+        "kind": "phone",
+        "start": 81,
+        "end": 94
+      },
+      {
+        "kind": "name",
+        "start": 126,
+        "end": 135
+      }
+    ]
+  },
+  {
+    "file": "05.txt",
+    "lang": "MIX",
+    "title": "Museum loan",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 7,
+        "end": 15
+      },
+      {
+        "kind": "name",
+        "start": 57,
+        "end": 69
+      },
+      {
+        "kind": "name",
+        "start": 101,
+        "end": 113
+      },
+      {
+        "kind": "name",
+        "start": 125,
+        "end": 131
+      },
+      {
+        "kind": "email",
+        "start": 133,
+        "end": 151
+      }
+    ]
+  },
+  {
+    "file": "06.txt",
+    "lang": "EN",
+    "title": "Calendar export",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 21,
+        "end": 34
+      },
+      {
+        "kind": "name",
+        "start": 57,
+        "end": 67
+      },
+      {
+        "kind": "email",
+        "start": 75,
+        "end": 97
+      },
+      {
+        "kind": "name",
+        "start": 110,
+        "end": 116
+      },
+      {
+        "kind": "email",
+        "start": 124,
+        "end": 147
+      },
+      {
+        "kind": "keep",
+        "start": 156,
+        "end": 172
+      }
+    ]
+  },
+  {
+    "file": "07.txt",
+    "lang": "MIX",
+    "title": "Help desk JSON",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 30,
+        "end": 36
+      },
+      {
+        "kind": "name",
+        "start": 58,
+        "end": 73
+      },
+      {
+        "kind": "email",
+        "start": 84,
+        "end": 108
+      },
+      {
+        "kind": "phone",
+        "start": 119,
+        "end": 132
+      },
+      {
+        "kind": "keep",
+        "start": 148,
+        "end": 158
+      }
+    ]
+  },
+  {
+    "file": "08.txt",
+    "lang": "EN",
+    "title": "Voicemail to dispatch",
+    "labels": [
+      {
+        "kind": "phone",
+        "start": 34,
+        "end": 49
+      },
+      {
+        "kind": "keep",
+        "start": 55,
+        "end": 58
+      },
+      {
+        "kind": "phone",
+        "start": 83,
+        "end": 98
+      },
+      {
+        "kind": "keep",
+        "start": 123,
+        "end": 136
+      }
+    ]
+  },
+  {
+    "file": "09.txt",
+    "lang": "UK",
+    "title": "Forwarded appeal",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 39,
+        "end": 51
+      },
+      {
+        "kind": "email",
+        "start": 53,
+        "end": 74
+      },
+      {
+        "kind": "email",
+        "start": 102,
+        "end": 123
+      },
+      {
+        "kind": "email",
+        "start": 133,
+        "end": 151
+      },
+      {
+        "kind": "keep",
+        "start": 185,
+        "end": 195
+      }
+    ]
+  },
+  {
+    "file": "10.txt",
+    "lang": "EN",
+    "title": "Conference badge CSV",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 34,
+        "end": 44
+      },
+      {
+        "kind": "name",
+        "start": 46,
+        "end": 57
+      },
+      {
+        "kind": "email",
+        "start": 59,
+        "end": 76
+      },
+      {
+        "kind": "phone",
+        "start": 77,
+        "end": 89
+      },
+      {
+        "kind": "keep",
+        "start": 90,
+        "end": 100
+      },
+      {
+        "kind": "name",
+        "start": 102,
+        "end": 108
+      },
+      {
+        "kind": "email",
+        "start": 110,
+        "end": 127
+      },
+      {
+        "kind": "phone",
+        "start": 128,
+        "end": 140
+      }
+    ]
+  },
+  {
+    "file": "11.txt",
+    "lang": "UK",
+    "title": "International transfer",
+    "labels": [
+      {
+        "kind": "iban",
+        "start": 79,
+        "end": 106
+      },
+      {
+        "kind": "iban",
+        "start": 121,
+        "end": 143
+      },
+      {
+        "kind": "keep",
+        "start": 176,
+        "end": 186
+      }
+    ]
+  },
+  {
+    "file": "12.txt",
+    "lang": "EN",
+    "title": "Merchant chargeback",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 23,
+        "end": 29
+      },
+      {
+        "kind": "card",
+        "start": 45,
+        "end": 62
+      },
+      {
+        "kind": "card",
+        "start": 83,
+        "end": 102
+      },
+      {
+        "kind": "keep",
+        "start": 161,
+        "end": 176
+      }
+    ]
+  },
+  {
+    "file": "13.txt",
+    "lang": "MIX",
+    "title": "Contractor ledger",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 20,
+        "end": 28
+      },
+      {
+        "kind": "tax",
+        "start": 29,
+        "end": 39
+      },
+      {
+        "kind": "keep",
+        "start": 40,
+        "end": 48
+      },
+      {
+        "kind": "name",
+        "start": 50,
+        "end": 63
+      },
+      {
+        "kind": "tax",
+        "start": 64,
+        "end": 74
+      },
+      {
+        "kind": "keep",
+        "start": 75,
+        "end": 83
+      },
+      {
+        "kind": "keep",
+        "start": 129,
+        "end": 139
+      }
+    ]
+  },
+  {
+    "file": "14.txt",
+    "lang": "UK",
+    "title": "Payroll amendment",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 27,
+        "end": 30
+      },
+      {
+        "kind": "name",
+        "start": 38,
+        "end": 52
+      },
+      {
+        "kind": "tax",
+        "start": 58,
+        "end": 68
+      },
+      {
+        "kind": "card",
+        "start": 77,
+        "end": 96
+      },
+      {
+        "kind": "keep",
+        "start": 111,
+        "end": 121
+      }
+    ]
+  },
+  {
+    "file": "15.txt",
+    "lang": "EN",
+    "title": "Gift reimbursement",
+    "labels": [
+      {
+        "kind": "iban",
+        "start": 102,
+        "end": 135
+      },
+      {
+        "kind": "tax",
+        "start": 145,
+        "end": 155
+      },
+      {
+        "kind": "keep",
+        "start": 171,
+        "end": 181
+      },
+      {
+        "kind": "email",
+        "start": 192,
+        "end": 217
+      }
+    ]
+  },
+  {
+    "file": "16.txt",
+    "lang": "MIX",
+    "title": "Lost wallet",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 20,
+        "end": 22
+      },
+      {
+        "kind": "identity",
+        "start": 63,
+        "end": 72
+      },
+      {
+        "kind": "name",
+        "start": 75,
+        "end": 87
+      },
+      {
+        "kind": "passport",
+        "start": 103,
+        "end": 112
+      },
+      {
+        "kind": "name",
+        "start": 115,
+        "end": 128
+      },
+      {
+        "kind": "keep",
+        "start": 154,
+        "end": 163
+      }
+    ]
+  },
+  {
+    "file": "17.txt",
+    "lang": "EN",
+    "title": "Visa amendment",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 16,
+        "end": 30
+      },
+      {
+        "kind": "passport",
+        "start": 46,
+        "end": 55
+      },
+      {
+        "kind": "passport",
+        "start": 72,
+        "end": 81
+      },
+      {
+        "kind": "keep",
+        "start": 105,
+        "end": 114
+      }
+    ]
+  },
+  {
+    "file": "18.txt",
+    "lang": "UK",
+    "title": "Examination register",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 28,
+        "end": 41
+      },
+      {
+        "kind": "identity",
+        "start": 59,
+        "end": 70
+      },
+      {
+        "kind": "passport",
+        "start": 85,
+        "end": 94
+      },
+      {
+        "kind": "keep",
+        "start": 106,
+        "end": 115
+      },
+      {
+        "kind": "keep",
+        "start": 128,
+        "end": 133
+      }
+    ]
+  },
+  {
+    "file": "19.txt",
+    "lang": "MIX",
+    "title": "Access audit",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 14,
+        "end": 23
+      },
+      {
+        "kind": "identity",
+        "start": 39,
+        "end": 48
+      },
+      {
+        "kind": "keep",
+        "start": 64,
+        "end": 73
+      },
+      {
+        "kind": "identity",
+        "start": 87,
+        "end": 96
+      },
+      {
+        "kind": "name",
+        "start": 110,
+        "end": 121
+      },
+      {
+        "kind": "keep",
+        "start": 125,
+        "end": 130
+      }
+    ]
+  },
+  {
+    "file": "20.txt",
+    "lang": "EN",
+    "title": "Secure upload checklist",
+    "labels": [
+      {
+        "kind": "passport",
+        "start": 76,
+        "end": 84
+      },
+      {
+        "kind": "identity",
+        "start": 97,
+        "end": 106
+      },
+      {
+        "kind": "tax",
+        "start": 114,
+        "end": 124
+      },
+      {
+        "kind": "keep",
+        "start": 136,
+        "end": 146
+      }
+    ]
+  },
+  {
+    "file": "21.txt",
+    "lang": "MIX",
+    "title": "Emergency contacts",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 20,
+        "end": 31
+      },
+      {
+        "kind": "phone",
+        "start": 33,
+        "end": 50
+      },
+      {
+        "kind": "name",
+        "start": 62,
+        "end": 74
+      },
+      {
+        "kind": "phone",
+        "start": 77,
+        "end": 94
+      },
+      {
+        "kind": "email",
+        "start": 123,
+        "end": 152
+      },
+      {
+        "kind": "keep",
+        "start": 165,
+        "end": 170
+      }
+    ]
+  },
+  {
+    "file": "22.txt",
+    "lang": "EN",
+    "title": "Wedding invitation edits",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 14,
+        "end": 25
+      },
+      {
+        "kind": "name",
+        "start": 106,
+        "end": 117
+      },
+      {
+        "kind": "email",
+        "start": 124,
+        "end": 147
+      },
+      {
+        "kind": "email",
+        "start": 149,
+        "end": 168
+      },
+      {
+        "kind": "keep",
+        "start": 192,
+        "end": 204
+      }
+    ]
+  },
+  {
+    "file": "23.txt",
+    "lang": "UK",
+    "title": "Courier message",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 13,
+        "end": 27
+      },
+      {
+        "kind": "name",
+        "start": 96,
+        "end": 108
+      },
+      {
+        "kind": "phone",
+        "start": 115,
+        "end": 128
+      },
+      {
+        "kind": "keep",
+        "start": 146,
+        "end": 156
+      }
+    ]
+  },
+  {
+    "file": "24.txt",
+    "lang": "MIX",
+    "title": "Programme subtitles",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 22,
+        "end": 34
+      },
+      {
+        "kind": "name",
+        "start": 70,
+        "end": 82
+      },
+      {
+        "kind": "email",
+        "start": 101,
+        "end": 119
+      },
+      {
+        "kind": "name",
+        "start": 121,
+        "end": 133
+      },
+      {
+        "kind": "email",
+        "start": 153,
+        "end": 171
+      }
+    ]
+  },
+  {
+    "file": "25.txt",
+    "lang": "EN",
+    "title": "Machine telemetry",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 33,
+        "end": 43
+      },
+      {
+        "kind": "keep",
+        "start": 53,
+        "end": 67
+      },
+      {
+        "kind": "keep",
+        "start": 76,
+        "end": 86
+      }
+    ]
+  },
+  {
+    "file": "26.txt",
+    "lang": "UK",
+    "title": "Tram timetable",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 31,
+        "end": 43
+      },
+      {
+        "kind": "keep",
+        "start": 88,
+        "end": 104
+      }
+    ]
+  },
+  {
+    "file": "27.txt",
+    "lang": "MIX",
+    "title": "Stock export",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 23,
+        "end": 28
+      },
+      {
+        "kind": "keep",
+        "start": 29,
+        "end": 45
+      },
+      {
+        "kind": "keep",
+        "start": 50,
+        "end": 55
+      },
+      {
+        "kind": "keep",
+        "start": 56,
+        "end": 66
+      }
+    ]
+  },
+  {
+    "file": "28.txt",
+    "lang": "EN",
+    "title": "Theatre listings",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 30,
+        "end": 48
+      },
+      {
+        "kind": "keep",
+        "start": 57,
+        "end": 73
+      }
+    ]
+  },
+  {
+    "file": "29.txt",
+    "lang": "UK",
+    "title": "Public tender",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 60,
+        "end": 70
+      },
+      {
+        "kind": "keep",
+        "start": 85,
+        "end": 94
+      },
+      {
+        "kind": "keep",
+        "start": 115,
+        "end": 128
+      }
+    ]
+  },
+  {
+    "file": "30.txt",
+    "lang": "MIX",
+    "title": "Release checklist",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 43,
+        "end": 59
+      },
+      {
+        "kind": "keep",
+        "start": 70,
+        "end": 81
+      },
+      {
+        "kind": "keep",
+        "start": 89,
+        "end": 95
+      }
+    ]
+  }
+]

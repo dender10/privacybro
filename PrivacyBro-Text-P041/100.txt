@@ -1,0 +1,6 @@
+23:51 Dispatch: Who signed for the generator?
+Driver: Артем Рись. У накладній стоїть підпис його напарника, Олекси Левицького.
+Dispatch: Can I call either of them now?
+Driver: 063 555 73 00 or 063 555 74 00. One of those phones is charging in the van.
+
+The asset barcode 0635557500 is visible on the side panel.

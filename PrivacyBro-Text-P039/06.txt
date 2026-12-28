@@ -1,0 +1,5 @@
+Two payments of $48.90 appeared after I refreshed the checkout. Only one receipt arrived.
+Order ID: 4111111111111111
+Card: 4111 1111 1111 1111
+Cardholder name: Emily Stone
+Reply to emily.billing@example.org, please.

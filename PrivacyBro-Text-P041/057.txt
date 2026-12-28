@@ -1,0 +1,4 @@
+Attached is a text export of the disputed row.
+"transaction_id","card_number","amount","email"
+"4512783062958123","4000005097686324","89.50","c.rowe+store@example.net"
+There is only one transaction.

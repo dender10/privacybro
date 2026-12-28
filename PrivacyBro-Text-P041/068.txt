@@ -1,0 +1,6 @@
+BEGIN:VEVENT
+UID:mtg-20270608-188
+SUMMARY:Розбір заявок
+ATTENDEE;ROLE=REQ-PARTICIPANT;CN="Ірина Бондарець":mailto:ib.team@example.org
+DESCRIPTION:Call +1 312 555 0126 if locked out.
+END:VEVENT

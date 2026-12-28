@@ -1,0 +1,4 @@
+Please compare the two records before merging them.
+Ім’я: Ірина Левченко | ID-картка: 987654321
+Device ID: 987654321 | Passport: YY654321
+Підтвердження надішліть на ira.verify@example.net.

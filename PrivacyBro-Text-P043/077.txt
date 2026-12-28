@@ -1,0 +1,3 @@
+Після сканування отримую рядок
+MECARD:N:Демчук Орест;TEL:067 555 84 75;EMAIL:orest.qr@example.com;;
+The app version is 2.14.8.

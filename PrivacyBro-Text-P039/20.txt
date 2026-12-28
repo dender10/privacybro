@@ -1,0 +1,7 @@
+Student record	Spring term
+Full name	Софія Шевченко
+ID card	001234567
+Email	sofia.exchange@example.com
+Код проєкту	001234567
+
+Please keep the Ukrainian spelling on my certificate.

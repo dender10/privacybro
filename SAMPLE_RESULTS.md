@@ -1,0 +1,372 @@
+# PrivacyBro · seven synthetic screenshots
+
+December 25, 2026 · Development regression check
+
+| Screenshot | Before | After | What changed |
+|---|---:|---:|---|
+| English mail | 7/8 | 8/8 | Rejoined touching name fragments from separate OCR lines. |
+| Ukrainian chat | 4/5 | 5/5 | Covered the contact header and dropped a false name after a greeting. |
+| Bilingual roster | 36/36 | 36/36 | All 12 records retained coverage. |
+| Dark team chat | 8/9 | 9/9 | Covered the last letter of an address beside a comma. |
+| Ukrainian contact | 4/5 | 5/5 | Scaled vertical padding for large letters. |
+| Support ticket | 7/9 | 9/9 | Used the aligned label above a name and located its repeat. |
+| IP control | 0 alerts | 0 alerts | No contacts expected. |
+| **Total** | **66/72** | **72/72** | **91.7% to 100% on these examples** |
+
+By type, names went from 23/28 to 28/28, emails from 21/22 to 22/22 and phones stayed at 22/22. Before the changes there were two untouched names, four partial targets, one unrelated suggestion and two excess boxes on otherwise matched targets. The final run had 72 selected boxes or linked pairs for 72 occurrences, with zero unmatched suggestions.
+
+## Method
+
+The Rust test harness runs the same Scanner as the desktop app, including local OCR, ONNX name scoring and Rust detection. The comparison uses PrivacyBro-Samples/targets.json, the machine-readable answer key from the sample generator. Each repeat is separate. A wrapped value requires coverage on both lines. Only same-category high and medium masks count as selected. The harness emits coordinates and tiers without the matched text.
+
+The key gives text rectangles, including whitespace. Inside each rectangle, the comparison estimates ink as pixels more than 45 levels from its median background in any RGB channel. All such pixels must be covered to count. This checks estimated text coverage, not exact transcription, faint antialiasing or how much neighbouring content is covered. It compares pre-export coordinates. The separate browser editor test checks PNG pixel replacement.
+
+These samples informed the changes. They are regression cases, not an independent accuracy estimate. Keep fresh layouts separate for future evaluation.
+
+## Reproduce
+
+With dependencies installed, run `npm.cmd run build` then `cargo test --manifest-path src-tauri/Cargo.toml --no-run` with your Windows toolchain. On the prepared GNU checkout set the portable compiler folder on PATH and use `cargo +stable-x86_64-pc-windows-gnu`. Pass the resulting test executable path to `.venv\Scripts\python.exe -B scripts/check_samples.py <test-executable>`. Use only the seven synthetic PNGs in the sample directory.
+
+## P020 context classification regression
+
+P020 · 2026-12-26T16:01:27.9228237+02:00 · OpenAI Codex GPT-6 used PowerShell, Rust, Python, Cargo, Edge and WebView2. Changed src-tauri/src/rules/context.rs, rules.rs, rules/banking.rs and rules/names.rs. Added bilingual label precedence and positioning, protections against order/network confusion, damaged IBAN grouping and email boundary handling. Checked earlier examples locally, corrected a sole proprietor tax-label regression and rechecked the affected image. No full answer key for attachments. npm test passed 17 native, 9 Python and editor checks. Separate native fixture scoring gave 72/72 on seven originals and 69/69 on eight newer images (previously 66/69), no unmatched suggestions on either. These are now tuned examples. Kept baseline outputs intact. Built src-tauri/target/holdout/debug/privacybro.exe.
+
+The eight-layout set went from 18/20 to 20/20 emails and from 1/2 to 2/2 IBANs. Names, phones and cards stayed at 28/28, 17/17 and 2/2 respectively. The control now has zero alerts. These figures measure full target ink coverage by category and do not evaluate excess area or OCR spelling.
+
+## P022 spatial context regression
+
+P022 - 2026-12-26T17:52:20.6816044+02:00 - Codex GPT-6 used PowerShell, Rust, Python, Tesseract, OpenCV, Edge and WebView2. Updated worker/ocr.py, worker/test_ocr.py, src-tauri/src/rules.rs, rules/context.rs, rules/names.rs, rules/banking.rs, scripts/check_context.py, documentation and PrivacyBro-Context/After. Added nearby label and column checks, numeric fragment recovery and UI exclusions. npm test including editor checks, 19 Rust tests and 10 Python tests passed. Three optional Rust checks ran separately including five earlier images without a complete key and a table with 14 wraps and zero large regions. Keyed screenshot coverage by category was 72/72, 69/69 and 59/59 across 25 tuned regression images with zero unmatched suggestions. Context improved from 53/59 correct and 12/26 controls clear to 59/59 and 26/26. Verified ten After review images and overlay toggles in Edge. Debug executable rebuilt in src-tauri/target/holdout/debug. These results do not measure unseen accuracy.
+
+## P023 unseen layouts
+
+P023 2026-12-26T18:04:50.8057733+02:00 Codex GPT-6. Generated 10 fabricated English and Ukrainian layouts with scripts/unseen.mjs, reusing the project's Edge rendering and pixel key procedure. Added a test-only folder choice in src-tauri/src/worker.rs and scripts/check_context.py (--unseen). No detector changes. PowerShell, Node, Edge, Python and Rust. 19 native tests passed, 3 optional tests skipped in standard run. Ran sample_boxes separately on the frozen set. Verified all 10 review images and overlay controls in Edge. First pass 41/51 fully covered by correct category, 47/51 by any selected mask, 13/30 controls clear. 28 unmatched selected suggestions, including wrong categories. See PrivacyBro-Unseen/RESULTS.md, Audit.csv, ANSWER-KEY.md, targets.json and Review.html. Synthetic stress cases with deliberately ambiguous IDs, no estimate of real-world frequency.
+
+## P024 numeric context and masking
+
+P024 2026-12-26T18:18:35.9200749+02:00 Codex GPT-6 used PowerShell, Rust, Python, Tesseract, OpenCV, Node, Edge and WebView2. Updated src-tauri/src/rules.rs, rules/context.rs, rules/names.rs, worker/ocr.py, worker/test_ocr.py, scripts/check_context.py and PrivacyBro-Unseen/After. Context uses adjacent labels and aligned identifier columns. Weak form borders no longer qualify as a table on a single wide heading. Targeted original-luminance OCR retries damaged card groups. Vertical bar checks distinguish barcode captions from phones. Added numeric role and barcode tests. No model training. Rebuilt debug app in src-tauri/target/holdout/debug. npm test passed (11 Python, editor and 20 standard Rust tests). Ran three optional native checks separately. Across four tuned synthetic suites, 72/72, 69/69, 59/59 and 51/51 targets were fully covered by matching default categories. No unmatched suggestions. Newest set improved from 41 to 51 correct and 13 to 30 clear controls. Prior context controls 26/26. Spreadsheet check 14 wrapped, zero large. Five local images processed without a full key. Edge verified all ten updated review pages and controls. Results are regression evidence only. Ambiguous labels and OCR errors can still cause misses and excess coverage.
+
+## P025 complex layout evaluation
+
+P025 2026-12-26T18:30:35.7381028+02:00 Codex GPT-6. Rendered ten new complex fictional English and Ukrainian interfaces in Edge with scripts/complex.mjs based on scripts/unseen.mjs. Corrected layout overflow before scanning. Test-only suite selection in src-tauri/src/worker.rs and scripts/check_context.py (--complex). Frozen targets SHA-256 125062a39734720d4f8c8bdcffb8d7a3bf4a41c9bb9482e6adca9425a2dafc37. No detector changes. PowerShell, Node, Edge, Rust, Python, OCR and NER. 20 standard native tests passed, 3 optional skipped in standard run. Ran sample_boxes separately. 70/83 fully correct, 74/83 fully masked under any category, 17/45 controls clear, 40 unmatched selected suggestions. Verified 10 review images and toggles in Edge and inspected mask coordinates. See PrivacyBro-Complex/Review.html, RESULTS.md, Audit.csv, targets.json, ANSWER-KEY.md and ten PNGs. Synthetic stress test only.
+
+## P026 layout analysis and wrapped fields
+
+P026 2026-12-26T18:45:00.5244898+02:00 Codex GPT-6. Used PowerShell, Rust, Python, OpenCV, Tesseract, Node, Edge and WebView2. Changed worker/ocr.py, worker/test_ocr.py, src-tauri/src/rules.rs, rules/context.rs, rules/names.rs and scripts/check_context.py. Added grid continuity checks, page and strip header combination, selective rereading of damaged banking fields, exact display name repeat recovery, cardholder geometry, numeric column cues and wrapped mailbox handling. No training or new dependencies. Built src-tauri/target/holdout/debug/privacybro.exe. npm test passed 21 standard Rust, 12 Python and editor checks. All three optional native checks ran separately. 45 tuned regression images scored 72/72, 69/69, 59/59, 51/51 and 83/83 by category. Zero unmatched suggestions. The three suites with individually labelled controls kept 26/26, 30/30 and 45/45 visible. Spreadsheet check reported 14 wrapped and zero large. Five prior images processed without complete answer keys. Verified ten After review images and toggles in Edge. The known complex suite improved from 70 to 83 fully correct and 17 to 45 clear controls. No unseen accuracy estimate. See PrivacyBro-Complex/After.
+
+On the ten complex layouts, selected mask area outside the browser text rectangles fell from 96,340 to 20,295 pixels (78.9% reduction). The separate NumPy comparison counted the union of selected rectangles including continuations, then removed all sensitive reference rectangles per image. This includes protective padding and is not a count of unrelated words obscured.
+
+## P027 pixel verification
+
+P026 measured whether mask coordinates covered the intended fields. This separate test checks whether the editor actually replaces the selected pixels. Run the following in PowerShell from the prepared project root. Use only the original synthetic PNGs in the five fixture directories.
+
+1. Run `npm.cmd test` and find the test executable path printed after `Running unittests`.
+2. Run `node scripts/test.mjs --exports "<test-executable>"` using that path. The test prints suite counts and aggregate pixel totals. It writes no review files.
+
+The native scanner reads each fixture. Its test harness drops the recognized values. Headless Edge opens the same fixture and receives the rectangles and tiers through a simulated desktop call. The test builds a separate pixel map by marking horizontal spans for each high or medium box and its continuation. Overlaps count once. It checks that both preview and decoded Save PNG use opaque RGBA (17, 24, 39, 255) inside this map and preserve the editor input elsewhere. Copy must receive identical PNG bytes. A control with no selected masks should stay unchanged.
+
+The test stops at the desktop command boundary. It does not exercise the Windows clipboard or save dialog. It can pass even when OCR misses a field, so use the answer-key checks above to assess detection.
+
+All 45 synthetic screenshots passed. Preview and decoded PNG matched the expected map at all 38,294,614 pixels. Masks covered 1,157,446 pixels, including 18 selected two-part detections. Eight images had no selected masks. Copy and Save received identical PNG bytes on every image.
+
+## P028 approximate name repeats
+
+Two fabricated contact cards, one English and one Ukrainian, each produced one extra unchecked name at the deliberately misspelled signature. The English WebView2 demo verified that selecting this suggestion masks the signature while the original stays hidden. Unit tests covered insertion, deletion, substitution, two Cyrillic edits, repeated occurrences, column gaps and rejection of a match that would require chaining from a weak suggestion. The seven original synthetic layouts retained 72/72 selected targets with no additional suggestions. The other 38 layouts and P027 pixel sweep were not rerun for this change.
+
+This feature assumes one changed word and at least one matching word. Similar names can refer to different people. These examples test behavior and do not measure accuracy on new screenshots.
+
+## P029 approximate email and phone repeats
+
+On December 27, 2026, the updated scanner processed all five tuned synthetic suites. The P027 command now runs scripts/score_exports.py on the same coordinates it passes to Edge. The scorer reads the existing keys and leaves old reports untouched. Coverage requires every reference ink pixel to fall inside a selected mask of the matching category. A control must have no ink under any selected mask. Unmatched suggestions include unchecked boxes.
+
+| Suite | Images passed | Sensitive occurrences covered | Controls fully visible | Unmatched suggestions |
+|---|---:|---:|---:|---:|
+| Samples | 7/7 | 72/72 | No individual keys | 0 |
+| Holdout | 8/8 | 69/69 | No individual keys | 0 |
+| Context | 10/10 | 59/59 | 26/26 | 0 |
+| Unseen | 10/10 | 51/51 | 30/30 | 0 |
+| Complex | 10/10 | 83/83 | 45/45 | 0 |
+| Total | 45/45 | 334/334 | 101/101 | 0 |
+
+All 38,294,614 pixels matched the expected preview and decoded PNG. Selected masks covered 1,157,446 pixels with 18 linked detections. Eight images had no selected masks. Copy and Save received identical bytes in the simulated desktop calls. These totals match P027. Native clipboard and file dialog behavior remain outside this test.
+
+None of these 45 screenshots produced an unchecked suggestion. They establish regression coverage only. Two separate in-memory contact cards exercised the new recovery path. Both English and Ukrainian tests found the original email and phone and a separate unchecked copy of each with a missing domain dot or a misread digit. Rust tests also covered two edits, earlier occurrences, independent valid contacts and rejected candidates. A dry run with no predictions scored zero of 334 sensitive targets.
+
+The suites have informed earlier tuning, including the one named Unseen. These figures cannot estimate accuracy on unfamiliar images or the frequency of false near matches.
+
+## P030 mixed contact challenge
+
+December 27, 2026. Ten fresh fictional English and Ukrainian layouts, scored before any tuning. The P029 detector and OCR code were unchanged. The key was frozen before scanning. See [overview](PrivacyBro-Challenge/Overview.jpg), [interactive review](PrivacyBro-Challenge/Review.html), [results](PrivacyBro-Challenge/RESULTS.md) and [field audit](PrivacyBro-Challenge/Audit.csv).
+
+| Condition | Default full coverage | Including unchecked suggestions |
+|---|---:|---:|
+| Clearly printed originals | 27/33 | 28/33 |
+| Similar but distinct contacts | 18/18 | 18/18 |
+| Deliberately damaged copies | 0/21 | 16/21 |
+| Small blurred copies | 5/6 | 5/6 |
+| All sensitive occurrences | 50/78 (64.1%) | 67/78 (85.9%) |
+
+Seventeen of 70 selected suggestions touched no same-category target. All 17 unchecked suggestions contributed to recovery. Damaged copies accounted for eight recovered emails, six phones and two names. Three partial original masks still exposed some ink. Only 25/38 controls stayed entirely visible. The telemetry-only control had one false phone on a volume ID. No positive screen had full coverage by default. The interpreter and print shop screens had full coverage with every suggestion enabled, but both also lost control text. Check both missed and unnecessary masks.
+
+The deliberately damaged cases are printed strings, not evidence about how often OCR introduces those mistakes. Blurred copies test raster quality separately. The detector did not log recognized strings. The comparison measures reference ink and does not evaluate exact OCR spelling or exported PNGs. These ten layouts are now known test cases.
+
+To repeat with the original PNGs and frozen key, run the test build as in P027, then use `.venv\Scripts\python.exe -B scripts/check_context.py "<test-executable>" --challenge --regression`. The flag writes a separate After directory. The original generator is scripts/challenge.mjs. Regeneration depends on local fonts and Edge and can change the key, so use a separate checkout for it.
+
+## P031 personal IDs and IBANs
+
+Ten new synthetic screens compare [baseline](PrivacyBro-Identity/Review.html) and [updated](PrivacyBro-Identity/After/Review.html) masks. The same digits appear as sensitive personal identifiers and as operational IDs. The last screenshot contains six controls only.
+
+| Category | Baseline | Updated |
+|---|---:|---:|
+| Passport | 0/9 | 9/9 |
+| ID card | 0/9 | 9/9 |
+| Tax ID | 9/9 | 9/9 |
+| IBAN | 9/9 | 9/9 |
+| Order and device IDs left visible | 22/24 | 24/24 |
+
+Unmatched suggestions fell from 22 (two selected) to zero. The IBANs include grouped, compact and two-line examples. The comparison measures same-category selected mask coverage of reference ink. It does not test document validity or prove accuracy on unseen layouts. These cases informed the OCR label corrections.
+
+With the P027 test executable, run `.venv\Scripts\python.exe -B scripts/check_context.py "<test-executable>" --identity --regression` against the supplied key. The generator is `node scripts/challenge.mjs --identity`. Regeneration can change the key depending on font and browser versions. Preserve the original PNGs and key for comparisons.
+
+## P032 mixed contact repairs and 65-screen regression
+
+December 27, 2026. The scanner processed all 65 synthetic screenshots on Windows. A target counts only when the matching category covers all reference ink. Each occurrence counts separately. A control must stay entirely visible. Unmatched suggestions touch no target ink in their own category.
+
+| Suite | Images | Default coverage | With suggestions | Clear controls | Unmatched |
+|---|---:|---:|---:|---:|---:|
+| Samples | 7 | 72/72 | 72/72 | No individual keys | 0 |
+| Holdout | 8 | 69/69 | 69/69 | No individual keys | 0 |
+| Context | 10 | 59/59 | 59/59 | 26/26 | 0 |
+| Unseen | 10 | 51/51 | 51/51 | 30/30 | 0 |
+| Complex | 10 | 83/83 | 83/83 | 45/45 | 0 |
+| Challenge | 10 | 57/78 | 78/78 | 38/38 | 0 |
+| Identity | 10 | 36/36 | 36/36 | 24/24 | 0 |
+| Total | 65 | 427/448 | 448/448 | 163/163 | 0 |
+
+All 55 earlier non-challenge screenshots retained their selected coverage. Overall, 57/65 images passed with the default selection, including ten empty selections. The other eight had deliberately damaged copies. Checking the suggestions on those eight produced full coverage across 65/65 images.
+
+### Mixed challenge before and after
+
+| Measure | P030 | P032 |
+|---|---:|---:|
+| Full default coverage | 50/78 | 57/78 |
+| Full coverage with all suggestions | 67/78 | 78/78 |
+| Damaged copies covered with suggestions | 16/21 | 21/21 |
+| Labelled controls left visible | 25/38 | 38/38 |
+| Unmatched suggestions | 17 | 0 |
+
+The 21 unchecked occurrences comprise five names, eight emails and eight phones. All 33 originals, 18 similar but distinct contacts and six softened copies were selected automatically. In the updated offline viewer, toggle **Include unchecked masks in score** to compare both conditions. In the actual app, review each suggestion individually. A similar value can belong to someone else.
+
+The changes address separated ID labels, UI headings mistaken for names, skipped or mixed-script display names, partial email masks, distorted phone glyphs and small phone text. The two new bounded OCR retries require evidence from other contacts. They can miss text when the supporting contact is absent or unreadable.
+
+### Export checks
+
+The Edge test replayed the coordinate-only native scanner output through the editor. All 49,744,890 default pixels matched the independent expected map, including 1,406,529 masked pixels and 19 selected two-part detections. A second pass compared another 4,822,484 pixels after accepting suggestions on eight images. Preview and decoded Save matched. Copy received identical PNG bytes. Save and Copy were intercepted in memory, so the native Windows clipboard and file dialog were outside this test.
+
+These are known, tuned regression cases. They do not estimate accuracy on unfamiliar screenshots, measure exact OCR transcription or rule out excess coverage outside labelled controls. No input text was logged.
+
+## P033 eight-category stress test
+
+See [first-pass findings](PrivacyBro-Stress/Findings.md), [category results](PrivacyBro-Stress/RESULTS.md) and [interactive review](PrivacyBro-Stress/Review.html). Ten fresh bilingual screenshots contained 134 sensitive occurrences and 45 controls. The unchanged P032 detector covered 99 under the correct category automatically and 118 with all suggestions. Ten fields still had exposed ink with every suggestion enabled. Five of ten screens achieved complete coverage under any category after review. One boarding ID was masked. The original report is a first-pass benchmark only.
+
+Run the current test executable with the supplied frozen fixtures via `.venv\Scripts\python.exe -B scripts/check_context.py "<test-executable>" --stress --regression`. Keep the baseline intact. The generator is `node scripts/challenge.mjs --stress` and should only be run in a separate copy because rendering depends on local fonts and browser versions.
+
+## P034 checkpoint
+
+P034 paused. Codex edited src-tauri/src/rules.rs and rules modules, worker/ocr.py and scripts/check_exports.mjs. The local Rust and Python rerun on 10 synthetic P033 screens covered 108/134 by default and 129/134 with suggestions. All 45 controls stayed clear. Three unmatched suggestions remain. Resume with cases 04, 05, 08 and 09 in PrivacyBro-Stress/After/Review.html, then run all 75.
+
+## P034 completed regression run
+
+[Earlier stress results](PrivacyBro-Stress/RESULTS.md) · [Updated audit](PrivacyBro-Stress/After/RESULTS.md) · [Review the masks](PrivacyBro-Stress/After/Review.html)
+
+| Synthetic suite | Screens | Default | All suggestions | Clear controls | Unmatched |
+|---|---:|---:|---:|---:|---:|
+| Samples | 7 | 72/72 | 72/72 | None labelled | 0 |
+| Holdout | 8 | 69/69 | 69/69 | None labelled | 0 |
+| Context | 10 | 59/59 | 59/59 | 26/26 | 0 |
+| Unseen | 10 | 51/51 | 51/51 | 30/30 | 0 |
+| Complex | 10 | 83/83 | 83/83 | 45/45 | 0 |
+| Challenge | 10 | 57/78 | 78/78 | 38/38 | 0 |
+| Identity | 10 | 36/36 | 36/36 | 24/24 | 0 |
+| Stress | 10 | 112/134 | 134/134 | 45/45 | 0 |
+| Total | 75 | 539/582 | 582/582 | 208/208 | 0 |
+
+The earlier 65 screens retained their P032 results. On the ten stress screens, automatic coverage improved from 99 to 112 and coverage including suggestions improved from 118 to 134. All 80 originals, 18 similar contacts or identifiers and 14 blurred copies were covered automatically. All 22 deliberately damaged copies stayed unchecked.
+
+A field passes when masks of the correct category cover every reference ink pixel. Across all suites, 57 of 75 screens passed by default and 75 passed after accepting suggestions. The 43 intentionally damaged copies on 18 screens remain visible unless selected. These are known synthetic cases used during development. The test cannot establish accuracy on new layouts or detect every possible excess mask outside the labelled controls.
+
+Edge compared all 58,181,625 default pixels, including 1,705,483 masked pixels and 23 two-part selections, then 13,259,219 pixels after accepting suggestions on 18 screens. Preview and decoded PNG matched the expected map. Copy received identical PNG bytes. The test intercepted Save and Copy in memory and did not exercise the Windows file dialog or clipboard.
+
+## P035 final layout challenge
+
+P035 2026-12-27T20:20:25.3718765+02:00. First pass on ten new fictional English and Ukrainian layouts. All eight supported categories appear in each. The P034 detector covered 100/135 under the correct category in both modes. Any-category coverage was 103/135 automatically and 107/135 with all suggestions. Clear controls were 31/37 and 30/37. Of 19 unmatched masks, 12 were selected. Only the video editor passed every field and control. Even after review, 28 fields retained exposed pixels, including nine on the skewed fax. These are synthetic coverage checks, with no export test or detector tuning in this milestone.
+
+[Findings](PrivacyBro-Finale/Findings.md) · [Offline viewer](PrivacyBro-Finale/Review.html) · [Detailed results](PrivacyBro-Finale/RESULTS.md). Use the --finale --regression flags with scripts/check_context.py and a compiled test executable for future comparisons so the original report stays intact.
+
+## P036 document recovery and 85-screen regression
+
+[Initial findings](PrivacyBro-Finale/Findings.md) · [Updated scores](PrivacyBro-Finale/After/RESULTS.md) · [Interactive comparison of selection modes](PrivacyBro-Finale/After/Review.html)
+
+| Synthetic suite | Screens | Default | All suggestions | Clear controls | Unmatched |
+|---|---:|---:|---:|---:|---:|
+| Samples | 7 | 72/72 | 72/72 | None labelled | 0 |
+| Holdout | 8 | 69/69 | 69/69 | None labelled | 0 |
+| Context | 10 | 59/59 | 59/59 | 26/26 | 0 |
+| Unseen | 10 | 51/51 | 51/51 | 30/30 | 0 |
+| Complex | 10 | 83/83 | 83/83 | 45/45 | 0 |
+| Challenge | 10 | 57/78 | 78/78 | 38/38 | 0 |
+| Identity | 10 | 36/36 | 36/36 | 24/24 | 0 |
+| Stress | 10 | 112/134 | 134/134 | 45/45 | 0 |
+| Finale | 10 | 133/135 | 135/135 | 37/37 | 0 |
+| Total | 85 | 672/717 | 717/717 | 245/245 | 0 |
+
+A field passes when the correct category covers every reference ink pixel. All previous suites retained their scores. The final ten improved from 100/135 in both modes. Automatic coverage includes 80 originals, eight similar fields, 22 blurred copies and 23 of 25 damaged copies. Two mixed-script names remain suggestions on the radio transcript and mobile history. The tilted fax improved from 2/12 to 12/12. All 37 controls stayed clear in both modes, up from 31 automatically and 30 with all suggestions.
+
+Across all nine suites, 65/85 screens passed by default and 85/85 after accepting the 45 unchecked suggestions. The Edge editor test compared 65,753,759 pixels including 2,065,674 masked pixels and 27 two-part selections. It repeated the comparison for 14,793,339 pixels on 20 screens with suggestions. Preview and decoded PNG matched the expected map. Copy received identical bytes. Save and Copy were intercepted in memory, so native dialogs and clipboard contents were outside the test.
+
+These are tuned synthetic regression cases. The test cannot establish accuracy on unfamiliar layouts, verify transcription or exclude excess masking outside labelled controls. The additional crop work can increase latency. This run did not measure scan times.
+
+## P037 screenshot regression
+
+All 85 synthetic screenshots retained the same mask order, categories, tiers, rectangles, continuations and default selections as P036. The 45 unchecked suggestions on 20 screens still require review. The other 65 screens passed by default.
+
+| Suite | Screens | Default | With suggestions | Controls clear in both | Unchecked | Unmatched |
+|---|---:|---:|---:|---:|---:|---:|
+| Samples | 7 | 72/72 | 72/72 | None labelled | 0 | 0 |
+| Holdout | 8 | 69/69 | 69/69 | None labelled | 0 | 0 |
+| Context | 10 | 59/59 | 59/59 | 26/26 | 0 | 0 |
+| Unseen | 10 | 51/51 | 51/51 | 30/30 | 0 | 0 |
+| Complex | 10 | 83/83 | 83/83 | 45/45 | 0 | 0 |
+| Challenge | 10 | 57/78 | 78/78 | 38/38 | 21 | 0 |
+| Identity | 10 | 36/36 | 36/36 | 24/24 | 0 | 0 |
+| Stress | 10 | 112/134 | 134/134 | 45/45 | 22 | 0 |
+| Finale | 10 | 133/135 | 135/135 | 37/37 | 2 | 0 |
+| Total | 85 | 672/717 | 717/717 | 245/245 | 45 | 0 |
+
+Before rebuilding the detector, the existing P036 test executable ran `sample_boxes` across all nine suites. It removes each recognized value before emitting the ordered mask array. [P036 fingerprints](scripts/p036-masks.json) contains the SHA-256 of the compact JSON array for each fixture. The [export check](scripts/check_exports.mjs) recomputes every digest, checks each checkbox in order and scores the same masks against the original keys. It never updates the reference file. The frozen Stress and Finale keys and their 20 PNGs also passed their original hash checks.
+
+Edge compared 65,753,759 pixels under default selections, including 2,065,674 masked pixels and 27 selected two-part masks. Ten images had no default selection. On the 20 screens with unchecked suggestions it checked another 14,793,339 pixels after selecting all. Preview and decoded Save output matched expected pixels. Copy received the same PNG bytes as Save.
+
+Run the [P037 checks](P037_HANDOFF.md#reproduce-the-p037-checks) to repeat the comparison. Save, Copy and native paste were intercepted. The real clipboard and save dialog were untested. These checks cover known synthetic inputs and do not validate transcription, unfamiliar layouts or possible overmasking outside the reference controls.
+
+## P038 regression and text checks
+
+The December 27 run of the nine synthetic screenshot suites retained every P037 score in the table above. All 85 ordered mask fingerprints and initial selections matched P036. Coverage was 672/717 by default and 717/717 after enabling 45 suggestions on 20 screens. All 245 controls stayed clear, with zero unmatched masks. Edge checked 65,753,759 default pixels including 2,065,674 masked pixels and 27 two-part selections, plus 14,793,339 review pixels. The final text-only changes to selection and copy handling were checked separately in Edge.
+
+The plain text tests used fabricated examples for all eight categories, repeated addresses and names, punctuation, operational numbers, emoji, Ukrainian and mixed line endings. Edge tested manual selection, adjustments, overlaps, editing during a scan, failure handling and the exact preview payload. WebView2 used the real Rust text detector with intercepted clipboard commands. These examples do not measure accuracy on unfamiliar text. No system clipboard or native Save dialog was exercised.
+
+P039 baseline · December 28, 2026. [30 synthetic documents](PrivacyBro-Text-P039/RESULTS.md) with 90 exact targets and 36 keep controls frozen before running P038. Default 87/90, five false positives, 25/30 perfect. With all suggestions 90/90, ten false positives, 23/30 perfect. All errors involved names. Untouched text checks passed for 60 outputs. No detector or UI changes. Codex GPT-6 generated the fictional cases and labels, used PowerShell, Rust and Node to build scripts/text_benchmark.rs, scripts/check_text_benchmark.mjs and scripts/benchmark_text.ps1, tested the existing rules and TypeScript replacement function, checked results and packaged PrivacyBro-Text-P039.zip (34 entries). Repeat run confirmed totals. No UI or clipboard testing in this benchmark.
+
+## P039 name fixes and full regression
+
+December 28, 2026. [Comparison and changed names](PrivacyBro-Text-P039/README.md) · [Original text scores](PrivacyBro-Text-P039/RESULTS.md) · [Revised scores](PrivacyBro-Text-P039/AFTER.md) · [Download both reports and examples](PrivacyBro-Text-P039-After.zip)
+
+| Check | Before | After |
+|---|---:|---:|
+| Text exact matches by default | 87/90 | 90/90 |
+| Text exact matches with all suggestions | 90/90 | 90/90 |
+| Text false positives, default / all | 5 / 10 | 0 / 0 |
+| Text documents exactly correct, default / all | 25 / 23 | 30 / 30 |
+| Screenshot coverage by default | 672/717 | 672/717 |
+| Screenshot coverage with all suggestions | 717/717 | 717/717 |
+| Screens completely covered, default / all | 65 / 85 | 65 / 85 |
+| Screenshot controls clear | 245/245 | 245/245 |
+| Unmatched screenshot masks | 0 | 0 |
+
+The text baseline was reproduced before editing. The 30 fictional documents and answer key stayed byte-identical. All 55 non-name matches kept their categories, boundaries and tiers. The Edge comparison checked all 30 previews, 25 intercepted copies and five disabled Copy buttons. All 60 direct replacement comparisons passed.
+
+For screenshots the previous P038 results and frozen P036 mask fingerprints are the reference. All nine suites were rerun with the updated Rust test executable. All 85 ordered fingerprints and initial checkbox states matched, including 27 selected two-part masks. Edge checked 65,753,759 pixels by default including 2,065,674 masked pixels. Another 14,793,339 pixels passed after enabling 45 suggestions on 20 images. Preview, decoded Save and intercepted Copy agreed. These are tuned synthetic cases. Native clipboard operations and dialogs were intercepted.
+
+P040 · December 28, 2026. [Unfamiliar text baseline](PrivacyBro-Text-P040/README.md). Froze 30 fictional documents, 82 sensitive spans and 52 controls before testing the unchanged P039 rules. Default 49 exact, 4 wrong categories, 29 exposed and 9 extra. All suggestions 69 exact, 5 wrong categories, 8 exposed and 23 extra. Both runs matched. All 60 formatting checks passed. P039 still scored 90/90. No fixes.
+
+## P040 fixes and full regression
+
+December 28, 2026. The [P040 comparison](PrivacyBro-Text-P040/README.md) links the first run and the updated per-document reports. The before column uses the P039 detector for all 60 texts. The first 30 were already used to tune P039. The new 30 were unfamiliar at the first run and have now been used for tuning.
+
+| Text measure | Before | After |
+|---|---:|---:|
+| P039 exact by default | 90/90 | 90/90 |
+| P040 exact by default | 49/82 | 82/82 |
+| Combined exact by default | 139/172 | 172/172 |
+| Combined fully hidden by default | 143/172 | 172/172 |
+| Fully visible by default | 29 | 0 |
+| Hidden under the wrong category by default | 4 | 0 |
+| Extra default redactions | 9 | 0 |
+| Untouched controls by default | 79/88 | 88/88 |
+| Perfect documents by default | 40/60 | 60/60 |
+| Combined exact with every suggestion | 159/172 | 172/172 |
+| Combined fully hidden with every suggestion | 164/172 | 172/172 |
+| Extra redactions with every suggestion | 23 | 0 |
+| Untouched controls with every suggestion | 69/88 | 88/88 |
+| Perfect documents with every suggestion | 39/60 | 60/60 |
+
+Exact means both boundaries and the category agree with the key. The original P040 default precision was 79.0% and recall was 59.8%. Both reached 100% on these examples. There were no partially hidden targets. The P039 output stayed byte-identical, including tiers and order. Both frozen keys and all 60 original texts were checked against their ZIPs. Direct replacement agreed in both modes for all 120 outputs. Headless Edge checked 60 previews against the labels, 49 intercepted copies and 11 cases with Copy disabled.
+
+### Screenshot comparison
+
+The reference is the previous P039 screenshot run and the P036 fingerprints. The updated Rust executable rescanned all 85 images. The table shows targets fully covered with the right category. All ordered fingerprints and initial checkbox states matched, including 27 selected two-part masks.
+
+| Suite | Images | Default before | Default after | After review | Controls clear |
+|---|---:|---:|---:|---:|---:|
+| Samples | 7 | 72/72 | 72/72 | 72/72 | 0/0 |
+| Holdout | 8 | 69/69 | 69/69 | 69/69 | 0/0 |
+| Context | 10 | 59/59 | 59/59 | 59/59 | 26/26 |
+| Unseen | 10 | 51/51 | 51/51 | 51/51 | 30/30 |
+| Complex | 10 | 83/83 | 83/83 | 83/83 | 45/45 |
+| Challenge | 10 | 57/78 | 57/78 | 78/78 | 38/38 |
+| Identity | 10 | 36/36 | 36/36 | 36/36 | 24/24 |
+| Stress | 10 | 112/134 | 112/134 | 134/134 | 45/45 |
+| Finale | 10 | 133/135 | 133/135 | 135/135 | 37/37 |
+| Total | 85 | 672/717 | 672/717 | 717/717 | 245/245 |
+
+Before and after, 65/85 images had full coverage by default. Enabling the 45 low-confidence suggestions across 20 images brought coverage to 85/85. All controls stayed clear in both modes and no mask was unmatched. Edge compared preview and decoded PNG output across 65,753,759 pixels by default, including 2,065,674 masked pixels, and another 14,793,339 pixels with suggestions enabled. Intercepted copy bytes matched the saved PNG bytes. Native dialogs and the system clipboard were outside this check.
+
+Both text sets and all screenshot sets contain known synthetic cases. These results measure regression on those cases. Independent human scoring and accuracy on unseen data remain open.
+
+## P041 unseen text baseline · December 28, 2026
+
+[Summary and examples](PrivacyBro-Text-P041/README.md) · [Per-document results](PrivacyBro-Text-P041/RESULTS.md) · [Original test pack](PrivacyBro-Text-P041.zip)
+
+The unchanged P040 rules identified 212/313 exact targets by default and 271/313 with all suggestions. Complete coverage was 216/313 and 280/313. There were 94 fully visible and three partly visible default targets. Enabling every suggestion left 22 visible and 11 partial. Extra predictions rose from 27 to 79. Perfect documents rose from 37/120 to 46/120. Default output left 11/20 negative documents untouched, compared with 3/20 with all suggestions. The direct replacement check passed for 240 outputs. All 120 default previews, 103 intercepted copies and 17 disabled Copy buttons behaved as expected for the detector output. These known synthetic cases require independent review.
+
+## P042 · Offline comparison · December 28, 2026
+
+[All results and methods](PrivacyBro-Text-P042/RESULTS.md) · [Document-level name comparison](PrivacyBro-Text-P042/DOCUMENTS.md)
+
+On 180 fictional documents with 485 targets, default rules matched 384 exactly, AI alone 142, and the main additive hybrid 436. Only names are supported by the model among the eight categories. Of 190 names these methods found 105, 142 and 157 respectively. The exploratory confirmation-only strategy matched 145 names exactly and retained all defaults, for 424/485 exact overall. The 27 unrelated default predictions remained. On P041 alone this raised recall from 67.7% to 80.5% and precision from 86.2% to 88.1%. No changes were made to application behavior. These are comparisons on known data, not an independent holdout.
+
+## P042 implementation and full regression · December 28, 2026
+
+[Text results by case and category](PrivacyBro-Text-P042/AFTER.md) · [Earlier AI comparison](PrivacyBro-Text-P042/RESULTS.md)
+
+The before column uses the original desktop rules captured before implementation. The after column uses production AI confirmation and numerical context scoring. Each occurrence is counted once. An exact match has both correct boundaries and the correct category.
+
+| Selection and metric | Before | After |
+|---|---:|---:|
+| Default text matches | 384/485 | 436/485 |
+| Default precision | 91.9% | 98.4% |
+| Default recall | 79.2% | 89.9% |
+| Extra default predictions | 27 | 4 |
+| Fully covered text targets | 388 | 436 |
+| Partial / entirely visible targets | 3 / 94 | 3 / 46 |
+| Documents with an exposure | 65/180 | 35/180 |
+| Perfect documents | 97/180 | 143/180 |
+| Exact text matches with all suggestions | 443/485 | 455/485 |
+| Screenshot targets fully covered by default | 672/717 | 672/717 |
+| Screenshot targets covered with all suggestions | 717/717 | 717/717 |
+| Fully covered screenshots by default | 65/85 | 65/85 |
+| Screenshot controls clear | 245/245 | 245/245 |
+| Unmatched screenshot masks | 0 | 0 |
+
+The 52 exact gains include 40 confirmed names, eight newly hidden document numbers and four corrected tax categories. No previously exact target or covered character in a labelled span was lost. The remaining four default extras are name guesses in P041 files 048, 079 and 083. All 31 negative documents stayed unchanged by default. Three documents with sensitive data had no default selection. Use manual review even if the selection list is empty.
+
+All nine screenshot suites were rescanned with the new Rust test executable. All ordered fingerprints and initial checkbox states matched P036. The 45 initially unchecked suggestions on 20 screenshots were still optional. Preview and decoded PNG checks passed for 65,753,759 default pixels including 2,065,674 masked pixels. Another 14,793,339 pixels passed after selecting the optional masks. Intercepted copy bytes matched the saved PNGs.
+
+The editor checks used intercepted native calls. Text passed 180 previews, 146 intercepted copies, 34 disabled Copy checks and 360 direct replacements. These are known synthetic regression sets. The results do not establish accuracy on unfamiliar data.
+
+P043 · [120 unfamiliar text examples](PrivacyBro-Text-P043/README.md) scored with unchanged P042. Default 198/262 exact, 81.8% precision, 75.6% recall and 32 extras. With all suggestions 212/262 exact, 65.0% precision, 80.9% recall and 82 extras. The earlier 180 texts reproduced their previous results.
+
+## P043 numerical classification
+
+[Detailed comparison for all 300 documents](PrivacyBro-Text-P043/AFTER.md). Exact default matches rose from 634/747 to 680/747. Precision rose from 92.6% to 98.7% and recall from 84.9% to 91.0%. Extra default redactions fell from 36 to four. All 51 negative documents stayed clear by default. The earlier 180 cases preserved every previous exact match and gained three. The 120 P043 cases gained 43, with all 126 numeric targets matched exactly. Twenty P043 name occurrences remained partly or fully visible and one was masked too broadly.
+
+All suggestions raised exact matches from 667 to 712 and reduced extras from 130 to 89. Selecting everything still introduces unnecessary masks. No previously hidden target character became visible in either mode. The test is a regression check on known synthetic examples.

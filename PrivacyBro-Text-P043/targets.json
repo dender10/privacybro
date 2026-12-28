@@ -1,0 +1,2982 @@
+[
+  {
+    "file": "001.txt",
+    "title": "Kayak rental",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 18,
+        "end": 22
+      },
+      {
+        "kind": "name",
+        "start": 63,
+        "end": 75
+      },
+      {
+        "kind": "phone",
+        "start": 103,
+        "end": 118
+      }
+    ]
+  },
+  {
+    "file": "002.txt",
+    "title": "Нічна евакуація",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 20,
+        "end": 32
+      },
+      {
+        "kind": "keep",
+        "start": 50,
+        "end": 63
+      },
+      {
+        "kind": "phone",
+        "start": 94,
+        "end": 107
+      }
+    ]
+  },
+  {
+    "file": "003.txt",
+    "title": "Sound check",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 9,
+        "end": 14
+      },
+      {
+        "kind": "name",
+        "start": 31,
+        "end": 42
+      },
+      {
+        "kind": "email",
+        "start": 44,
+        "end": 63
+      },
+      {
+        "kind": "name",
+        "start": 77,
+        "end": 87
+      }
+    ]
+  },
+  {
+    "file": "004.txt",
+    "title": "Donor wall",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 29,
+        "end": 42
+      },
+      {
+        "kind": "keep",
+        "start": 91,
+        "end": 94
+      },
+      {
+        "kind": "email",
+        "start": 100,
+        "end": 129
+      }
+    ]
+  },
+  {
+    "file": "005.txt",
+    "title": "Знайдений телефон",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "phone",
+        "start": 43,
+        "end": 56
+      },
+      {
+        "kind": "name",
+        "start": 86,
+        "end": 96
+      },
+      {
+        "kind": "keep",
+        "start": 119,
+        "end": 124
+      }
+    ]
+  },
+  {
+    "file": "006.txt",
+    "title": "Community orchestra",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 16,
+        "end": 27
+      },
+      {
+        "kind": "name",
+        "start": 33,
+        "end": 44
+      },
+      {
+        "kind": "keep",
+        "start": 84,
+        "end": 86
+      }
+    ]
+  },
+  {
+    "file": "007.txt",
+    "title": "Кастинг",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 16,
+        "end": 27
+      },
+      {
+        "kind": "name",
+        "start": 68,
+        "end": 76
+      },
+      {
+        "kind": "keep",
+        "start": 99,
+        "end": 114
+      }
+    ]
+  },
+  {
+    "file": "008.txt",
+    "title": "Kitchen rota",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 0,
+        "end": 8
+      },
+      {
+        "kind": "name",
+        "start": 31,
+        "end": 39
+      },
+      {
+        "kind": "name",
+        "start": 42,
+        "end": 63
+      },
+      {
+        "kind": "email",
+        "start": 108,
+        "end": 130
+      }
+    ]
+  },
+  {
+    "file": "009.txt",
+    "title": "Namesake confusion",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 21,
+        "end": 29
+      },
+      {
+        "kind": "keep",
+        "start": 46,
+        "end": 48
+      },
+      {
+        "kind": "email",
+        "start": 54,
+        "end": 72
+      },
+      {
+        "kind": "name",
+        "start": 84,
+        "end": 92
+      }
+    ]
+  },
+  {
+    "file": "010.txt",
+    "title": "Лікарняна черга",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 23,
+        "end": 28
+      },
+      {
+        "kind": "name",
+        "start": 41,
+        "end": 51
+      },
+      {
+        "kind": "phone",
+        "start": 78,
+        "end": 91
+      }
+    ]
+  },
+  {
+    "file": "011.txt",
+    "title": "Dial-in minutes",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 15,
+        "end": 30
+      },
+      {
+        "kind": "phone",
+        "start": 59,
+        "end": 76
+      },
+      {
+        "kind": "name",
+        "start": 79,
+        "end": 86
+      },
+      {
+        "kind": "keep",
+        "start": 99,
+        "end": 105
+      }
+    ]
+  },
+  {
+    "file": "012.txt",
+    "title": "Підпис фотографа",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 19,
+        "end": 30
+      },
+      {
+        "kind": "name",
+        "start": 36,
+        "end": 47
+      },
+      {
+        "kind": "keep",
+        "start": 75,
+        "end": 79
+      }
+    ]
+  },
+  {
+    "file": "013.txt",
+    "title": "Screen reader feedback",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 51,
+        "end": 64
+      },
+      {
+        "kind": "email",
+        "start": 97,
+        "end": 125
+      },
+      {
+        "kind": "name",
+        "start": 130,
+        "end": 145
+      }
+    ]
+  },
+  {
+    "file": "014.txt",
+    "title": "Snow delay",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 22,
+        "end": 36
+      },
+      {
+        "kind": "name",
+        "start": 82,
+        "end": 92
+      },
+      {
+        "kind": "phone",
+        "start": 118,
+        "end": 133
+      }
+    ]
+  },
+  {
+    "file": "015.txt",
+    "title": "Майстерня",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 19,
+        "end": 28
+      },
+      {
+        "kind": "name",
+        "start": 57,
+        "end": 65
+      },
+      {
+        "kind": "keep",
+        "start": 82,
+        "end": 92
+      }
+    ]
+  },
+  {
+    "file": "016.txt",
+    "title": "Emergency voicemail",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 11,
+        "end": 21
+      },
+      {
+        "kind": "keep",
+        "start": 47,
+        "end": 57
+      },
+      {
+        "kind": "phone",
+        "start": 95,
+        "end": 112
+      }
+    ]
+  },
+  {
+    "file": "017.txt",
+    "title": "Книжковий обмін",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 8,
+        "end": 15
+      },
+      {
+        "kind": "name",
+        "start": 31,
+        "end": 41
+      },
+      {
+        "kind": "keep",
+        "start": 60,
+        "end": 63
+      },
+      {
+        "kind": "email",
+        "start": 102,
+        "end": 122
+      }
+    ]
+  },
+  {
+    "file": "018.txt",
+    "title": "Stage manager",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 4,
+        "end": 20
+      },
+      {
+        "kind": "keep",
+        "start": 32,
+        "end": 33
+      },
+      {
+        "kind": "phone",
+        "start": 66,
+        "end": 81
+      }
+    ]
+  },
+  {
+    "file": "019.txt",
+    "title": "Portrait caption",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 23,
+        "end": 38
+      },
+      {
+        "kind": "name",
+        "start": 75,
+        "end": 83
+      },
+      {
+        "kind": "keep",
+        "start": 97,
+        "end": 105
+      }
+    ]
+  },
+  {
+    "file": "020.txt",
+    "title": "Суботник",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 24,
+        "end": 33
+      },
+      {
+        "kind": "keep",
+        "start": 46,
+        "end": 56
+      },
+      {
+        "kind": "phone",
+        "start": 107,
+        "end": 120
+      }
+    ]
+  },
+  {
+    "file": "021.txt",
+    "title": "Study group",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "email",
+        "start": 14,
+        "end": 40
+      },
+      {
+        "kind": "email",
+        "start": 52,
+        "end": 77
+      },
+      {
+        "kind": "keep",
+        "start": 124,
+        "end": 138
+      }
+    ]
+  },
+  {
+    "file": "022.txt",
+    "title": "Відеодзвінок",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 23,
+        "end": 34
+      },
+      {
+        "kind": "name",
+        "start": 51,
+        "end": 57
+      },
+      {
+        "kind": "email",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "kind": "phone",
+        "start": 121,
+        "end": 134
+      }
+    ]
+  },
+  {
+    "file": "023.txt",
+    "title": "School pickup",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 7,
+        "end": 17
+      },
+      {
+        "kind": "phone",
+        "start": 63,
+        "end": 80
+      },
+      {
+        "kind": "phone",
+        "start": 90,
+        "end": 107
+      },
+      {
+        "kind": "keep",
+        "start": 130,
+        "end": 134
+      }
+    ]
+  },
+  {
+    "file": "024.txt",
+    "title": "Spelling request",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 30,
+        "end": 43
+      },
+      {
+        "kind": "name",
+        "start": 67,
+        "end": 80
+      },
+      {
+        "kind": "keep",
+        "start": 113,
+        "end": 118
+      }
+    ]
+  },
+  {
+    "file": "025.txt",
+    "title": "Підміна екскурсовода",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 18,
+        "end": 30
+      },
+      {
+        "kind": "name",
+        "start": 39,
+        "end": 52
+      },
+      {
+        "kind": "keep",
+        "start": 68,
+        "end": 81
+      },
+      {
+        "kind": "email",
+        "start": 94,
+        "end": 116
+      }
+    ]
+  },
+  {
+    "file": "026.txt",
+    "title": "Research visa",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "passport",
+        "start": 18,
+        "end": 27
+      },
+      {
+        "kind": "passport",
+        "start": 58,
+        "end": 66
+      },
+      {
+        "kind": "keep",
+        "start": 108,
+        "end": 114
+      }
+    ]
+  },
+  {
+    "file": "027.txt",
+    "title": "Копія витягу",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 19,
+        "end": 30
+      },
+      {
+        "kind": "tax",
+        "start": 60,
+        "end": 70
+      },
+      {
+        "kind": "keep",
+        "start": 96,
+        "end": 106
+      }
+    ]
+  },
+  {
+    "file": "028.txt",
+    "title": "Temporary access",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 5,
+        "end": 7
+      },
+      {
+        "kind": "identity",
+        "start": 46,
+        "end": 55
+      },
+      {
+        "kind": "passport",
+        "start": 86,
+        "end": 94
+      },
+      {
+        "kind": "name",
+        "start": 103,
+        "end": 114
+      }
+    ]
+  },
+  {
+    "file": "029.txt",
+    "title": "Registry correction",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "identity",
+        "start": 60,
+        "end": 69
+      },
+      {
+        "kind": "keep",
+        "start": 96,
+        "end": 105
+      }
+    ]
+  },
+  {
+    "file": "030.txt",
+    "title": "Нотаріальний запит",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 3,
+        "end": 12
+      },
+      {
+        "kind": "passport",
+        "start": 22,
+        "end": 31
+      },
+      {
+        "kind": "keep",
+        "start": 71,
+        "end": 81
+      },
+      {
+        "kind": "email",
+        "start": 96,
+        "end": 119
+      }
+    ]
+  },
+  {
+    "file": "031.txt",
+    "title": "Benefits claim",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 9,
+        "end": 19
+      },
+      {
+        "kind": "tax",
+        "start": 38,
+        "end": 48
+      },
+      {
+        "kind": "keep",
+        "start": 71,
+        "end": 81
+      }
+    ]
+  },
+  {
+    "file": "032.txt",
+    "title": "Контракт моряка",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 6,
+        "end": 18
+      },
+      {
+        "kind": "name",
+        "start": 36,
+        "end": 46
+      },
+      {
+        "kind": "passport",
+        "start": 70,
+        "end": 78
+      }
+    ]
+  },
+  {
+    "file": "033.txt",
+    "title": "Document handover",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 15,
+        "end": 20
+      },
+      {
+        "kind": "passport",
+        "start": 43,
+        "end": 51
+      },
+      {
+        "kind": "tax",
+        "start": 81,
+        "end": 91
+      },
+      {
+        "kind": "name",
+        "start": 105,
+        "end": 117
+      }
+    ]
+  },
+  {
+    "file": "034.txt",
+    "title": "Lease verification",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 45,
+        "end": 54
+      },
+      {
+        "kind": "identity",
+        "start": 109,
+        "end": 118
+      },
+      {
+        "kind": "phone",
+        "start": 125,
+        "end": 140
+      }
+    ]
+  },
+  {
+    "file": "035.txt",
+    "title": "Сімейний архів",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 33,
+        "end": 43
+      },
+      {
+        "kind": "passport",
+        "start": 60,
+        "end": 69
+      },
+      {
+        "kind": "keep",
+        "start": 84,
+        "end": 90
+      }
+    ]
+  },
+  {
+    "file": "036.txt",
+    "title": "Consular receipt",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 14,
+        "end": 22
+      },
+      {
+        "kind": "passport",
+        "start": 30,
+        "end": 38
+      },
+      {
+        "kind": "name",
+        "start": 53,
+        "end": 62
+      },
+      {
+        "kind": "passport",
+        "start": 70,
+        "end": 78
+      },
+      {
+        "kind": "keep",
+        "start": 95,
+        "end": 111
+      }
+    ]
+  },
+  {
+    "file": "037.txt",
+    "title": "Перевірка платника",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "tax",
+        "start": 53,
+        "end": 63
+      },
+      {
+        "kind": "tax",
+        "start": 75,
+        "end": 85
+      },
+      {
+        "kind": "keep",
+        "start": 119,
+        "end": 129
+      }
+    ]
+  },
+  {
+    "file": "038.txt",
+    "title": "Passport queue",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "passport",
+        "start": 57,
+        "end": 66
+      },
+      {
+        "kind": "name",
+        "start": 76,
+        "end": 85
+      },
+      {
+        "kind": "keep",
+        "start": 114,
+        "end": 119
+      }
+    ]
+  },
+  {
+    "file": "039.txt",
+    "title": "Payroll migration",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 16,
+        "end": 25
+      },
+      {
+        "kind": "identity",
+        "start": 74,
+        "end": 83
+      },
+      {
+        "kind": "tax",
+        "start": 100,
+        "end": 110
+      }
+    ]
+  },
+  {
+    "file": "040.txt",
+    "title": "Вступна кампанія",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 30,
+        "end": 37
+      },
+      {
+        "kind": "name",
+        "start": 49,
+        "end": 60
+      },
+      {
+        "kind": "identity",
+        "start": 74,
+        "end": 83
+      },
+      {
+        "kind": "email",
+        "start": 91,
+        "end": 113
+      }
+    ]
+  },
+  {
+    "file": "041.txt",
+    "title": "Surname update",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 15,
+        "end": 28
+      },
+      {
+        "kind": "passport",
+        "start": 46,
+        "end": 54
+      },
+      {
+        "kind": "keep",
+        "start": 127,
+        "end": 132
+      }
+    ]
+  },
+  {
+    "file": "042.txt",
+    "title": "Обмін посвідчення",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 9,
+        "end": 17
+      },
+      {
+        "kind": "tax",
+        "start": 48,
+        "end": 58
+      },
+      {
+        "kind": "identity",
+        "start": 85,
+        "end": 94
+      }
+    ]
+  },
+  {
+    "file": "043.txt",
+    "title": "Embassy callback",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 10,
+        "end": 20
+      },
+      {
+        "kind": "phone",
+        "start": 41,
+        "end": 56
+      },
+      {
+        "kind": "passport",
+        "start": 85,
+        "end": 93
+      }
+    ]
+  },
+  {
+    "file": "044.txt",
+    "title": "Archive index",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 7,
+        "end": 14
+      },
+      {
+        "kind": "identity",
+        "start": 66,
+        "end": 75
+      },
+      {
+        "kind": "identity",
+        "start": 86,
+        "end": 95
+      }
+    ]
+  },
+  {
+    "file": "045.txt",
+    "title": "Страхування багажу",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 16,
+        "end": 30
+      },
+      {
+        "kind": "passport",
+        "start": 66,
+        "end": 75
+      },
+      {
+        "kind": "keep",
+        "start": 97,
+        "end": 108
+      }
+    ]
+  },
+  {
+    "file": "046.txt",
+    "title": "Quarterly filing",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "tax",
+        "start": 57,
+        "end": 67
+      },
+      {
+        "kind": "keep",
+        "start": 98,
+        "end": 108
+      }
+    ]
+  },
+  {
+    "file": "047.txt",
+    "title": "Повторний вхід",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "passport",
+        "start": 44,
+        "end": 52
+      },
+      {
+        "kind": "keep",
+        "start": 74,
+        "end": 80
+      },
+      {
+        "kind": "phone",
+        "start": 117,
+        "end": 130
+      }
+    ]
+  },
+  {
+    "file": "048.txt",
+    "title": "Split ownership",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 10,
+        "end": 20
+      },
+      {
+        "kind": "tax",
+        "start": 27,
+        "end": 37
+      },
+      {
+        "kind": "name",
+        "start": 48,
+        "end": 58
+      },
+      {
+        "kind": "tax",
+        "start": 65,
+        "end": 75
+      },
+      {
+        "kind": "keep",
+        "start": 86,
+        "end": 89
+      }
+    ]
+  },
+  {
+    "file": "049.txt",
+    "title": "Wrong identity column",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 14,
+        "end": 23
+      },
+      {
+        "kind": "identity",
+        "start": 61,
+        "end": 70
+      },
+      {
+        "kind": "email",
+        "start": 127,
+        "end": 149
+      }
+    ]
+  },
+  {
+    "file": "050.txt",
+    "title": "Черга на кордоні",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 17,
+        "end": 27
+      },
+      {
+        "kind": "name",
+        "start": 35,
+        "end": 43
+      },
+      {
+        "kind": "passport",
+        "start": 65,
+        "end": 73
+      },
+      {
+        "kind": "name",
+        "start": 85,
+        "end": 94
+      },
+      {
+        "kind": "passport",
+        "start": 104,
+        "end": 112
+      }
+    ]
+  },
+  {
+    "file": "051.txt",
+    "title": "Damaged goods",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 54,
+        "end": 60
+      },
+      {
+        "kind": "card",
+        "start": 79,
+        "end": 98
+      }
+    ]
+  },
+  {
+    "file": "052.txt",
+    "title": "Премія перекладачу",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 14,
+        "end": 25
+      },
+      {
+        "kind": "iban",
+        "start": 42,
+        "end": 78
+      },
+      {
+        "kind": "name",
+        "start": 90,
+        "end": 100
+      },
+      {
+        "kind": "tax",
+        "start": 124,
+        "end": 134
+      }
+    ]
+  },
+  {
+    "file": "053.txt",
+    "title": "Currency correction",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "iban",
+        "start": 31,
+        "end": 58
+      },
+      {
+        "kind": "iban",
+        "start": 66,
+        "end": 93
+      },
+      {
+        "kind": "keep",
+        "start": 111,
+        "end": 117
+      }
+    ]
+  },
+  {
+    "file": "054.txt",
+    "title": "Gym freeze",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 7,
+        "end": 17
+      },
+      {
+        "kind": "card",
+        "start": 57,
+        "end": 76
+      },
+      {
+        "kind": "card",
+        "start": 104,
+        "end": 120
+      }
+    ]
+  },
+  {
+    "file": "055.txt",
+    "title": "Застава за інструмент",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "card",
+        "start": 22,
+        "end": 41
+      },
+      {
+        "kind": "name",
+        "start": 65,
+        "end": 71
+      },
+      {
+        "kind": "keep",
+        "start": 94,
+        "end": 104
+      }
+    ]
+  },
+  {
+    "file": "056.txt",
+    "title": "Promotion reversal",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 15,
+        "end": 21
+      },
+      {
+        "kind": "iban",
+        "start": 81,
+        "end": 103
+      },
+      {
+        "kind": "email",
+        "start": 127,
+        "end": 148
+      }
+    ]
+  },
+  {
+    "file": "057.txt",
+    "title": "Виплата стипендії",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 5,
+        "end": 15
+      },
+      {
+        "kind": "iban",
+        "start": 43,
+        "end": 79
+      },
+      {
+        "kind": "card",
+        "start": 100,
+        "end": 119
+      },
+      {
+        "kind": "keep",
+        "start": 131,
+        "end": 136
+      }
+    ]
+  },
+  {
+    "file": "058.txt",
+    "title": "Audit trail",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 13,
+        "end": 29
+      },
+      {
+        "kind": "card",
+        "start": 48,
+        "end": 64
+      },
+      {
+        "kind": "name",
+        "start": 72,
+        "end": 83
+      }
+    ]
+  },
+  {
+    "file": "059.txt",
+    "title": "Shared studio",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "iban",
+        "start": 21,
+        "end": 54
+      },
+      {
+        "kind": "keep",
+        "start": 65,
+        "end": 73
+      },
+      {
+        "kind": "name",
+        "start": 124,
+        "end": 134
+      }
+    ]
+  },
+  {
+    "file": "060.txt",
+    "title": "Помилковий переказ",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "card",
+        "start": 15,
+        "end": 34
+      },
+      {
+        "kind": "card",
+        "start": 51,
+        "end": 70
+      },
+      {
+        "kind": "keep",
+        "start": 91,
+        "end": 98
+      }
+    ]
+  },
+  {
+    "file": "061.txt",
+    "title": "Wedding vendor",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "iban",
+        "start": 41,
+        "end": 70
+      },
+      {
+        "kind": "card",
+        "start": 109,
+        "end": 128
+      },
+      {
+        "kind": "keep",
+        "start": 155,
+        "end": 165
+      }
+    ]
+  },
+  {
+    "file": "062.txt",
+    "title": "Розрахунок за пальне",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 4,
+        "end": 14
+      },
+      {
+        "kind": "card",
+        "start": 52,
+        "end": 68
+      },
+      {
+        "kind": "email",
+        "start": 87,
+        "end": 111
+      }
+    ]
+  },
+  {
+    "file": "063.txt",
+    "title": "Currency exchange",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 18,
+        "end": 27
+      },
+      {
+        "kind": "iban",
+        "start": 60,
+        "end": 87
+      },
+      {
+        "kind": "phone",
+        "start": 114,
+        "end": 129
+      }
+    ]
+  },
+  {
+    "file": "064.txt",
+    "title": "Terminal swap",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 7,
+        "end": 23
+      },
+      {
+        "kind": "card",
+        "start": 90,
+        "end": 106
+      }
+    ]
+  },
+  {
+    "file": "065.txt",
+    "title": "Оплата гуртка",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "card",
+        "start": 43,
+        "end": 62
+      },
+      {
+        "kind": "keep",
+        "start": 72,
+        "end": 77
+      },
+      {
+        "kind": "iban",
+        "start": 107,
+        "end": 143
+      }
+    ]
+  },
+  {
+    "file": "066.txt",
+    "title": "Charity raffle",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 13,
+        "end": 25
+      },
+      {
+        "kind": "iban",
+        "start": 67,
+        "end": 94
+      },
+      {
+        "kind": "keep",
+        "start": 108,
+        "end": 117
+      }
+    ]
+  },
+  {
+    "file": "067.txt",
+    "title": "Гонорар авторці",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 13,
+        "end": 22
+      },
+      {
+        "kind": "name",
+        "start": 32,
+        "end": 46
+      },
+      {
+        "kind": "card",
+        "start": 75,
+        "end": 94
+      },
+      {
+        "kind": "tax",
+        "start": 103,
+        "end": 113
+      }
+    ]
+  },
+  {
+    "file": "068.txt",
+    "title": "Account switch",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "iban",
+        "start": 14,
+        "end": 36
+      },
+      {
+        "kind": "iban",
+        "start": 84,
+        "end": 111
+      },
+      {
+        "kind": "keep",
+        "start": 129,
+        "end": 139
+      }
+    ]
+  },
+  {
+    "file": "069.txt",
+    "title": "Lost wallet alert",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "card",
+        "start": 28,
+        "end": 47
+      },
+      {
+        "kind": "card",
+        "start": 52,
+        "end": 71
+      },
+      {
+        "kind": "keep",
+        "start": 103,
+        "end": 107
+      },
+      {
+        "kind": "phone",
+        "start": 122,
+        "end": 139
+      }
+    ]
+  },
+  {
+    "file": "070.txt",
+    "title": "Повернення коштів за зал",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 11,
+        "end": 18
+      },
+      {
+        "kind": "iban",
+        "start": 58,
+        "end": 94
+      },
+      {
+        "kind": "name",
+        "start": 112,
+        "end": 123
+      },
+      {
+        "kind": "email",
+        "start": 125,
+        "end": 145
+      }
+    ]
+  },
+  {
+    "file": "071.txt",
+    "title": "Data mapping",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "phone",
+        "start": 87,
+        "end": 104
+      },
+      {
+        "kind": "keep",
+        "start": 105,
+        "end": 115
+      },
+      {
+        "kind": "name",
+        "start": 116,
+        "end": 125
+      }
+    ]
+  },
+  {
+    "file": "072.txt",
+    "title": "Електронний пропуск",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 10,
+        "end": 20
+      },
+      {
+        "kind": "name",
+        "start": 39,
+        "end": 43
+      },
+      {
+        "kind": "name",
+        "start": 54,
+        "end": 59
+      },
+      {
+        "kind": "phone",
+        "start": 71,
+        "end": 84
+      },
+      {
+        "kind": "keep",
+        "start": 98,
+        "end": 108
+      }
+    ]
+  },
+  {
+    "file": "073.txt",
+    "title": "Chat export",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 8,
+        "end": 15
+      },
+      {
+        "kind": "email",
+        "start": 17,
+        "end": 40
+      },
+      {
+        "kind": "keep",
+        "start": 49,
+        "end": 60
+      },
+      {
+        "kind": "name",
+        "start": 71,
+        "end": 82
+      }
+    ]
+  },
+  {
+    "file": "074.txt",
+    "title": "Nested contact",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 57,
+        "end": 69
+      },
+      {
+        "kind": "phone",
+        "start": 78,
+        "end": 95
+      },
+      {
+        "kind": "name",
+        "start": 105,
+        "end": 114
+      },
+      {
+        "kind": "tax",
+        "start": 127,
+        "end": 137
+      }
+    ]
+  },
+  {
+    "file": "075.txt",
+    "title": "Список рейсу",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 28,
+        "end": 31
+      },
+      {
+        "kind": "name",
+        "start": 32,
+        "end": 46
+      },
+      {
+        "kind": "passport",
+        "start": 47,
+        "end": 55
+      },
+      {
+        "kind": "keep",
+        "start": 56,
+        "end": 61
+      },
+      {
+        "kind": "keep",
+        "start": 63,
+        "end": 66
+      },
+      {
+        "kind": "name",
+        "start": 67,
+        "end": 77
+      },
+      {
+        "kind": "passport",
+        "start": 78,
+        "end": 86
+      },
+      {
+        "kind": "keep",
+        "start": 87,
+        "end": 92
+      }
+    ]
+  },
+  {
+    "file": "076.txt",
+    "title": "Ticket comment",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 10,
+        "end": 17
+      },
+      {
+        "kind": "email",
+        "start": 26,
+        "end": 51
+      },
+      {
+        "kind": "phone",
+        "start": 58,
+        "end": 75
+      },
+      {
+        "kind": "keep",
+        "start": 98,
+        "end": 108
+      }
+    ]
+  },
+  {
+    "file": "077.txt",
+    "title": "QR payload",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 41,
+        "end": 53
+      },
+      {
+        "kind": "phone",
+        "start": 58,
+        "end": 71
+      },
+      {
+        "kind": "email",
+        "start": 78,
+        "end": 98
+      },
+      {
+        "kind": "keep",
+        "start": 121,
+        "end": 127
+      }
+    ]
+  },
+  {
+    "file": "078.txt",
+    "title": "Оновлення бази",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 6,
+        "end": 9
+      },
+      {
+        "kind": "name",
+        "start": 37,
+        "end": 49
+      },
+      {
+        "kind": "tax",
+        "start": 58,
+        "end": 68
+      },
+      {
+        "kind": "identity",
+        "start": 83,
+        "end": 92
+      }
+    ]
+  },
+  {
+    "file": "079.txt",
+    "title": "CSV punctuation",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 76,
+        "end": 86
+      },
+      {
+        "kind": "name",
+        "start": 88,
+        "end": 102
+      },
+      {
+        "kind": "email",
+        "start": 104,
+        "end": 124
+      }
+    ]
+  },
+  {
+    "file": "080.txt",
+    "title": "Зворотний порядок",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "phone",
+        "start": 0,
+        "end": 13
+      },
+      {
+        "kind": "identity",
+        "start": 32,
+        "end": 41
+      },
+      {
+        "kind": "tax",
+        "start": 60,
+        "end": 70
+      },
+      {
+        "kind": "keep",
+        "start": 88,
+        "end": 98
+      }
+    ]
+  },
+  {
+    "file": "081.txt",
+    "title": "Cancelled repair",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 67,
+        "end": 77
+      },
+      {
+        "kind": "phone",
+        "start": 102,
+        "end": 119
+      },
+      {
+        "kind": "name",
+        "start": 208,
+        "end": 218
+      },
+      {
+        "kind": "email",
+        "start": 253,
+        "end": 276
+      }
+    ]
+  },
+  {
+    "file": "082.txt",
+    "title": "Оренда костюмів",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 58,
+        "end": 69
+      },
+      {
+        "kind": "card",
+        "start": 89,
+        "end": 108
+      },
+      {
+        "kind": "name",
+        "start": 182,
+        "end": 193
+      },
+      {
+        "kind": "keep",
+        "start": 200,
+        "end": 205
+      },
+      {
+        "kind": "phone",
+        "start": 220,
+        "end": 233
+      }
+    ]
+  },
+  {
+    "file": "083.txt",
+    "title": "Ticket reassignment",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 5,
+        "end": 15
+      },
+      {
+        "kind": "phone",
+        "start": 57,
+        "end": 72
+      },
+      {
+        "kind": "name",
+        "start": 130,
+        "end": 138
+      },
+      {
+        "kind": "name",
+        "start": 181,
+        "end": 195
+      },
+      {
+        "kind": "phone",
+        "start": 206,
+        "end": 219
+      }
+    ]
+  },
+  {
+    "file": "084.txt",
+    "title": "Accommodation search",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 24,
+        "end": 38
+      },
+      {
+        "kind": "keep",
+        "start": 144,
+        "end": 150
+      },
+      {
+        "kind": "email",
+        "start": 182,
+        "end": 201
+      },
+      {
+        "kind": "email",
+        "start": 205,
+        "end": 229
+      }
+    ]
+  },
+  {
+    "file": "085.txt",
+    "title": "Три покоління",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 28,
+        "end": 38
+      },
+      {
+        "kind": "name",
+        "start": 64,
+        "end": 74
+      },
+      {
+        "kind": "passport",
+        "start": 164,
+        "end": 173
+      },
+      {
+        "kind": "identity",
+        "start": 197,
+        "end": 206
+      },
+      {
+        "kind": "keep",
+        "start": 221,
+        "end": 225
+      }
+    ]
+  },
+  {
+    "file": "086.txt",
+    "title": "Account recovery",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "email",
+        "start": 56,
+        "end": 77
+      },
+      {
+        "kind": "phone",
+        "start": 139,
+        "end": 156
+      },
+      {
+        "kind": "keep",
+        "start": 205,
+        "end": 215
+      },
+      {
+        "kind": "name",
+        "start": 266,
+        "end": 275
+      }
+    ]
+  },
+  {
+    "file": "087.txt",
+    "title": "Довідка з банку",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 29,
+        "end": 39
+      },
+      {
+        "kind": "iban",
+        "start": 130,
+        "end": 166
+      },
+      {
+        "kind": "iban",
+        "start": 184,
+        "end": 220
+      },
+      {
+        "kind": "keep",
+        "start": 245,
+        "end": 255
+      },
+      {
+        "kind": "email",
+        "start": 298,
+        "end": 318
+      }
+    ]
+  },
+  {
+    "file": "088.txt",
+    "title": "Lost in translation",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 31,
+        "end": 41
+      },
+      {
+        "kind": "name",
+        "start": 47,
+        "end": 58
+      },
+      {
+        "kind": "identity",
+        "start": 122,
+        "end": 131
+      },
+      {
+        "kind": "keep",
+        "start": 168,
+        "end": 180
+      }
+    ]
+  },
+  {
+    "file": "089.txt",
+    "title": "Volunteer reimbursement",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "card",
+        "start": 20,
+        "end": 39
+      },
+      {
+        "kind": "keep",
+        "start": 103,
+        "end": 113
+      },
+      {
+        "kind": "name",
+        "start": 188,
+        "end": 201
+      },
+      {
+        "kind": "iban",
+        "start": 206,
+        "end": 239
+      },
+      {
+        "kind": "email",
+        "start": 272,
+        "end": 293
+      }
+    ]
+  },
+  {
+    "file": "090.txt",
+    "title": "Пошта зі смартфона",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "email",
+        "start": 39,
+        "end": 61
+      },
+      {
+        "kind": "phone",
+        "start": 129,
+        "end": 142
+      },
+      {
+        "kind": "phone",
+        "start": 161,
+        "end": 174
+      },
+      {
+        "kind": "name",
+        "start": 213,
+        "end": 231
+      },
+      {
+        "kind": "keep",
+        "start": 239,
+        "end": 253
+      }
+    ]
+  },
+  {
+    "file": "091.txt",
+    "title": "Number collision",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 32,
+        "end": 42
+      },
+      {
+        "kind": "phone",
+        "start": 98,
+        "end": 108
+      },
+      {
+        "kind": "name",
+        "start": 176,
+        "end": 185
+      }
+    ]
+  },
+  {
+    "file": "092.txt",
+    "title": "Прізвище з апострофом",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 53,
+        "end": 68
+      },
+      {
+        "kind": "name",
+        "start": 94,
+        "end": 107
+      },
+      {
+        "kind": "keep",
+        "start": 141,
+        "end": 147
+      },
+      {
+        "kind": "passport",
+        "start": 157,
+        "end": 165
+      },
+      {
+        "kind": "email",
+        "start": 184,
+        "end": 206
+      }
+    ]
+  },
+  {
+    "file": "093.txt",
+    "title": "Tour passes",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 23,
+        "end": 28
+      },
+      {
+        "kind": "name",
+        "start": 32,
+        "end": 40
+      },
+      {
+        "kind": "passport",
+        "start": 52,
+        "end": 60
+      },
+      {
+        "kind": "name",
+        "start": 64,
+        "end": 78
+      },
+      {
+        "kind": "passport",
+        "start": 89,
+        "end": 98
+      }
+    ]
+  },
+  {
+    "file": "094.txt",
+    "title": "Booking under alias",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 46,
+        "end": 59
+      },
+      {
+        "kind": "name",
+        "start": 73,
+        "end": 82
+      },
+      {
+        "kind": "keep",
+        "start": 139,
+        "end": 149
+      },
+      {
+        "kind": "phone",
+        "start": 169,
+        "end": 184
+      },
+      {
+        "kind": "name",
+        "start": 222,
+        "end": 229
+      }
+    ]
+  },
+  {
+    "file": "095.txt",
+    "title": "Імпорт з паперу",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 8,
+        "end": 13
+      },
+      {
+        "kind": "tax",
+        "start": 103,
+        "end": 113
+      },
+      {
+        "kind": "phone",
+        "start": 116,
+        "end": 129
+      },
+      {
+        "kind": "name",
+        "start": 156,
+        "end": 174
+      }
+    ]
+  },
+  {
+    "file": "096.txt",
+    "title": "Duplicate beneficiaries",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 39,
+        "end": 56
+      },
+      {
+        "kind": "name",
+        "start": 107,
+        "end": 117
+      },
+      {
+        "kind": "iban",
+        "start": 120,
+        "end": 147
+      },
+      {
+        "kind": "name",
+        "start": 148,
+        "end": 158
+      },
+      {
+        "kind": "iban",
+        "start": 161,
+        "end": 188
+      },
+      {
+        "kind": "email",
+        "start": 210,
+        "end": 233
+      }
+    ]
+  },
+  {
+    "file": "097.txt",
+    "title": "Розклад на табло",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 29,
+        "end": 34
+      },
+      {
+        "kind": "name",
+        "start": 37,
+        "end": 51
+      },
+      {
+        "kind": "keep",
+        "start": 65,
+        "end": 70
+      },
+      {
+        "kind": "name",
+        "start": 73,
+        "end": 86
+      },
+      {
+        "kind": "phone",
+        "start": 171,
+        "end": 184
+      },
+      {
+        "kind": "email",
+        "start": 193,
+        "end": 215
+      }
+    ]
+  },
+  {
+    "file": "098.txt",
+    "title": "Remote onboarding",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 111,
+        "end": 122
+      },
+      {
+        "kind": "passport",
+        "start": 136,
+        "end": 144
+      },
+      {
+        "kind": "tax",
+        "start": 153,
+        "end": 163
+      },
+      {
+        "kind": "email",
+        "start": 171,
+        "end": 192
+      },
+      {
+        "kind": "keep",
+        "start": 211,
+        "end": 221
+      }
+    ]
+  },
+  {
+    "file": "099.txt",
+    "title": "Missing emergency contact",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 151,
+        "end": 166
+      },
+      {
+        "kind": "phone",
+        "start": 170,
+        "end": 187
+      },
+      {
+        "kind": "phone",
+        "start": 191,
+        "end": 208
+      },
+      {
+        "kind": "keep",
+        "start": 255,
+        "end": 259
+      }
+    ]
+  },
+  {
+    "file": "100.txt",
+    "title": "Зміна договору",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 34,
+        "end": 44
+      },
+      {
+        "kind": "name",
+        "start": 65,
+        "end": 78
+      },
+      {
+        "kind": "keep",
+        "start": 101,
+        "end": 110
+      },
+      {
+        "kind": "iban",
+        "start": 185,
+        "end": 221
+      },
+      {
+        "kind": "tax",
+        "start": 229,
+        "end": 239
+      },
+      {
+        "kind": "email",
+        "start": 264,
+        "end": 286
+      }
+    ]
+  },
+  {
+    "file": "101.txt",
+    "title": "Train menu",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 0,
+        "end": 15
+      },
+      {
+        "kind": "keep",
+        "start": 42,
+        "end": 47
+      },
+      {
+        "kind": "keep",
+        "start": 74,
+        "end": 86
+      }
+    ]
+  },
+  {
+    "file": "102.txt",
+    "title": "Квитанція термінала",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 9,
+        "end": 19
+      },
+      {
+        "kind": "keep",
+        "start": 26,
+        "end": 31
+      },
+      {
+        "kind": "keep",
+        "start": 47,
+        "end": 57
+      }
+    ]
+  },
+  {
+    "file": "103.txt",
+    "title": "Camera diagnostics",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 0,
+        "end": 12
+      },
+      {
+        "kind": "keep",
+        "start": 35,
+        "end": 41
+      },
+      {
+        "kind": "keep",
+        "start": 63,
+        "end": 75
+      }
+    ]
+  },
+  {
+    "file": "104.txt",
+    "title": "Factory markings",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 18,
+        "end": 34
+      },
+      {
+        "kind": "keep",
+        "start": 74,
+        "end": 84
+      }
+    ]
+  },
+  {
+    "file": "105.txt",
+    "title": "Прогноз",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 12,
+        "end": 23
+      },
+      {
+        "kind": "keep",
+        "start": 37,
+        "end": 42
+      },
+      {
+        "kind": "keep",
+        "start": 60,
+        "end": 69
+      }
+    ]
+  },
+  {
+    "file": "106.txt",
+    "title": "Sports commentary",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 0,
+        "end": 11
+      },
+      {
+        "kind": "keep",
+        "start": 49,
+        "end": 60
+      },
+      {
+        "kind": "keep",
+        "start": 88,
+        "end": 93
+      }
+    ]
+  },
+  {
+    "file": "107.txt",
+    "title": "Накладна на тканину",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 8,
+        "end": 18
+      },
+      {
+        "kind": "keep",
+        "start": 26,
+        "end": 36
+      },
+      {
+        "kind": "keep",
+        "start": 46,
+        "end": 60
+      }
+    ]
+  },
+  {
+    "file": "108.txt",
+    "title": "Software tutorial",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 7,
+        "end": 18
+      },
+      {
+        "kind": "keep",
+        "start": 32,
+        "end": 48
+      },
+      {
+        "kind": "keep",
+        "start": 111,
+        "end": 121
+      }
+    ]
+  },
+  {
+    "file": "109.txt",
+    "title": "Music school rooms",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 22,
+        "end": 36
+      },
+      {
+        "kind": "keep",
+        "start": 39,
+        "end": 48
+      },
+      {
+        "kind": "keep",
+        "start": 50,
+        "end": 64
+      },
+      {
+        "kind": "keep",
+        "start": 67,
+        "end": 78
+      }
+    ]
+  },
+  {
+    "file": "110.txt",
+    "title": "Замовлення книжок",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 5,
+        "end": 22
+      },
+      {
+        "kind": "keep",
+        "start": 31,
+        "end": 36
+      },
+      {
+        "kind": "keep",
+        "start": 80,
+        "end": 97
+      }
+    ]
+  },
+  {
+    "file": "111.txt",
+    "title": "Parts database",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 22,
+        "end": 32
+      },
+      {
+        "kind": "keep",
+        "start": 36,
+        "end": 41
+      },
+      {
+        "kind": "keep",
+        "start": 43,
+        "end": 59
+      },
+      {
+        "kind": "keep",
+        "start": 62,
+        "end": 67
+      }
+    ]
+  },
+  {
+    "file": "112.txt",
+    "title": "Технічна перерва",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 25,
+        "end": 42
+      },
+      {
+        "kind": "keep",
+        "start": 74,
+        "end": 84
+      },
+      {
+        "kind": "keep",
+        "start": 115,
+        "end": 120
+      }
+    ]
+  },
+  {
+    "file": "113.txt",
+    "title": "Printer calibration",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 5,
+        "end": 8
+      },
+      {
+        "kind": "keep",
+        "start": 19,
+        "end": 22
+      },
+      {
+        "kind": "keep",
+        "start": 51,
+        "end": 61
+      }
+    ]
+  },
+  {
+    "file": "114.txt",
+    "title": "Bus route",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 10,
+        "end": 25
+      },
+      {
+        "kind": "keep",
+        "start": 34,
+        "end": 55
+      },
+      {
+        "kind": "keep",
+        "start": 74,
+        "end": 91
+      }
+    ]
+  },
+  {
+    "file": "115.txt",
+    "title": "Шаховий турнір",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 9,
+        "end": 18
+      },
+      {
+        "kind": "keep",
+        "start": 24,
+        "end": 35
+      },
+      {
+        "kind": "keep",
+        "start": 62,
+        "end": 72
+      }
+    ]
+  },
+  {
+    "file": "116.txt",
+    "title": "Parcel kiosk",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 24,
+        "end": 35
+      },
+      {
+        "kind": "keep",
+        "start": 63,
+        "end": 73
+      },
+      {
+        "kind": "keep",
+        "start": 91,
+        "end": 103
+      }
+    ]
+  },
+  {
+    "file": "117.txt",
+    "title": "Навчальний стенд",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 19,
+        "end": 21
+      },
+      {
+        "kind": "keep",
+        "start": 25,
+        "end": 27
+      },
+      {
+        "kind": "keep",
+        "start": 47,
+        "end": 59
+      }
+    ]
+  },
+  {
+    "file": "118.txt",
+    "title": "Retail signage",
+    "lang": "MIX",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 0,
+        "end": 12
+      },
+      {
+        "kind": "keep",
+        "start": 31,
+        "end": 36
+      },
+      {
+        "kind": "keep",
+        "start": 55,
+        "end": 62
+      }
+    ]
+  },
+  {
+    "file": "119.txt",
+    "title": "Conference Wi-Fi",
+    "lang": "EN",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 13,
+        "end": 30
+      },
+      {
+        "kind": "keep",
+        "start": 40,
+        "end": 51
+      },
+      {
+        "kind": "keep",
+        "start": 72,
+        "end": 84
+      }
+    ]
+  },
+  {
+    "file": "120.txt",
+    "title": "Виставка",
+    "lang": "UK",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 7,
+        "end": 20
+      },
+      {
+        "kind": "keep",
+        "start": 31,
+        "end": 42
+      },
+      {
+        "kind": "keep",
+        "start": 62,
+        "end": 72
+      }
+    ]
+  }
+]

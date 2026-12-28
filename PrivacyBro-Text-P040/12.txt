@@ -1,0 +1,3 @@
+Review queue / dispute CB-971
+The buyer used 3782 822463 10005 for the deposit and 4242 4242 4242 4242 for the balance.
+Refund only the deposit. Receipt number: 378282246310005.

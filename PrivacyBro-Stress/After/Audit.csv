@@ -1,0 +1,180 @@
+﻿File,Printed value,Expected,Result
+01-itinerary.png,'Rhea Calder,name,full / 0 pixels exposed / original / with suggestions: full
+01-itinerary.png,'rhea.calder+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+01-itinerary.png,'+1 (202) 555-0130,phone,full / 0 pixels exposed / original / with suggestions: full
+01-itinerary.png,'2025550130,visible,clear
+01-itinerary.png,'FP870215,passport,full / 0 pixels exposed / original / with suggestions: full
+01-itinerary.png,'040671420,identity,full / 0 pixels exposed / original / with suggestions: full
+01-itinerary.png,'8214900135,tax,full / 0 pixels exposed / original / with suggestions: full
+01-itinerary.png,'4111 1111 1111 1111,card,full / 0 pixels exposed / original / with suggestions: full
+01-itinerary.png,'UA85 0000 0003 4815 7296 1876 5432 0,iban,full / 0 pixels exposed / original / with suggestions: full
+01-itinerary.png,'rhea.calder+desk@exampleorg,email,missed / 1132 pixels exposed / damaged / with suggestions: full
+01-itinerary.png,'20255X0130,phone,missed / 456 pixels exposed / damaged / with suggestions: full
+01-itinerary.png,'040671420,visible,clear
+01-itinerary.png,'8214900135,visible,clear
+01-itinerary.png,'2025550130,visible,clear
+01-itinerary.png,'rhea.calder+dusk@example.org,email,full / 0 pixels exposed / similar / with suggestions: full
+01-itinerary.png,'+1 (202) 555-0131,phone,full / 0 pixels exposed / similar / with suggestions: full
+01-itinerary.png,'Rhea Calder,name,full / 0 pixels exposed / soft / with suggestions: full
+01-itinerary.png,'ops.example.org,visible,clear
+02-claims.png,'Зоряна Климчук,name,full / 0 pixels exposed / original / with suggestions: full
+02-claims.png,'z.klim+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+02-claims.png,'+380 67 555 01 51,phone,full / 0 pixels exposed / original / with suggestions: full
+02-claims.png,'z.klim+desk@exampleorg,email,missed / 1035 pixels exposed / damaged / with suggestions: full
+02-claims.png,'06755X0151,phone,missed / 486 pixels exposed / damaged / with suggestions: full
+02-claims.png,'МС 870216,passport,full / 0 pixels exposed / original / with suggestions: full
+02-claims.png,'040671421,identity,full / 0 pixels exposed / original / with suggestions: full
+02-claims.png,'8214900136,tax,full / 0 pixels exposed / original / with suggestions: full
+02-claims.png,'5555 5555 5555 4444,card,full / 0 pixels exposed / original / with suggestions: full
+02-claims.png,'UA58 0000 0003 4815 7296 1876 5432 1,iban,full / 0 pixels exposed / original / with suggestions: full
+02-claims.png,'040671421,visible,clear
+02-claims.png,'8214900136,visible,clear
+02-claims.png,'0675550151,visible,clear
+03-fellows.png,'Theo Armitage,name,full / 0 pixels exposed / original / with suggestions: full
+03-fellows.png,'t.armitage+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+03-fellows.png,'+1 (202) 555-0132,phone,full / 0 pixels exposed / original / with suggestions: full
+03-fellows.png,'8214900137,tax,full / 0 pixels exposed / original / with suggestions: full
+03-fellows.png,'8214900137,visible,clear
+03-fellows.png,'Thea Armitage,name,full / 0 pixels exposed / similar / with suggestions: full
+03-fellows.png,'t.armitage+day@example.org,email,full / 0 pixels exposed / similar / with suggestions: full
+03-fellows.png,'202-555-0139,phone,full / 0 pixels exposed / similar / with suggestions: full
+03-fellows.png,'8214900138,tax,full / 0 pixels exposed / similar / with suggestions: full
+03-fellows.png,'8214900138,visible,clear
+03-fellows.png,'BB870217,passport,full / 0 pixels exposed / original / with suggestions: full
+03-fellows.png,'040671422,identity,full / 0 pixels exposed / original / with suggestions: full
+03-fellows.png,'3782 822463 10005,card,full / 0 pixels exposed / original / with suggestions: full
+03-fellows.png,'UA310000000348157296187654322,iban,full / 0 pixels exposed / original / with suggestions: full
+03-fellows.png,'t.armitage+desk@example.org,email,full / 0 pixels exposed / soft / with suggestions: full
+03-fellows.png,'+1 (202) 555-0132,phone,full / 0 pixels exposed / soft / with suggestions: full
+03-fellows.png,'theo armitag,name,missed / 444 pixels exposed / damaged / with suggestions: full
+03-fellows.png,'2025550132,visible,clear
+03-fellows.png,'040671422,visible,clear
+04-signature.png,'Леся Горова,name,full / 0 pixels exposed / original / with suggestions: full
+04-signature.png,'НА 870218,passport,full / 0 pixels exposed / original / with suggestions: full
+04-signature.png,'040 671 423,identity,full / 0 pixels exposed / original / with suggestions: full
+04-signature.png,'8214900138,tax,full / 0 pixels exposed / original / with suggestions: full
+04-signature.png,'6011 1111 1111 1117,card,full / 0 pixels exposed / original / with suggestions: full
+04-signature.png,'UA04 0000 0003 4815 7296 1876 5432 3,iban,full / 0 pixels exposed / original / with suggestions: full
+04-signature.png,'8214900138,visible,clear
+04-signature.png,'lesia.h+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+04-signature.png,'+380 67 555 01 53,phone,full / 0 pixels exposed / original / with suggestions: full
+04-signature.png,'040671423,visible,clear
+04-signature.png,'lesia.h+desk@exampleorg,email,missed / 1045 pixels exposed / damaged / with suggestions: full
+04-signature.png,'06755X0153,phone,missed / 494 pixels exposed / damaged / with suggestions: full
+04-signature.png,'lesia.h+dusk@example.org,email,full / 0 pixels exposed / similar / with suggestions: full
+04-signature.png,'+380 67 555 01 54,phone,full / 0 pixels exposed / similar / with suggestions: full
+04-signature.png,'192.168.24.113,visible,clear
+04-signature.png,'6011111111111117,visible,clear
+05-museum.png,'Elliot Byrne,name,full / 0 pixels exposed / original / with suggestions: full
+05-museum.png,'el.byrne+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+05-museum.png,'+1 (202) 555-0134,phone,full / 0 pixels exposed / original / with suggestions: full
+05-museum.png,'KT870219,passport,full / 0 pixels exposed / original / with suggestions: full
+05-museum.png,'040671424,identity,full / 0 pixels exposed / original / with suggestions: full
+05-museum.png,'8214900139,tax,full / 0 pixels exposed / original / with suggestions: full
+05-museum.png,'UA74 0000 0003 4815 7296 1876 5432 4,iban,full / 0 pixels exposed / original / with suggestions: full
+05-museum.png,'4242424242424242,card,full / 0 pixels exposed / original / with suggestions: full
+05-museum.png,'040671424,visible,clear
+05-museum.png,'8214900139,visible,clear
+05-museum.png,'2025550134,visible,clear
+05-museum.png,'192.168.24.114,visible,clear
+05-museum.png,'4242424242424242,visible,clear
+05-museum.png,'Elliot Byrne,name,full / 0 pixels exposed / soft / with suggestions: full
+05-museum.png,'el.byrne+desk@example.org,email,full / 0 pixels exposed / soft / with suggestions: full
+05-museum.png,'+1 (202) 555-0134,phone,full / 0 pixels exposed / soft / with suggestions: full
+05-museum.png,'el.byrne+desk@exampleorg,email,missed / 1021 pixels exposed / damaged / with suggestions: full
+05-museum.png,'20255X0134,phone,missed / 436 pixels exposed / damaged / with suggestions: full
+06-console.png,'Тимур Левицький,name,full / 0 pixels exposed / original / with suggestions: full
+06-console.png,'0675550155,visible,clear
+06-console.png,'ЕС 870220,passport,full / 0 pixels exposed / original / with suggestions: full
+06-console.png,'040671425,visible,clear
+06-console.png,'040671425,identity,full / 0 pixels exposed / original / with suggestions: full
+06-console.png,'172.16.106.205,visible,clear
+06-console.png,'8214900140,tax,full / 0 pixels exposed / original / with suggestions: full
+06-console.png,'8214900140,visible,clear
+06-console.png,'+380 67 555 01 55,phone,full / 0 pixels exposed / original / with suggestions: full
+06-console.png,'0675550156,visible,clear
+06-console.png,'tym.lew+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+06-console.png,'2025550135,visible,clear
+06-console.png,'4111 1111 1111 1111,card,full / 0 pixels exposed / original / with suggestions: full
+06-console.png,'UA47 0000 0003 4815 7296 1876 5432 5,iban,full / 0 pixels exposed / original / with suggestions: full
+06-console.png,'tym.lew+desk@exampleorg,email,missed / 981 pixels exposed / damaged / with suggestions: full
+06-console.png,'06755X0155,phone,missed / 470 pixels exposed / damaged / with suggestions: full
+06-console.png,'тимур левицкий,name,missed / 602 pixels exposed / damaged / with suggestions: full
+07-vendor.png,'Cleo Hargrove,name,full / 0 pixels exposed / original / with suggestions: full
+07-vendor.png,'c.hargrove+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+07-vendor.png,'+1 (202) 555-0136,phone,full / 0 pixels exposed / original / with suggestions: full
+07-vendor.png,'040671426,visible,clear
+07-vendor.png,'8214900141,visible,clear
+07-vendor.png,'2025550136,visible,clear
+07-vendor.png,'KM870221,passport,full / 0 pixels exposed / original / with suggestions: full
+07-vendor.png,'040671426,identity,full / 0 pixels exposed / original / with suggestions: full
+07-vendor.png,'8214900141,tax,full / 0 pixels exposed / original / with suggestions: full
+07-vendor.png,'8214900141,visible,clear
+07-vendor.png,'040671426,visible,clear
+07-vendor.png,'5555 5555 5555 4444,card,full / 0 pixels exposed / original / with suggestions: full
+07-vendor.png,'UA20 0000 0003 4815 7296 1876 5432 6,iban,full / 0 pixels exposed / original / with suggestions: full
+07-vendor.png,'c.hargrove+dusk@example.org,email,full / 0 pixels exposed / similar / with suggestions: full
+07-vendor.png,'+1 (202) 555-0137,phone,full / 0 pixels exposed / similar / with suggestions: full
+07-vendor.png,'cleo hargroove,name,missed / 507 pixels exposed / damaged / with suggestions: full
+07-vendor.png,'c.hargrove+desk@exampleorg,email,missed / 1086 pixels exposed / damaged / with suggestions: full
+07-vendor.png,'20255X0136,phone,missed / 446 pixels exposed / damaged / with suggestions: full
+07-vendor.png,'UA20 0000 0003 4815 7296 1876 5432 6,iban,full / 0 pixels exposed / soft / with suggestions: full
+08-tour.png,'Ярина Савчук,name,full / 0 pixels exposed / original / with suggestions: full
+08-tour.png,'UA90 0000 0003 4815 7296 1876 5432 7,iban,full / 0 pixels exposed / original / with suggestions: full
+08-tour.png,'ya.sav+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+08-tour.png,'+380 67 555 01 57,phone,full / 0 pixels exposed / original / with suggestions: full
+08-tour.png,'ВО 870222,passport,full / 0 pixels exposed / original / with suggestions: full
+08-tour.png,'040 671 427,identity,full / 0 pixels exposed / original / with suggestions: full
+08-tour.png,'8214900142,tax,full / 0 pixels exposed / original / with suggestions: full
+08-tour.png,'3782 822463 10005,card,full / 0 pixels exposed / original / with suggestions: full
+08-tour.png,'ya.sav+desk@exampleorg,email,missed / 895 pixels exposed / damaged / with suggestions: full
+08-tour.png,'06755X0157,phone,missed / 413 pixels exposed / damaged / with suggestions: full
+08-tour.png,'ярина савчюk,name,missed / 470 pixels exposed / damaged / with suggestions: full
+08-tour.png,'ya.sav+dusk@example.org,email,full / 0 pixels exposed / similar / with suggestions: full
+08-tour.png,'+380 67 555 01 58,phone,full / 0 pixels exposed / similar / with suggestions: full
+08-tour.png,'040671427,visible,clear
+08-tour.png,'8214900142,visible,clear
+08-tour.png,'0675550157,visible,clear
+09-embassy.png,'Emil Navarro,name,full / 0 pixels exposed / original / with suggestions: full
+09-embassy.png,'XE870223,passport,full / 0 pixels exposed / original / with suggestions: full
+09-embassy.png,'040671428,identity,full / 0 pixels exposed / original / with suggestions: full
+09-embassy.png,'8214900143,tax,full / 0 pixels exposed / original / with suggestions: full
+09-embassy.png,'040671428,visible,clear
+09-embassy.png,'8214900143,visible,clear
+09-embassy.png,'Emilia Navarro,name,full / 0 pixels exposed / similar / with suggestions: full
+09-embassy.png,'XE870299,passport,full / 0 pixels exposed / similar / with suggestions: full
+09-embassy.png,'040671429,identity,full / 0 pixels exposed / similar / with suggestions: full
+09-embassy.png,'8214900144,tax,full / 0 pixels exposed / similar / with suggestions: full
+09-embassy.png,'040671429,visible,clear
+09-embassy.png,'8214900144,visible,clear
+09-embassy.png,'e.navarro+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+09-embassy.png,'+1 (202) 555-0138,phone,full / 0 pixels exposed / original / with suggestions: full
+09-embassy.png,'e.navarro+desk@exampleorg,email,missed / 981 pixels exposed / damaged / with suggestions: full
+09-embassy.png,'20255X0138,phone,missed / 453 pixels exposed / damaged / with suggestions: full
+09-embassy.png,'6011 1111 1111 1117,card,full / 0 pixels exposed / original / with suggestions: full
+09-embassy.png,'UA630000000348157296187654328,iban,full / 0 pixels exposed / original / with suggestions: full
+09-embassy.png,'192.168.101.174,visible,clear
+09-embassy.png,'XE870223,passport,full / 0 pixels exposed / soft / with suggestions: full
+09-embassy.png,'8214900143,tax,full / 0 pixels exposed / soft / with suggestions: full
+09-embassy.png,'6011 1111 1111 1117,card,full / 0 pixels exposed / soft / with suggestions: full
+10-portal.png,'Надія Верес,name,full / 0 pixels exposed / original / with suggestions: full
+10-portal.png,'nadia.v+desk@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+10-portal.png,'+380 67 555 01 59,phone,full / 0 pixels exposed / original / with suggestions: full
+10-portal.png,'nadia.v+desk@exampleorg,email,missed / 1085 pixels exposed / damaged / with suggestions: full
+10-portal.png,'06755X0159,phone,missed / 504 pixels exposed / damaged / with suggestions: full
+10-portal.png,'Надія Верес,name,full / 0 pixels exposed / soft / with suggestions: full
+10-portal.png,'КС 870224,passport,full / 0 pixels exposed / original / with suggestions: full
+10-portal.png,'040671429,identity,full / 0 pixels exposed / original / with suggestions: full
+10-portal.png,'8214900144,tax,full / 0 pixels exposed / original / with suggestions: full
+10-portal.png,'040671429,visible,clear
+10-portal.png,'8214900144,visible,clear
+10-portal.png,'0675550159,visible,clear
+10-portal.png,'4242424242424242,card,full / 0 pixels exposed / original / with suggestions: full
+10-portal.png,'UA36 0000 0003 4815 7296 1876 5432 9,iban,full / 0 pixels exposed / original / with suggestions: full
+10-portal.png,'nadia.v+dusk@example.org,email,full / 0 pixels exposed / similar / with suggestions: full
+10-portal.png,'+380 67 555 01 50,phone,full / 0 pixels exposed / similar / with suggestions: full
+10-portal.png,'192.168.24.119,visible,clear
+10-portal.png,'4242424242424242,visible,clear
+10-portal.png,'8214900144,tax,full / 0 pixels exposed / soft / with suggestions: full
+10-portal.png,'КС 870224,passport,full / 0 pixels exposed / soft / with suggestions: full
+10-portal.png,'040671429,identity,full / 0 pixels exposed / soft / with suggestions: full

@@ -1,0 +1,1 @@
+Serial 4019183746280395 is printed under the terminal. It looks like the demo card number 4000004843852322. Only the latter appears on the receipt.

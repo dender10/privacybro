@@ -1,0 +1,4 @@
+Відкрийте вкладку Account Settings, натисніть Change Email і виберіть пункт Personal Details. The examples below are deliberately blank.
+Name: ____
+Phone: ____
+Tax ID: ____

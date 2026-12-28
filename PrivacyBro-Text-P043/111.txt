@@ -1,0 +1,4 @@
+part_no,quantity,bin
+0784136259,12,AA-47
+4908162735049182,3,GH-11
+Import as strings to preserve leading zeros.

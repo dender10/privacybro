@@ -1,0 +1,1 @@
+Select New Contact, then choose Import From File. Залиште поля «Ім’я» та «Номер телефону» порожніми. Натисніть Save Draft.

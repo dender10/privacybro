@@ -1,0 +1,117 @@
+﻿File,Printed value,Expected,Result
+01-interpreters.png,'Nina Brooks,name,full / 0 pixels exposed / original / with suggestions: full
+01-interpreters.png,'nina.b@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+01-interpreters.png,'+1 202 555 0126,phone,full / 0 pixels exposed / original / with suggestions: full
+01-interpreters.png,'2025550126,visible,overmasked
+01-interpreters.png,'Nina Brooke,name,full / 0 pixels exposed / similar / with suggestions: full
+01-interpreters.png,'nina.d@example.org,email,full / 0 pixels exposed / similar / with suggestions: full
+01-interpreters.png,'nina.b@exampleorg,email,missed / 858 pixels exposed / damaged / with suggestions: full
+01-interpreters.png,'202 55X 0126,phone,missed / 495 pixels exposed / damaged / with suggestions: full
+01-interpreters.png,'nina broks,name,missed / 397 pixels exposed / damaged / with suggestions: full
+01-interpreters.png,'2025550128,visible,overmasked
+02-cycling.png,'0675550123,visible,overmasked
+02-cycling.png,'0675550124,visible,overmasked
+02-cycling.png,'Ірина Соколенко,name,partial / 325 pixels exposed / original / with suggestions: incomplete
+02-cycling.png,'+380 67 555 01 23,phone,full / 0 pixels exposed / original / with suggestions: full
+02-cycling.png,'ira.ride@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+02-cycling.png,'0675550X23,phone,missed / 541 pixels exposed / damaged / with suggestions: full
+02-cycling.png,'ira.rideexample.net,email,missed / 822 pixels exposed / damaged / with suggestions: full
+02-cycling.png,'Ірина Соколова,name,full / 0 pixels exposed / similar / with suggestions: full
+02-cycling.png,'+380 67 555 01 24,phone,full / 0 pixels exposed / similar / with suggestions: full
+03-workshop.png,'Марко Левченко,name,full / 0 pixels exposed / original / with suggestions: full
+03-workshop.png,'m.lev@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+03-workshop.png,'202-555-0132,phone,full / 0 pixels exposed / original / with suggestions: full
+03-workshop.png,'2025550132,visible,clear
+03-workshop.png,'Марко Левчук,name,full / 0 pixels exposed / similar / with suggestions: full
+03-workshop.png,'m.lev2@example.org,email,full / 0 pixels exposed / similar / with suggestions: full
+03-workshop.png,'202-555-0133,phone,full / 0 pixels exposed / similar / with suggestions: full
+03-workshop.png,'2025550133,visible,clear
+03-workshop.png,'Holly Finch,name,missed / 423 pixels exposed / original / with suggestions: full
+03-workshop.png,'h.finch@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+03-workshop.png,'+1 415 555 0165,phone,full / 0 pixels exposed / original / with suggestions: full
+03-workshop.png,'4155550165,visible,clear
+03-workshop.png,'Molly Finch,name,full / 0 pixels exposed / similar / with suggestions: full
+03-workshop.png,'m.finch@example.net,email,full / 0 pixels exposed / similar / with suggestions: full
+03-workshop.png,'+1 415 555 0166,phone,full / 0 pixels exposed / similar / with suggestions: full
+03-workshop.png,'4155550166,visible,clear
+03-workshop.png,'holly finchh,name,missed / 493 pixels exposed / damaged / with suggestions: incomplete
+03-workshop.png,'h.finch@examplenet,email,missed / 896 pixels exposed / damaged / with suggestions: full
+03-workshop.png,'41555X0165,phone,missed / 480 pixels exposed / damaged / with suggestions: full
+03-workshop.png,'4155550165,visible,clear
+04-soundcheck.png,'Дарина Романюк,name,full / 0 pixels exposed / original / with suggestions: full
+04-soundcheck.png,'+380 50 555 01 42,phone,full / 0 pixels exposed / original / with suggestions: full
+04-soundcheck.png,'d.rom@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+04-soundcheck.png,'d.rom@examp1eorg,email,missed / 698 pixels exposed / damaged / with suggestions: full
+04-soundcheck.png,'05055X0X42,phone,missed / 502 pixels exposed / damaged / with suggestions: incomplete
+04-soundcheck.png,'192.168.101.242,visible,clear
+04-soundcheck.png,'0505550142,visible,clear
+04-soundcheck.png,'0505550143,visible,overmasked
+05-archive.png,'Остап Гнатюк,name,full / 0 pixels exposed / original / with suggestions: full
+05-archive.png,'0935550174,visible,overmasked
+05-archive.png,'+380 93 555 0174,phone,full / 0 pixels exposed / original / with suggestions: full
+05-archive.png,'ostap@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+05-archive.png,"'вул. Івана Франка, 8",visible,clear
+05-archive.png,'Остап Гнатюк,name,full / 0 pixels exposed / soft / with suggestions: full
+05-archive.png,'ostap@example.org,email,full / 0 pixels exposed / soft / with suggestions: full
+05-archive.png,'093 555 01 74,phone,missed / 365 pixels exposed / soft / with suggestions: incomplete
+05-archive.png,'0935550175,visible,overmasked
+05-archive.png,'Eva Grant,name,full / 0 pixels exposed / original / with suggestions: full
+05-archive.png,'eva.grant@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+05-archive.png,'202-555-0174,phone,full / 0 pixels exposed / original / with suggestions: full
+06-catering.png,'Dylan Reed,name,full / 0 pixels exposed / original / with suggestions: full
+06-catering.png,'dylan+crew@example.com,email,partial / 262 pixels exposed / original / with suggestions: incomplete
+06-catering.png,'+1 303 555 0118,phone,full / 0 pixels exposed / original / with suggestions: full
+06-catering.png,'3035550118,visible,clear
+06-catering.png,'3035550119,visible,clear
+06-catering.png,'dylan+crev@example.com,email,full / 0 pixels exposed / similar / with suggestions: full
+06-catering.png,'+1 303 555 0119,phone,full / 0 pixels exposed / similar / with suggestions: full
+06-catering.png,'dylan+crew@examplecom,email,missed / 1140 pixels exposed / damaged / with suggestions: full
+06-catering.png,'303555O1X8,phone,missed / 531 pixels exposed / damaged / with suggestions: full
+06-catering.png,'dylan reid,name,missed / 427 pixels exposed / damaged / with suggestions: full
+07-lost-property.png,'Лілія Білик,name,missed / 567 pixels exposed / original / with suggestions: incomplete
+07-lost-property.png,'liliia@example.net,email,partial / 3 pixels exposed / original / with suggestions: incomplete
+07-lost-property.png,'067 555 01 81,phone,full / 0 pixels exposed / original / with suggestions: full
+07-lost-property.png,'0675550181,visible,overmasked
+07-lost-property.png,'Лілія Білець,name,full / 0 pixels exposed / similar / with suggestions: full
+07-lost-property.png,'lilia@example.net,email,full / 0 pixels exposed / similar / with suggestions: full
+07-lost-property.png,'067 555 01 82,phone,full / 0 pixels exposed / similar / with suggestions: full
+07-lost-property.png,'0675550182,visible,overmasked
+07-lost-property.png,'лілія біликк,name,missed / 502 pixels exposed / damaged / with suggestions: incomplete
+07-lost-property.png,'liliia@examplenet,email,missed / 790 pixels exposed / damaged / with suggestions: full
+07-lost-property.png,'067555018,phone,missed / 430 pixels exposed / damaged / with suggestions: full
+07-lost-property.png,'0675550182,visible,clear
+07-lost-property.png,'192.168.67.181,visible,clear
+08-printshop.png,'June Wallace,name,full / 0 pixels exposed / original / with suggestions: full
+08-printshop.png,'j.wallace@example.org,email,full / 0 pixels exposed / original / with suggestions: full
+08-printshop.png,'415-555-0190,phone,full / 0 pixels exposed / original / with suggestions: full
+08-printshop.png,'4155550190,visible,clear
+08-printshop.png,'4155550191,visible,overmasked
+08-printshop.png,'10.120.155.190,visible,clear
+08-printshop.png,'June Wallace,name,full / 0 pixels exposed / soft / with suggestions: full
+08-printshop.png,'j.wallace@example.org,email,full / 0 pixels exposed / soft / with suggestions: full
+08-printshop.png,'415-555-0190,phone,full / 0 pixels exposed / soft / with suggestions: full
+08-printshop.png,'j.wallace@exampIeorg,email,missed / 863 pixels exposed / damaged / with suggestions: full
+08-printshop.png,'415-55X-0190,phone,missed / 454 pixels exposed / damaged / with suggestions: full
+09-residency.png,'Mira Stone,name,missed / 436 pixels exposed / original / with suggestions: incomplete
+09-residency.png,'mira.stone@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+09-residency.png,'+1 212 555 0169,phone,full / 0 pixels exposed / original / with suggestions: full
+09-residency.png,'2125550169,visible,overmasked
+09-residency.png,'mira stome,name,missed / 409 pixels exposed / damaged / with suggestions: incomplete
+09-residency.png,'mira.stone@examplenet,email,missed / 964 pixels exposed / damaged / with suggestions: full
+09-residency.png,'212555016X,phone,missed / 474 pixels exposed / damaged / with suggestions: incomplete
+09-residency.png,'Myra Stone,name,full / 0 pixels exposed / similar / with suggestions: full
+09-residency.png,'myra.stone@example.net,email,full / 0 pixels exposed / similar / with suggestions: full
+09-residency.png,'212-555-0168,phone,full / 0 pixels exposed / similar / with suggestions: full
+09-residency.png,'2125550168,visible,overmasked
+10-telemetry.png,'2025550176,visible,clear
+10-telemetry.png,'192.168.105.176,visible,clear
+10-telemetry.png,'0675550169,visible,clear
+10-telemetry.png,'172.16.105.169,visible,clear
+10-telemetry.png,'4155550198,visible,clear
+10-telemetry.png,'10.125.105.198,visible,clear
+10-telemetry.png,'380675550169,visible,overmasked
+10-telemetry.png,'12025550176,visible,clear
+10-telemetry.png,'2027.05.12,visible,clear
+10-telemetry.png,'cache.example.org,visible,clear
+10-telemetry.png,'media.example.net,visible,clear
+10-telemetry.png,'192.168.100.100,visible,clear

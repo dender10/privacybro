@@ -1,0 +1,1 @@
+Please remove NL42 TEST 4042 8183 82 from the payment template. Замість нього вже є DE68 0000 0000 0631 8282 27. Batch reference 1170459683. No payment due today.

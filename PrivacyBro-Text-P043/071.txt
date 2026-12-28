@@ -1,0 +1,4 @@
+The vendor changed the column order overnight.
+phone_number;shipment_id;billing_name
++1 (312) 555-0171;2025559812;Brett Lin
+Please rerun only this row.

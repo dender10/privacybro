@@ -1,0 +1,8 @@
+My profile has a space after the surname. Could that explain why the document check fails?
+
+Ім’я за паспортом: Артемій Вус
+Passport No. JF050779
+Tax ID: 3159964607
+Login: avus.work@example.org
+
+Номер запрошення 0681349705 вже використаний.

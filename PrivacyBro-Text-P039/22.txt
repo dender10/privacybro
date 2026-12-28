@@ -1,0 +1,4 @@
+Courier: I’m at 24 Example Street, Apartment 7. Nobody is answering.
+Одержувач: Олена Лисенко
+Телефон: +380 50 555 01 32
+Dispatcher: Try 0505550132 again after 14:00. Order ID: 0505550132.

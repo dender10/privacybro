@@ -1,0 +1,842 @@
+[
+  {
+    "file": "01.txt",
+    "lang": "EN",
+    "title": "Venue change",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 49,
+        "end": 53
+      },
+      {
+        "kind": "name",
+        "start": 121,
+        "end": 132
+      },
+      {
+        "kind": "phone",
+        "start": 187,
+        "end": 204
+      },
+      {
+        "kind": "name",
+        "start": 218,
+        "end": 228
+      },
+      {
+        "kind": "email",
+        "start": 230,
+        "end": 258
+      }
+    ]
+  },
+  {
+    "file": "02.txt",
+    "lang": "UK",
+    "title": "Library reservation",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 25,
+        "end": 40
+      },
+      {
+        "kind": "keep",
+        "start": 120,
+        "end": 130
+      },
+      {
+        "kind": "email",
+        "start": 182,
+        "end": 205
+      },
+      {
+        "kind": "phone",
+        "start": 215,
+        "end": 225
+      }
+    ]
+  },
+  {
+    "file": "03.txt",
+    "lang": "EN",
+    "title": "Corrected mailing list",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 6,
+        "end": 15
+      },
+      {
+        "kind": "email",
+        "start": 17,
+        "end": 38
+      },
+      {
+        "kind": "name",
+        "start": 45,
+        "end": 56
+      },
+      {
+        "kind": "email",
+        "start": 58,
+        "end": 76
+      },
+      {
+        "kind": "email",
+        "start": 130,
+        "end": 151
+      }
+    ]
+  },
+  {
+    "file": "04.txt",
+    "lang": "UK",
+    "title": "School trip",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 68,
+        "end": 85
+      },
+      {
+        "kind": "phone",
+        "start": 116,
+        "end": 135
+      },
+      {
+        "kind": "email",
+        "start": 165,
+        "end": 185
+      },
+      {
+        "kind": "name",
+        "start": 199,
+        "end": 213
+      }
+    ]
+  },
+  {
+    "file": "05.txt",
+    "lang": "EN",
+    "title": "Lost property",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 95,
+        "end": 106
+      },
+      {
+        "kind": "keep",
+        "start": 122,
+        "end": 131
+      },
+      {
+        "kind": "phone",
+        "start": 145,
+        "end": 157
+      },
+      {
+        "kind": "email",
+        "start": 167,
+        "end": 190
+      }
+    ]
+  },
+  {
+    "file": "06.txt",
+    "lang": "EN",
+    "title": "Duplicate payment",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 16,
+        "end": 22
+      },
+      {
+        "kind": "keep",
+        "start": 100,
+        "end": 116
+      },
+      {
+        "kind": "card",
+        "start": 123,
+        "end": 142
+      },
+      {
+        "kind": "name",
+        "start": 160,
+        "end": 171
+      },
+      {
+        "kind": "email",
+        "start": 181,
+        "end": 206
+      }
+    ]
+  },
+  {
+    "file": "07.txt",
+    "lang": "UK",
+    "title": "Invoice details",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 87,
+        "end": 102
+      },
+      {
+        "kind": "tax",
+        "start": 112,
+        "end": 122
+      },
+      {
+        "kind": "iban",
+        "start": 130,
+        "end": 166
+      },
+      {
+        "kind": "keep",
+        "start": 184,
+        "end": 197
+      }
+    ]
+  },
+  {
+    "file": "08.txt",
+    "lang": "EN",
+    "title": "Payroll correction",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 86,
+        "end": 98
+      },
+      {
+        "kind": "iban",
+        "start": 105,
+        "end": 132
+      },
+      {
+        "kind": "tax",
+        "start": 141,
+        "end": 151
+      },
+      {
+        "kind": "keep",
+        "start": 169,
+        "end": 177
+      }
+    ]
+  },
+  {
+    "file": "09.txt",
+    "lang": "UK",
+    "title": "Cash machine dispute",
+    "labels": [
+      {
+        "kind": "card",
+        "start": 85,
+        "end": 104
+      },
+      {
+        "kind": "keep",
+        "start": 120,
+        "end": 129
+      },
+      {
+        "kind": "tax",
+        "start": 136,
+        "end": 146
+      },
+      {
+        "kind": "phone",
+        "start": 169,
+        "end": 182
+      }
+    ]
+  },
+  {
+    "file": "10.txt",
+    "lang": "MIX",
+    "title": "Reimbursement",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 108,
+        "end": 121
+      },
+      {
+        "kind": "iban",
+        "start": 127,
+        "end": 149
+      },
+      {
+        "kind": "keep",
+        "start": 162,
+        "end": 172
+      },
+      {
+        "kind": "email",
+        "start": 193,
+        "end": 218
+      }
+    ]
+  },
+  {
+    "file": "11.txt",
+    "lang": "EN",
+    "title": "Router replacement",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 138,
+        "end": 148
+      },
+      {
+        "kind": "keep",
+        "start": 158,
+        "end": 173
+      },
+      {
+        "kind": "phone",
+        "start": 203,
+        "end": 213
+      },
+      {
+        "kind": "name",
+        "start": 238,
+        "end": 248
+      }
+    ]
+  },
+  {
+    "file": "12.txt",
+    "lang": "UK",
+    "title": "Parcel locker",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 112,
+        "end": 127
+      },
+      {
+        "kind": "phone",
+        "start": 129,
+        "end": 142
+      },
+      {
+        "kind": "keep",
+        "start": 161,
+        "end": 175
+      },
+      {
+        "kind": "email",
+        "start": 210,
+        "end": 232
+      }
+    ]
+  },
+  {
+    "file": "13.txt",
+    "lang": "EN",
+    "title": "Account recovery",
+    "labels": [
+      {
+        "kind": "email",
+        "start": 53,
+        "end": 74
+      },
+      {
+        "kind": "email",
+        "start": 87,
+        "end": 108
+      },
+      {
+        "kind": "email",
+        "start": 124,
+        "end": 145
+      },
+      {
+        "kind": "keep",
+        "start": 197,
+        "end": 207
+      }
+    ]
+  },
+  {
+    "file": "14.txt",
+    "lang": "MIX",
+    "title": "Flight ticket",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 62,
+        "end": 75
+      },
+      {
+        "kind": "passport",
+        "start": 89,
+        "end": 97
+      },
+      {
+        "kind": "keep",
+        "start": 112,
+        "end": 122
+      },
+      {
+        "kind": "email",
+        "start": 165,
+        "end": 183
+      },
+      {
+        "kind": "phone",
+        "start": 188,
+        "end": 203
+      }
+    ]
+  },
+  {
+    "file": "15.txt",
+    "lang": "UK",
+    "title": "Repair booking",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 41,
+        "end": 52
+      },
+      {
+        "kind": "name",
+        "start": 64,
+        "end": 74
+      },
+      {
+        "kind": "phone",
+        "start": 87,
+        "end": 102
+      },
+      {
+        "kind": "keep",
+        "start": 112,
+        "end": 130
+      }
+    ]
+  },
+  {
+    "file": "16.txt",
+    "lang": "EN",
+    "title": "Scholarship form",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 16,
+        "end": 30
+      },
+      {
+        "kind": "passport",
+        "start": 41,
+        "end": 50
+      },
+      {
+        "kind": "email",
+        "start": 58,
+        "end": 84
+      },
+      {
+        "kind": "keep",
+        "start": 101,
+        "end": 110
+      }
+    ]
+  },
+  {
+    "file": "17.txt",
+    "lang": "UK",
+    "title": "Dormitory check-in",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 25,
+        "end": 54
+      },
+      {
+        "kind": "identity",
+        "start": 67,
+        "end": 78
+      },
+      {
+        "kind": "tax",
+        "start": 85,
+        "end": 95
+      },
+      {
+        "kind": "phone",
+        "start": 106,
+        "end": 116
+      }
+    ]
+  },
+  {
+    "file": "18.txt",
+    "lang": "EN",
+    "title": "Internship referral",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 61,
+        "end": 74
+      },
+      {
+        "kind": "name",
+        "start": 88,
+        "end": 100
+      },
+      {
+        "kind": "email",
+        "start": 110,
+        "end": 130
+      },
+      {
+        "kind": "phone",
+        "start": 133,
+        "end": 150
+      },
+      {
+        "kind": "identity",
+        "start": 164,
+        "end": 173
+      }
+    ]
+  },
+  {
+    "file": "19.txt",
+    "lang": "UK",
+    "title": "HR onboarding",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 58,
+        "end": 70
+      },
+      {
+        "kind": "passport",
+        "start": 81,
+        "end": 90
+      },
+      {
+        "kind": "tax",
+        "start": 100,
+        "end": 110
+      },
+      {
+        "kind": "card",
+        "start": 131,
+        "end": 147
+      },
+      {
+        "kind": "keep",
+        "start": 181,
+        "end": 191
+      }
+    ]
+  },
+  {
+    "file": "20.txt",
+    "lang": "MIX",
+    "title": "Exchange enrollment",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 37,
+        "end": 51
+      },
+      {
+        "kind": "identity",
+        "start": 60,
+        "end": 69
+      },
+      {
+        "kind": "email",
+        "start": 76,
+        "end": 102
+      },
+      {
+        "kind": "keep",
+        "start": 115,
+        "end": 124
+      }
+    ]
+  },
+  {
+    "file": "21.txt",
+    "lang": "MIX",
+    "title": "Shift swap",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 3,
+        "end": 12
+      },
+      {
+        "kind": "name",
+        "start": 50,
+        "end": 63
+      },
+      {
+        "kind": "email",
+        "start": 86,
+        "end": 105
+      },
+      {
+        "kind": "name",
+        "start": 108,
+        "end": 117
+      },
+      {
+        "kind": "email",
+        "start": 149,
+        "end": 168
+      }
+    ]
+  },
+  {
+    "file": "22.txt",
+    "lang": "MIX",
+    "title": "Delivery notes",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 16,
+        "end": 46
+      },
+      {
+        "kind": "name",
+        "start": 80,
+        "end": 93
+      },
+      {
+        "kind": "phone",
+        "start": 103,
+        "end": 120
+      },
+      {
+        "kind": "phone",
+        "start": 137,
+        "end": 147
+      },
+      {
+        "kind": "keep",
+        "start": 177,
+        "end": 187
+      }
+    ]
+  },
+  {
+    "file": "23.txt",
+    "lang": "MIX",
+    "title": "Support handoff",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 8,
+        "end": 14
+      },
+      {
+        "kind": "name",
+        "start": 28,
+        "end": 39
+      },
+      {
+        "kind": "name",
+        "start": 112,
+        "end": 123
+      },
+      {
+        "kind": "phone",
+        "start": 125,
+        "end": 140
+      },
+      {
+        "kind": "email",
+        "start": 167,
+        "end": 188
+      }
+    ]
+  },
+  {
+    "file": "24.txt",
+    "lang": "MIX",
+    "title": "ID verification",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 58,
+        "end": 72
+      },
+      {
+        "kind": "identity",
+        "start": 86,
+        "end": 95
+      },
+      {
+        "kind": "keep",
+        "start": 107,
+        "end": 116
+      },
+      {
+        "kind": "passport",
+        "start": 129,
+        "end": 137
+      },
+      {
+        "kind": "email",
+        "start": 165,
+        "end": 187
+      }
+    ]
+  },
+  {
+    "file": "25.txt",
+    "lang": "MIX",
+    "title": "Trip expenses chat",
+    "labels": [
+      {
+        "kind": "name",
+        "start": 0,
+        "end": 12
+      },
+      {
+        "kind": "name",
+        "start": 45,
+        "end": 57
+      },
+      {
+        "kind": "keep",
+        "start": 64,
+        "end": 74
+      },
+      {
+        "kind": "keep",
+        "start": 99,
+        "end": 103
+      },
+      {
+        "kind": "name",
+        "start": 106,
+        "end": 118
+      },
+      {
+        "kind": "card",
+        "start": 185,
+        "end": 204
+      },
+      {
+        "kind": "name",
+        "start": 213,
+        "end": 225
+      }
+    ]
+  },
+  {
+    "file": "26.txt",
+    "lang": "EN",
+    "title": "Maintenance notice",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 86,
+        "end": 96
+      },
+      {
+        "kind": "keep",
+        "start": 107,
+        "end": 122
+      },
+      {
+        "kind": "keep",
+        "start": 134,
+        "end": 144
+      }
+    ]
+  },
+  {
+    "file": "27.txt",
+    "lang": "UK",
+    "title": "Reading room hours",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 128,
+        "end": 130
+      }
+    ]
+  },
+  {
+    "file": "28.txt",
+    "lang": "EN",
+    "title": "Inventory export",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 29,
+        "end": 39
+      },
+      {
+        "kind": "keep",
+        "start": 54,
+        "end": 70
+      },
+      {
+        "kind": "keep",
+        "start": 85,
+        "end": 94
+      }
+    ]
+  },
+  {
+    "file": "29.txt",
+    "lang": "UK",
+    "title": "Public event",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 90,
+        "end": 93
+      },
+      {
+        "kind": "keep",
+        "start": 108,
+        "end": 115
+      }
+    ]
+  },
+  {
+    "file": "30.txt",
+    "lang": "MIX",
+    "title": "Release summary",
+    "labels": [
+      {
+        "kind": "keep",
+        "start": 23,
+        "end": 28
+      },
+      {
+        "kind": "keep",
+        "start": 83,
+        "end": 93
+      },
+      {
+        "kind": "keep",
+        "start": 106,
+        "end": 115
+      },
+      {
+        "kind": "keep",
+        "start": 129,
+        "end": 135
+      }
+    ]
+  }
+]

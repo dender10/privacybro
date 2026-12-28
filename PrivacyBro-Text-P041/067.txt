@@ -1,0 +1,6 @@
+## Speaker List
+| Presenter | Country | Email |
+| --- | --- | --- |
+| Yara Haddad | JO | yara-talk@example.org |
+| Pavel Novák | CZ | pavel.n@example.net |
+The chair will introduce both guests together.

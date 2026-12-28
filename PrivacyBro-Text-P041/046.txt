@@ -1,0 +1,1 @@
+Switch the monthly debit to GB45 TEST 6247 1660 1928 18. The old IBAN, FR27 0000 0374 8026 4522 1606 210, stays active through June. Don't change the client reference 4467006519 or the collection date.

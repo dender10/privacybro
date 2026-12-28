@@ -1,0 +1,138 @@
+* {box-sizing:border-box}
+:root {font:15px "Segoe UI",sans-serif; color:#172e3c; --line:#dce4e7; --muted:#5a6b79; --green:#08796d}
+body {margin:0; height:100vh; display:flex; flex-direction:column; overflow:hidden; user-select:none}
+[hidden] {display:none!important}
+header,nav,button,.line,.switch,.local,.actions,.brand,.zoom,footer,.file-actions,h2,.row {display:flex; align-items:center}
+button,input {font:inherit; cursor:pointer}
+button {color:inherit; font-size:14px; font-weight:600; padding:0 14px; height:38px; gap:8px; justify-content:center; background:white; border:1px solid #d2dcdf; border-radius:9px; white-space:nowrap; box-shadow:0 1px 2px #1934410b}
+button:not(:disabled):hover {background:#f0f6f6; border-color:#acc4c3}
+button:focus-visible,input:focus-visible {outline:3px solid #4bbeb0; outline-offset:2px}
+button:disabled {opacity:.48; cursor:default}
+button.primary {background:var(--green); color:white; border-color:#096d63}
+button.primary:not(:disabled):hover {background:#06665c}
+button.link,footer button,.zoom button {border:none; box-shadow:none; color:var(--green); padding:0 5px}
+button.link:hover {background:white; text-decoration:underline}
+.lucide {width:18px; height:18px; stroke-width:1.9; flex:none}
+header {height:72px; padding:0 32px; gap:26px; border-bottom:1px solid var(--line); flex:none}
+.brand {font-size:23px; letter-spacing:-1px; font-weight:700; gap:9px}
+.file-actions {gap:10px; border-left:1px solid var(--line); padding-left:26px}
+.local {margin-left:auto; gap:7px; font-size:13px; font-weight:600; color:#29746b}
+.local svg {width:15px}
+.switch {background:#edf2f3; padding:3px; border-radius:10px; gap:2px}
+.switch button {height:32px; border:none; box-shadow:none; background:transparent; color:var(--muted); border-radius:7px; padding:0 11px}
+.switch button[aria-pressed=true] {background:#fff; color:#132f3c; box-shadow:0 1px 4px #1e354321}
+#languages button {font-size:12px; height:27px; padding:0 10px}
+main {flex:1; min-height:0}
+.dots {background:radial-gradient(#d8e1e5 .95px,transparent 1.05px) center/19px 19px,#f3f7f8}
+#home {display:grid; place-items:center; overflow:auto; padding:24px}
+.drop {background:white; padding:42px 56px 23px; text-align:center; border-radius:24px; width:min(650px,100%); border:1px solid #dce6e8; box-shadow:0 15px 45px #243f4c0b,0 3px 8px #243f4c06}
+.over .drop,.over #stage {outline:3px dashed #149782; outline-offset:-9px}
+h1 {font-size:34px; line-height:1.16; margin:19px 0 11px; letter-spacing:-1.1px}
+p {color:var(--muted); line-height:1.55; margin:0}
+.drop p {font-size:16px; max-width:430px; margin:auto; text-wrap:balance}
+.actions {justify-content:center; gap:12px; margin:28px 0 15px}
+.actions button,.output button {font-size:15px; height:46px; padding:0 22px}
+kbd {font:12px "Segoe UI",sans-serif; border:1px solid var(--line); border-radius:5px; padding:2px 6px; background:#f7f9fa; color:var(--muted)}
+.formats {font-size:12px; color:#677986; letter-spacing:.5px; padding-bottom:26px; border-bottom:1px solid #e6ecee}
+.formats b {margin:0 7px; color:#9bafb5}
+#sample {margin:13px auto 0}
+#sample svg {width:16px}
+#editor {display:grid; grid-template-columns:minmax(0,1fr) 330px; grid-template-rows:100%}
+.work {display:grid; grid-template-rows:64px minmax(0,1fr) 40px; min-width:0}
+nav {padding:0 20px; gap:16px; border-bottom:1px solid var(--line)}
+#draw[aria-pressed=true] {background:#ddf6ef; color:#096b5e; border-color:#65b7a8}
+.zoom {margin-left:auto}
+.zoom button,footer button {color:#425666; min-width:30px; height:32px}
+#fit {min-width:54px; font-variant-numeric:tabular-nums}
+#stage {overflow:auto; position:relative}
+.pad {display:flex; min-width:100%; min-height:100%; width:max-content; padding:28px}
+canvas {margin:auto; display:block; box-shadow:0 6px 22px #233d501c,0 0 0 1px #24394714; touch-action:none}
+footer {padding:0 18px; gap:14px; color:var(--muted); font-size:12px; border-top:1px solid var(--line)}
+#hint {margin-left:auto}
+aside {display:flex; flex-direction:column; border-left:1px solid var(--line); background:#fff}
+.top {padding:22px 20px 10px; border-bottom:1px solid var(--line)}
+h2 {font-size:20px; gap:10px; margin:0 0 6px; letter-spacing:-.5px}
+#count {background:#e4f4ef; color:#087367; padding:3px 9px; font-size:13px; border-radius:12px}
+.line {justify-content:space-between; font-size:13px; color:var(--muted); min-height:34px}
+.line button {font-size:13px; padding:0; height:30px}
+#list {overflow:auto; flex:1}
+.row {gap:12px; padding:17px 18px; border-bottom:1px solid #e6ecee; font-size:14px; cursor:pointer}
+.row:hover,.row:focus-within {background:#f2f9f8}
+.row input {width:17px; height:17px; accent-color:var(--green); flex:none; margin:0}
+.row .icon {color:#126f6a; border-radius:10px; background:#e3f6ef; display:grid; place-items:center; width:35px; height:35px; flex:none}
+.row.phone .icon {color:#3b609e; background:#ebf1ff}
+.row.manual .icon {background:#f2effc; color:#6954ae}
+.row strong {font-weight:600}
+.row small {display:inline-block; padding:1px 6px; margin-left:6px; border-radius:5px; color:#854800; background:#fff1cf; font-size:12px; font-weight:600}
+.row .details {min-width:0; flex:1}
+.row .value {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:4px; font-size:13px; color:var(--muted)}
+.row button {padding:6px; height:32px}
+#list p {margin:24px 20px; font-size:14px}
+.output {padding:19px 20px 22px; border-top:1px solid var(--line)}
+.output p {font-size:13px; display:flex; gap:9px; margin-bottom:16px}
+.output p svg {margin-top:2px}
+.output button {width:100%; margin-top:9px; height:42px}
+#toast {position:fixed; bottom:28px; left:50%; transform:translateX(-50%); padding:13px 20px; border-radius:10px; background:#193746; color:#fff; box-shadow:0 8px 24px #183a4730}
+@media (max-height:710px) {
+  header {height:58px}
+  .drop {padding:18px 44px 12px}
+  .drop img {width:250px; height:140px}
+  h1 {margin-top:6px; font-size:30px}
+  .formats {padding-bottom:16px}
+  .actions {margin:20px 0 12px}
+  #sample {margin-top:6px}
+}
+@media (max-width:1080px) {
+  #editor {grid-template-columns:minmax(0,1fr) 295px}
+  nav {gap:7px; padding:0 10px}
+  nav button {padding:0 8px; font-size:13px; gap:5px}
+  header {gap:16px; padding:0 16px}
+  .file-actions {padding-left:16px}
+  .row {padding:14px 12px; gap:9px}
+  nav .switch button {padding:0 8px}
+  nav .switch svg {display:none}
+}
+
+/* Shared mode navigation and the plain text workspace */
+.examples {display:flex; align-items:center; justify-content:center; gap:24px; margin-top:12px}
+.examples button {font-size:14px}
+.examples svg {width:16px}
+#sample {margin:0}
+#textEditor {display:grid; grid-template-columns:minmax(0,1fr) 330px; grid-template-rows:100%}
+#textEditor nav {gap:10px}
+#textPaste,#textMark {margin-left:auto}
+#textMark {color:var(--green)}
+#textClear {margin-left:auto}
+#textCount {background:#e4f4ef; color:#087367; padding:3px 9px; font-size:13px; border-radius:12px}
+.paper {min-height:0; padding:28px; display:flex}
+.sheet {min-width:0; flex:1; display:flex; flex-direction:column; padding:0 30px; background:white; border:1px solid #dbe5e7; border-radius:15px; box-shadow:0 5px 18px #233d500a}
+.sheet:focus-within {border-color:#76b8ae; box-shadow:0 0 0 3px #08796d12}
+.sheetHeading {display:flex; align-items:center; justify-content:space-between; height:60px; border-bottom:1px solid #e6ecee; font-weight:600}
+#textSize {font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:400}
+#draft,#passage {flex:1; width:100%; min-height:0; resize:none; padding:20px 4px 28px 0; margin:0; border:0; outline:none; font:17px/1.8 "Segoe UI",sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; overflow:auto; tab-size:4; color:inherit; user-select:text; cursor:text}
+#draft::placeholder {color:#788a97}
+::highlight(hidden-text) {background:#c1f0e4; color:#07584e; text-decoration:underline #35a58b}
+::highlight(visible-text) {background:#fff1cb; color:#7c4605; text-decoration:underline dashed #d2973f}
+#passage::selection {background:#425cb5; color:white}
+#textList {overflow:auto; flex:1}
+#textList .row {gap:10px; cursor:default}
+#textList .row:has(input:enabled) .details {cursor:pointer}
+#textList .adjusting {background:#eef0ff; box-shadow:inset 3px 0 #6758bf}
+#textList .row button {box-shadow:none; color:var(--muted); border-color:transparent}
+#textList .row button:hover {border-color:#acc4c3}
+#textList .row svg {width:16px}
+#textList p {margin:22px 20px 10px; font-size:14px; line-height:1.65}
+#textSample {margin:0 15px}
+#textEditor aside {min-height:0}
+@media (max-width:1120px) {
+  .local span,#modes svg {display:none}
+  header {gap:14px; padding:0 16px}
+  #textEditor {grid-template-columns:minmax(0,1fr) 295px}
+  #textEditor nav {gap:6px}
+  #textEditor nav svg {display:none}
+  .paper {padding:18px}
+  .sheet {padding:0 20px}
+}
+@media (max-height:710px) {
+  .examples {margin-top:6px}
+}

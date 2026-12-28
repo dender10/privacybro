@@ -1,0 +1,10 @@
+# PrivacyBro project instructions
+
+Read the local INFOMATRIX_BUILD_PROMPT.md when available. Deliver one working milestone at a time. Use readable English and explain major decisions for a student presenter. Keep Windows first, Rust and Tauri 2 for desktop and rules, plain TypeScript and Canvas 2D for editing, Python 3.12 for local OCR. Keep inputs and recognized text in memory. Never log them. Only write user-requested output. Use fabricated data for tests and demos.
+
+Read the [Software Development rubric](https://www.infomatrix.ro/categories/software-development.html) and [regulations](https://infomatrix.ro/regulations/) before starting. Document the idea, early plans, iterations, specifications and credits for all AI prompts, models and resources in English for submission and presentation.
+
+- Before work, check that AI_PROMPTS.md is ignored. Archive user and delegated prompts verbatim in that private file. Include IDs, timestamps, tools and model versions when known. Record results, files and actual verification afterwards. Use node scripts/archive.mjs <reviewed-current-Codex-rollout.jsonl> where supported. Otherwise capture manually and record gaps. Explicitly mark redactions and retrospective records.
+- Update AI_USAGE.md, DEVELOPMENT_LOG.md, HUMAN_CONTRIBUTIONS.md and REFERENCES.md. Include implementation and testing contributions, pretrained model sources, versions, licenses, limitations and actual human review. Never invent history, authorship, outcomes or measurements.
+- Keep private prompts and personal data out of product logs, bundles and public artifacts. Never commit, publish, upload or serve the private archive without permission. Keep prior records in their original private workspace or carry them over privately. Cite reused work and retain its evidence. Restrict frontend build inputs and dev server to ui/.
+- Validate a clean Windows offline install and check redistribution terms, pinned dependencies and required notices before bundling. Measure before changing OCR defaults. Keep NER and approximate repeats for the reliability milestone and reversible pseudonymization for later.

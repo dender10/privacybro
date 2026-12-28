@@ -1,0 +1,13 @@
+/AI_PROMPTS.md
+/INFOMATRIX_BUILD_PROMPT.md
+/node_modules/
+/ui/dist/
+/src-tauri/target/
+/src-tauri/gen/
+/.venv/
+/.tools/
+/worker/tessdata/
+/worker/ner/
+__pycache__/
+*.pyc
+/.checks/

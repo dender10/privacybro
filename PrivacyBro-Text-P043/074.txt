@@ -1,0 +1,3 @@
+The nested account survived the merge.
+{"contact":{"id":"380674980321","tel":"+1 (212) 555-0175","name":"Ravi Bose"},"tax_id":"3120388623"}
+Remove the stale record after validation.

@@ -1,0 +1,6 @@
+Support: What did you type into the recovery field?
+Me: lab.admin@example.net followed by a space.
+Support: Is there a recovery phone?
+Me: +1 (312) 555-0187. I changed it after moving.
+
+The error code was 2084519037. The old email is still visible on the profile of Zuri Cole.

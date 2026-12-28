@@ -1,0 +1,1 @@
+The form shows the order total as EUR 990.00. Please send a new link to ren+payment@example.org. I used card number 4000-0090-1316-2295 with the first link.

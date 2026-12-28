@@ -1,0 +1,3 @@
+До очищення: night.shift@example.com, NIGHT.SHIFT@EXAMPLE.COM
+After merge → night.shift@example.com
+Keep ticket INC-84276 open until the third-party directory refreshes.

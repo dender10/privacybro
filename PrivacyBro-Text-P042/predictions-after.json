@@ -1,0 +1,4147 @@
+[
+  {
+    "suite": "P039",
+    "file": "01.txt",
+    "hits": [
+      {
+        "start": 49,
+        "end": 53,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 121,
+        "end": 132,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 187,
+        "end": 204,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 218,
+        "end": 228,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 230,
+        "end": 258,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "02.txt",
+    "hits": [
+      {
+        "start": 25,
+        "end": 40,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 182,
+        "end": 205,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 215,
+        "end": 225,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "03.txt",
+    "hits": [
+      {
+        "start": 6,
+        "end": 15,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 17,
+        "end": 38,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 45,
+        "end": 56,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 58,
+        "end": 76,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 130,
+        "end": 151,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "04.txt",
+    "hits": [
+      {
+        "start": 68,
+        "end": 85,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 116,
+        "end": 135,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 165,
+        "end": 185,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 199,
+        "end": 213,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "05.txt",
+    "hits": [
+      {
+        "start": 95,
+        "end": 106,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 145,
+        "end": 157,
+        "kind": "phone",
+        "tier": "medium"
+      },
+      {
+        "start": 167,
+        "end": 190,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "06.txt",
+    "hits": [
+      {
+        "start": 123,
+        "end": 142,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 160,
+        "end": 171,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 181,
+        "end": 206,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "07.txt",
+    "hits": [
+      {
+        "start": 87,
+        "end": 102,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 112,
+        "end": 122,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 130,
+        "end": 166,
+        "kind": "iban",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "08.txt",
+    "hits": [
+      {
+        "start": 86,
+        "end": 98,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 105,
+        "end": 132,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 141,
+        "end": 151,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "09.txt",
+    "hits": [
+      {
+        "start": 85,
+        "end": 104,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 136,
+        "end": 146,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 169,
+        "end": 182,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "10.txt",
+    "hits": [
+      {
+        "start": 108,
+        "end": 121,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 127,
+        "end": 149,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 193,
+        "end": 218,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "11.txt",
+    "hits": [
+      {
+        "start": 203,
+        "end": 213,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 238,
+        "end": 248,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "12.txt",
+    "hits": [
+      {
+        "start": 112,
+        "end": 127,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 129,
+        "end": 142,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 210,
+        "end": 232,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "13.txt",
+    "hits": [
+      {
+        "start": 53,
+        "end": 74,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 87,
+        "end": 108,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 124,
+        "end": 145,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "14.txt",
+    "hits": [
+      {
+        "start": 62,
+        "end": 75,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 89,
+        "end": 97,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 165,
+        "end": 183,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 188,
+        "end": 203,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "15.txt",
+    "hits": [
+      {
+        "start": 41,
+        "end": 52,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 64,
+        "end": 74,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 87,
+        "end": 102,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "16.txt",
+    "hits": [
+      {
+        "start": 16,
+        "end": 30,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 41,
+        "end": 50,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 58,
+        "end": 84,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "17.txt",
+    "hits": [
+      {
+        "start": 25,
+        "end": 54,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 67,
+        "end": 78,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 85,
+        "end": 95,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 106,
+        "end": 116,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "18.txt",
+    "hits": [
+      {
+        "start": 61,
+        "end": 74,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 88,
+        "end": 100,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 110,
+        "end": 130,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 133,
+        "end": 150,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 164,
+        "end": 173,
+        "kind": "identity",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "19.txt",
+    "hits": [
+      {
+        "start": 58,
+        "end": 70,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 81,
+        "end": 90,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 100,
+        "end": 110,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 131,
+        "end": 147,
+        "kind": "card",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "20.txt",
+    "hits": [
+      {
+        "start": 37,
+        "end": 51,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 60,
+        "end": 69,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 76,
+        "end": 102,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "21.txt",
+    "hits": [
+      {
+        "start": 3,
+        "end": 12,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 50,
+        "end": 63,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 86,
+        "end": 105,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 108,
+        "end": 117,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 149,
+        "end": 168,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "22.txt",
+    "hits": [
+      {
+        "start": 80,
+        "end": 93,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 103,
+        "end": 120,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 137,
+        "end": 147,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "23.txt",
+    "hits": [
+      {
+        "start": 28,
+        "end": 39,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 112,
+        "end": 123,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 125,
+        "end": 140,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 167,
+        "end": 188,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "24.txt",
+    "hits": [
+      {
+        "start": 58,
+        "end": 72,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 86,
+        "end": 95,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 129,
+        "end": 137,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 165,
+        "end": 187,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "25.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 12,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 45,
+        "end": 57,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 106,
+        "end": 118,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 185,
+        "end": 204,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 213,
+        "end": 225,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P039",
+    "file": "26.txt",
+    "hits": []
+  },
+  {
+    "suite": "P039",
+    "file": "27.txt",
+    "hits": []
+  },
+  {
+    "suite": "P039",
+    "file": "28.txt",
+    "hits": []
+  },
+  {
+    "suite": "P039",
+    "file": "29.txt",
+    "hits": []
+  },
+  {
+    "suite": "P039",
+    "file": "30.txt",
+    "hits": []
+  },
+  {
+    "suite": "P040",
+    "file": "01.txt",
+    "hits": [
+      {
+        "start": 65,
+        "end": 81,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 118,
+        "end": 129,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 175,
+        "end": 198,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "02.txt",
+    "hits": [
+      {
+        "start": 35,
+        "end": 60,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 132,
+        "end": 141,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 155,
+        "end": 174,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "03.txt",
+    "hits": [
+      {
+        "start": 53,
+        "end": 68,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 78,
+        "end": 93,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "04.txt",
+    "hits": [
+      {
+        "start": 33,
+        "end": 42,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 43,
+        "end": 56,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 69,
+        "end": 80,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 81,
+        "end": 94,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 126,
+        "end": 135,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "05.txt",
+    "hits": [
+      {
+        "start": 57,
+        "end": 69,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 101,
+        "end": 113,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 125,
+        "end": 131,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 133,
+        "end": 151,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "06.txt",
+    "hits": [
+      {
+        "start": 57,
+        "end": 67,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 75,
+        "end": 97,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 110,
+        "end": 116,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 124,
+        "end": 147,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "07.txt",
+    "hits": [
+      {
+        "start": 58,
+        "end": 73,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 84,
+        "end": 108,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 119,
+        "end": 132,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "08.txt",
+    "hits": [
+      {
+        "start": 34,
+        "end": 49,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 83,
+        "end": 98,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "09.txt",
+    "hits": [
+      {
+        "start": 39,
+        "end": 51,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 53,
+        "end": 74,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 102,
+        "end": 123,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 133,
+        "end": 151,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "10.txt",
+    "hits": [
+      {
+        "start": 46,
+        "end": 57,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 59,
+        "end": 76,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 77,
+        "end": 89,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 102,
+        "end": 108,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 110,
+        "end": 127,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 128,
+        "end": 140,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "11.txt",
+    "hits": [
+      {
+        "start": 79,
+        "end": 106,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 121,
+        "end": 143,
+        "kind": "iban",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "12.txt",
+    "hits": [
+      {
+        "start": 45,
+        "end": 62,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 83,
+        "end": 102,
+        "kind": "card",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "13.txt",
+    "hits": [
+      {
+        "start": 20,
+        "end": 28,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 29,
+        "end": 39,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 50,
+        "end": 63,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 64,
+        "end": 74,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "14.txt",
+    "hits": [
+      {
+        "start": 38,
+        "end": 52,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 58,
+        "end": 68,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 77,
+        "end": 96,
+        "kind": "card",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "15.txt",
+    "hits": [
+      {
+        "start": 102,
+        "end": 135,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 145,
+        "end": 155,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 192,
+        "end": 217,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "16.txt",
+    "hits": [
+      {
+        "start": 63,
+        "end": 72,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 75,
+        "end": 87,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 103,
+        "end": 112,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 115,
+        "end": 128,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "17.txt",
+    "hits": [
+      {
+        "start": 16,
+        "end": 30,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 46,
+        "end": 55,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 72,
+        "end": 81,
+        "kind": "passport",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "18.txt",
+    "hits": [
+      {
+        "start": 28,
+        "end": 41,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 59,
+        "end": 70,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 85,
+        "end": 94,
+        "kind": "passport",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "19.txt",
+    "hits": [
+      {
+        "start": 39,
+        "end": 48,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 87,
+        "end": 96,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 110,
+        "end": 121,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "20.txt",
+    "hits": [
+      {
+        "start": 76,
+        "end": 84,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 97,
+        "end": 106,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 114,
+        "end": 124,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "21.txt",
+    "hits": [
+      {
+        "start": 20,
+        "end": 31,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 33,
+        "end": 50,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 62,
+        "end": 74,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 77,
+        "end": 94,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 123,
+        "end": 152,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "22.txt",
+    "hits": [
+      {
+        "start": 14,
+        "end": 25,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 106,
+        "end": 117,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 124,
+        "end": 147,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 149,
+        "end": 168,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "23.txt",
+    "hits": [
+      {
+        "start": 96,
+        "end": 108,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 115,
+        "end": 128,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "24.txt",
+    "hits": [
+      {
+        "start": 22,
+        "end": 34,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 70,
+        "end": 82,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 101,
+        "end": 119,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 121,
+        "end": 133,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 153,
+        "end": 171,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P040",
+    "file": "25.txt",
+    "hits": []
+  },
+  {
+    "suite": "P040",
+    "file": "26.txt",
+    "hits": []
+  },
+  {
+    "suite": "P040",
+    "file": "27.txt",
+    "hits": []
+  },
+  {
+    "suite": "P040",
+    "file": "28.txt",
+    "hits": []
+  },
+  {
+    "suite": "P040",
+    "file": "29.txt",
+    "hits": []
+  },
+  {
+    "suite": "P040",
+    "file": "30.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "001.txt",
+    "hits": [
+      {
+        "start": 102,
+        "end": 113,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 168,
+        "end": 193,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 220,
+        "end": 233,
+        "kind": "phone",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "002.txt",
+    "hits": [
+      {
+        "start": 42,
+        "end": 54,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 137,
+        "end": 150,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 167,
+        "end": 190,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "003.txt",
+    "hits": [
+      {
+        "start": 39,
+        "end": 54,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 61,
+        "end": 76,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 126,
+        "end": 135,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "004.txt",
+    "hits": [
+      {
+        "start": 9,
+        "end": 18,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 58,
+        "end": 73,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "005.txt",
+    "hits": [
+      {
+        "start": 19,
+        "end": 29,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 59,
+        "end": 73,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 119,
+        "end": 132,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 141,
+        "end": 151,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "006.txt",
+    "hits": [
+      {
+        "start": 30,
+        "end": 41,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 93,
+        "end": 106,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "007.txt",
+    "hits": [
+      {
+        "start": 19,
+        "end": 37,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 103,
+        "end": 123,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "008.txt",
+    "hits": [
+      {
+        "start": 58,
+        "end": 70,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 72,
+        "end": 90,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 135,
+        "end": 154,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "009.txt",
+    "hits": [
+      {
+        "start": 62,
+        "end": 78,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 140,
+        "end": 157,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "010.txt",
+    "hits": [
+      {
+        "start": 40,
+        "end": 53,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 95,
+        "end": 108,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 126,
+        "end": 140,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "011.txt",
+    "hits": [
+      {
+        "start": 6,
+        "end": 17,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 19,
+        "end": 38,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 51,
+        "end": 73,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 84,
+        "end": 94,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 207,
+        "end": 229,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "012.txt",
+    "hits": [
+      {
+        "start": 60,
+        "end": 79,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "013.txt",
+    "hits": [
+      {
+        "start": 56,
+        "end": 65,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 92,
+        "end": 115,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 117,
+        "end": 122,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 133,
+        "end": 145,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "014.txt",
+    "hits": [
+      {
+        "start": 63,
+        "end": 74,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 77,
+        "end": 87,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 99,
+        "end": 116,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "015.txt",
+    "hits": [
+      {
+        "start": 48,
+        "end": 56,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 74,
+        "end": 83,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 127,
+        "end": 137,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "016.txt",
+    "hits": [
+      {
+        "start": 29,
+        "end": 40,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 44,
+        "end": 55,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 80,
+        "end": 97,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "017.txt",
+    "hits": [
+      {
+        "start": 99,
+        "end": 112,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 146,
+        "end": 171,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "018.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 9,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 50,
+        "end": 62,
+        "kind": "phone",
+        "tier": "medium"
+      },
+      {
+        "start": 75,
+        "end": 87,
+        "kind": "phone",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "019.txt",
+    "hits": [
+      {
+        "start": 53,
+        "end": 58,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 103,
+        "end": 108,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 153,
+        "end": 163,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "020.txt",
+    "hits": [
+      {
+        "start": 29,
+        "end": 48,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 49,
+        "end": 74,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 75,
+        "end": 92,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 99,
+        "end": 115,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "021.txt",
+    "hits": [
+      {
+        "start": 32,
+        "end": 47,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 71,
+        "end": 79,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 165,
+        "end": 174,
+        "kind": "phone",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "022.txt",
+    "hits": [
+      {
+        "start": 12,
+        "end": 25,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 55,
+        "end": 64,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 72,
+        "end": 82,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "023.txt",
+    "hits": [
+      {
+        "start": 62,
+        "end": 73,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 91,
+        "end": 102,
+        "kind": "identity",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "024.txt",
+    "hits": [
+      {
+        "start": 91,
+        "end": 101,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 115,
+        "end": 124,
+        "kind": "identity",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "025.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 13,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 45,
+        "end": 54,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 95,
+        "end": 105,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "026.txt",
+    "hits": [
+      {
+        "start": 77,
+        "end": 88,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "027.txt",
+    "hits": [
+      {
+        "start": 55,
+        "end": 64,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 82,
+        "end": 90,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 92,
+        "end": 101,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "028.txt",
+    "hits": [
+      {
+        "start": 33,
+        "end": 43,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 55,
+        "end": 65,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 82,
+        "end": 91,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 107,
+        "end": 127,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "029.txt",
+    "hits": [
+      {
+        "start": 63,
+        "end": 72,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 122,
+        "end": 132,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "030.txt",
+    "hits": [
+      {
+        "start": 54,
+        "end": 70,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 102,
+        "end": 111,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 112,
+        "end": 120,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "031.txt",
+    "hits": [
+      {
+        "start": 39,
+        "end": 51,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 60,
+        "end": 70,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 76,
+        "end": 86,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 95,
+        "end": 105,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "032.txt",
+    "hits": [
+      {
+        "start": 27,
+        "end": 40,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 71,
+        "end": 81,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 112,
+        "end": 121,
+        "kind": "identity",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "033.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "034.txt",
+    "hits": [
+      {
+        "start": 65,
+        "end": 76,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 92,
+        "end": 102,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "035.txt",
+    "hits": [
+      {
+        "start": 40,
+        "end": 50,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 51,
+        "end": 61,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 62,
+        "end": 71,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 76,
+        "end": 86,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 87,
+        "end": 97,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 98,
+        "end": 107,
+        "kind": "identity",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "036.txt",
+    "hits": [
+      {
+        "start": 34,
+        "end": 42,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 74,
+        "end": 83,
+        "kind": "identity",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "037.txt",
+    "hits": [
+      {
+        "start": 51,
+        "end": 54,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 62,
+        "end": 69,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 110,
+        "end": 120,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "038.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 9,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 47,
+        "end": 56,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 67,
+        "end": 77,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 99,
+        "end": 109,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 121,
+        "end": 145,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "039.txt",
+    "hits": [
+      {
+        "start": 64,
+        "end": 74,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 89,
+        "end": 97,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 120,
+        "end": 127,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 138,
+        "end": 146,
+        "kind": "passport",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "040.txt",
+    "hits": [
+      {
+        "start": 49,
+        "end": 58,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 64,
+        "end": 74,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "041.txt",
+    "hits": [
+      {
+        "start": 102,
+        "end": 127,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 145,
+        "end": 155,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 181,
+        "end": 190,
+        "kind": "identity",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "042.txt",
+    "hits": [
+      {
+        "start": 46,
+        "end": 58,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 73,
+        "end": 109,
+        "kind": "iban",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "043.txt",
+    "hits": [
+      {
+        "start": 32,
+        "end": 51,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 73,
+        "end": 92,
+        "kind": "card",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "044.txt",
+    "hits": [
+      {
+        "start": 62,
+        "end": 72,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 78,
+        "end": 105,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 106,
+        "end": 121,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "045.txt",
+    "hits": [
+      {
+        "start": 79,
+        "end": 95,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 120,
+        "end": 142,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "046.txt",
+    "hits": [
+      {
+        "start": 28,
+        "end": 55,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 71,
+        "end": 104,
+        "kind": "iban",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "047.txt",
+    "hits": [
+      {
+        "start": 58,
+        "end": 69,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 106,
+        "end": 125,
+        "kind": "card",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "048.txt",
+    "hits": [
+      {
+        "start": 17,
+        "end": 33,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 34,
+        "end": 41,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 43,
+        "end": 62,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 63,
+        "end": 78,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 80,
+        "end": 96,
+        "kind": "card",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "049.txt",
+    "hits": [
+      {
+        "start": 54,
+        "end": 66,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 67,
+        "end": 103,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 104,
+        "end": 114,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 121,
+        "end": 131,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 132,
+        "end": 159,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 160,
+        "end": 170,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "050.txt",
+    "hits": [
+      {
+        "start": 72,
+        "end": 95,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 116,
+        "end": 135,
+        "kind": "card",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "051.txt",
+    "hits": [
+      {
+        "start": 77,
+        "end": 113,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 123,
+        "end": 133,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 144,
+        "end": 157,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "052.txt",
+    "hits": [
+      {
+        "start": 53,
+        "end": 65,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 81,
+        "end": 103,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 116,
+        "end": 139,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "053.txt",
+    "hits": [
+      {
+        "start": 83,
+        "end": 102,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 156,
+        "end": 175,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "054.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 12,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 46,
+        "end": 54,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 65,
+        "end": 98,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 108,
+        "end": 131,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "055.txt",
+    "hits": [
+      {
+        "start": 55,
+        "end": 82,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 118,
+        "end": 137,
+        "kind": "card",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "056.txt",
+    "hits": [
+      {
+        "start": 24,
+        "end": 40,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 60,
+        "end": 79,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 115,
+        "end": 151,
+        "kind": "iban",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "057.txt",
+    "hits": [
+      {
+        "start": 117,
+        "end": 133,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 144,
+        "end": 168,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "058.txt",
+    "hits": [
+      {
+        "start": 6,
+        "end": 33,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 41,
+        "end": 63,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 75,
+        "end": 88,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "059.txt",
+    "hits": [
+      {
+        "start": 76,
+        "end": 95,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 105,
+        "end": 124,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 141,
+        "end": 153,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "060.txt",
+    "hits": [
+      {
+        "start": 74,
+        "end": 98,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 132,
+        "end": 159,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 181,
+        "end": 191,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "061.txt",
+    "hits": [
+      {
+        "start": 44,
+        "end": 55,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 81,
+        "end": 117,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 121,
+        "end": 154,
+        "kind": "iban",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "062.txt",
+    "hits": [
+      {
+        "start": 35,
+        "end": 45,
+        "kind": "phone",
+        "tier": "low"
+      },
+      {
+        "start": 70,
+        "end": 78,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 89,
+        "end": 99,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 112,
+        "end": 133,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "063.txt",
+    "hits": [
+      {
+        "start": 64,
+        "end": 73,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 76,
+        "end": 89,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 99,
+        "end": 112,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 115,
+        "end": 128,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "064.txt",
+    "hits": [
+      {
+        "start": 32,
+        "end": 36,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 43,
+        "end": 53,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 68,
+        "end": 81,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 98,
+        "end": 119,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "065.txt",
+    "hits": [
+      {
+        "start": 54,
+        "end": 68,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 78,
+        "end": 97,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 155,
+        "end": 167,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "066.txt",
+    "hits": [
+      {
+        "start": 28,
+        "end": 40,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 43,
+        "end": 62,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 66,
+        "end": 79,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 81,
+        "end": 92,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 95,
+        "end": 114,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 118,
+        "end": 131,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "067.txt",
+    "hits": [
+      {
+        "start": 3,
+        "end": 15,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 73,
+        "end": 84,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 92,
+        "end": 113,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 119,
+        "end": 130,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 138,
+        "end": 157,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "068.txt",
+    "hits": [
+      {
+        "start": 90,
+        "end": 105,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 114,
+        "end": 133,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 151,
+        "end": 166,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "069.txt",
+    "hits": [
+      {
+        "start": 25,
+        "end": 36,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 41,
+        "end": 50,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 73,
+        "end": 86,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "070.txt",
+    "hits": [
+      {
+        "start": 54,
+        "end": 64,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 84,
+        "end": 99,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "071.txt",
+    "hits": [
+      {
+        "start": 42,
+        "end": 62,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 82,
+        "end": 102,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "072.txt",
+    "hits": [
+      {
+        "start": 69,
+        "end": 79,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 99,
+        "end": 128,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 142,
+        "end": 157,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "073.txt",
+    "hits": [
+      {
+        "start": 84,
+        "end": 105,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 116,
+        "end": 128,
+        "kind": "phone",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "074.txt",
+    "hits": [
+      {
+        "start": 37,
+        "end": 43,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 53,
+        "end": 75,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 81,
+        "end": 104,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "075.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 18,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 41,
+        "end": 51,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 60,
+        "end": 75,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 82,
+        "end": 104,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "076.txt",
+    "hits": [
+      {
+        "start": 13,
+        "end": 36,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 38,
+        "end": 61,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 76,
+        "end": 99,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "077.txt",
+    "hits": [
+      {
+        "start": 77,
+        "end": 113,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 116,
+        "end": 126,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "078.txt",
+    "hits": [
+      {
+        "start": 95,
+        "end": 108,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 129,
+        "end": 153,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "079.txt",
+    "hits": [
+      {
+        "start": 60,
+        "end": 69,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 80,
+        "end": 82,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 89,
+        "end": 100,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 130,
+        "end": 146,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "080.txt",
+    "hits": [
+      {
+        "start": 27,
+        "end": 37,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 44,
+        "end": 56,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 63,
+        "end": 85,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "081.txt",
+    "hits": [
+      {
+        "start": 34,
+        "end": 44,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 82,
+        "end": 99,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 113,
+        "end": 126,
+        "kind": "phone",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "082.txt",
+    "hits": [
+      {
+        "start": 95,
+        "end": 112,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 139,
+        "end": 158,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 228,
+        "end": 252,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 292,
+        "end": 309,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "083.txt",
+    "hits": [
+      {
+        "start": 138,
+        "end": 151,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 204,
+        "end": 227,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 327,
+        "end": 345,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 410,
+        "end": 422,
+        "kind": "phone",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "084.txt",
+    "hits": [
+      {
+        "start": 115,
+        "end": 130,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 133,
+        "end": 148,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 181,
+        "end": 198,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 240,
+        "end": 255,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "085.txt",
+    "hits": [
+      {
+        "start": 134,
+        "end": 144,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 207,
+        "end": 218,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 261,
+        "end": 278,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 284,
+        "end": 307,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "086.txt",
+    "hits": [
+      {
+        "start": 12,
+        "end": 20,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 47,
+        "end": 67,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 164,
+        "end": 172,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 174,
+        "end": 194,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 272,
+        "end": 287,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "087.txt",
+    "hits": [
+      {
+        "start": 142,
+        "end": 151,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 173,
+        "end": 192,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 200,
+        "end": 210,
+        "kind": "tax",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "088.txt",
+    "hits": [
+      {
+        "start": 113,
+        "end": 122,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 163,
+        "end": 173,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 247,
+        "end": 273,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 313,
+        "end": 327,
+        "kind": "phone",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "089.txt",
+    "hits": [
+      {
+        "start": 86,
+        "end": 101,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 110,
+        "end": 120,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 127,
+        "end": 163,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 179,
+        "end": 194,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 203,
+        "end": 213,
+        "kind": "tax",
+        "tier": "high"
+      },
+      {
+        "start": 220,
+        "end": 247,
+        "kind": "iban",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "090.txt",
+    "hits": [
+      {
+        "start": 95,
+        "end": 107,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 117,
+        "end": 126,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 167,
+        "end": 178,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 205,
+        "end": 218,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "091.txt",
+    "hits": [
+      {
+        "start": 69,
+        "end": 78,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 82,
+        "end": 90,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 179,
+        "end": 192,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 247,
+        "end": 263,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 337,
+        "end": 363,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "092.txt",
+    "hits": [
+      {
+        "start": 247,
+        "end": 260,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "093.txt",
+    "hits": [
+      {
+        "start": 37,
+        "end": 46,
+        "kind": "phone",
+        "tier": "low"
+      },
+      {
+        "start": 215,
+        "end": 234,
+        "kind": "card",
+        "tier": "high"
+      },
+      {
+        "start": 260,
+        "end": 269,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 271,
+        "end": 292,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 354,
+        "end": 374,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "094.txt",
+    "hits": [
+      {
+        "start": 72,
+        "end": 80,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 121,
+        "end": 130,
+        "kind": "identity",
+        "tier": "high"
+      },
+      {
+        "start": 132,
+        "end": 154,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 286,
+        "end": 308,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "095.txt",
+    "hits": [
+      {
+        "start": 109,
+        "end": 125,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 141,
+        "end": 150,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 212,
+        "end": 233,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 250,
+        "end": 271,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "096.txt",
+    "hits": [
+      {
+        "start": 167,
+        "end": 177,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 199,
+        "end": 213,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 225,
+        "end": 241,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 245,
+        "end": 267,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "097.txt",
+    "hits": [
+      {
+        "start": 43,
+        "end": 55,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 72,
+        "end": 105,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 136,
+        "end": 159,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "098.txt",
+    "hits": [
+      {
+        "start": 5,
+        "end": 16,
+        "kind": "name",
+        "tier": "high"
+      },
+      {
+        "start": 201,
+        "end": 218,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 222,
+        "end": 242,
+        "kind": "email",
+        "tier": "high"
+      },
+      {
+        "start": 300,
+        "end": 312,
+        "kind": "name",
+        "tier": "medium"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "099.txt",
+    "hits": [
+      {
+        "start": 97,
+        "end": 124,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 145,
+        "end": 172,
+        "kind": "iban",
+        "tier": "high"
+      },
+      {
+        "start": 218,
+        "end": 226,
+        "kind": "passport",
+        "tier": "high"
+      },
+      {
+        "start": 306,
+        "end": 319,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 323,
+        "end": 349,
+        "kind": "email",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "100.txt",
+    "hits": [
+      {
+        "start": 54,
+        "end": 64,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 108,
+        "end": 125,
+        "kind": "name",
+        "tier": "medium"
+      },
+      {
+        "start": 176,
+        "end": 189,
+        "kind": "phone",
+        "tier": "high"
+      },
+      {
+        "start": 193,
+        "end": 206,
+        "kind": "phone",
+        "tier": "high"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "101.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 12,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 13,
+        "end": 27,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 77,
+        "end": 85,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 86,
+        "end": 99,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "102.txt",
+    "hits": [
+      {
+        "start": 43,
+        "end": 54,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 83,
+        "end": 96,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "103.txt",
+    "hits": [
+      {
+        "start": 32,
+        "end": 43,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "104.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 10,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "105.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "106.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 14,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 85,
+        "end": 95,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "107.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 11,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "108.txt",
+    "hits": [
+      {
+        "start": 27,
+        "end": 41,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 67,
+        "end": 81,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "109.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "110.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "111.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "112.txt",
+    "hits": [
+      {
+        "start": 12,
+        "end": 28,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "113.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "114.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 10,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 31,
+        "end": 39,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "115.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 6,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "116.txt",
+    "hits": [
+      {
+        "start": 26,
+        "end": 37,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 66,
+        "end": 76,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "117.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "118.txt",
+    "hits": [
+      {
+        "start": 31,
+        "end": 41,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 51,
+        "end": 63,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 64,
+        "end": 77,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 86,
+        "end": 94,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  },
+  {
+    "suite": "P041",
+    "file": "119.txt",
+    "hits": []
+  },
+  {
+    "suite": "P041",
+    "file": "120.txt",
+    "hits": [
+      {
+        "start": 0,
+        "end": 11,
+        "kind": "name",
+        "tier": "low"
+      },
+      {
+        "start": 81,
+        "end": 92,
+        "kind": "name",
+        "tier": "low"
+      }
+    ]
+  }
+]

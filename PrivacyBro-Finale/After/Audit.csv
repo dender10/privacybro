@@ -1,0 +1,173 @@
+﻿File,Printed value,Expected,Result
+01-radio.png,'Mira Bellamy,name,full / 0 pixels exposed / original / with suggestions: full
+01-radio.png,'m.bellamy+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+01-radio.png,'+1 415 555 0160,phone,full / 0 pixels exposed / original / with suggestions: full
+01-radio.png,'m.bellamy+ops@exampIe.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+01-radio.png,'Mіra Bellamy,name,missed / 548 pixels exposed / damaged / with suggestions: full
+01-radio.png,'415555O160,phone,full / 0 pixels exposed / damaged / with suggestions: full
+01-radio.png,'4000 0566 5566 5556,card,full / 0 pixels exposed / original / with suggestions: full
+01-radio.png,'UA04 0000 0009 7134 6280 6031 8517 0,iban,full / 0 pixels exposed / original / with suggestions: full
+01-radio.png,'4155550160,visible,clear
+01-radio.png,'JL308210,passport,full / 0 pixels exposed / original / with suggestions: full
+01-radio.png,'001 857 260,identity,full / 0 pixels exposed / original / with suggestions: full
+01-radio.png,'3096010720,tax,full / 0 pixels exposed / original / with suggestions: full
+01-radio.png,'001857260,visible,clear
+01-radio.png,'3096010720,visible,clear
+01-radio.png,'10.42.109.120,visible,clear
+01-radio.png,'m.bellamy+ops@example.net,email,full / 0 pixels exposed / soft / with suggestions: full
+01-radio.png,'+1 415 555 0160,phone,full / 0 pixels exposed / soft / with suggestions: full
+02-receipt.png,'0505550161,visible,clear
+02-receipt.png,'Ростислав Денисюк,name,full / 0 pixels exposed / original / with suggestions: full
+02-receipt.png,'МТ 308211,passport,full / 0 pixels exposed / original / with suggestions: full
+02-receipt.png,'001857261,identity,full / 0 pixels exposed / original / with suggestions: full
+02-receipt.png,'3096010721,tax,full / 0 pixels exposed / original / with suggestions: full
+02-receipt.png,'r.denys+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+02-receipt.png,'+380 (50) 555-01-61,phone,full / 0 pixels exposed / original / with suggestions: full
+02-receipt.png,'5555 5555 5555 4444,card,full / 0 pixels exposed / original / with suggestions: full
+02-receipt.png,'UA74 0000 0009 7134 6280 6031 8517 1,iban,full / 0 pixels exposed / original / with suggestions: full
+02-receipt.png,'001857261,visible,clear
+02-receipt.png,'3096010721,visible,clear
+02-receipt.png,'10.42.109.121,visible,clear
+02-receipt.png,'МТ 308211,passport,full / 0 pixels exposed / soft / with suggestions: full
+02-receipt.png,'r.denys+0ps@example.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+02-receipt.png,'050555O161,phone,full / 0 pixels exposed / damaged / with suggestions: full
+02-receipt.png,'5555 5555 5555 4444,card,full / 0 pixels exposed / soft / with suggestions: full
+03-merge.png,'Nolan Whitby,name,full / 0 pixels exposed / original / with suggestions: full
+03-merge.png,'n.whitby+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+03-merge.png,'+1 415 555 0162,phone,full / 0 pixels exposed / original / with suggestions: full
+03-merge.png,'ZR308212,passport,full / 0 pixels exposed / original / with suggestions: full
+03-merge.png,'4155550162,visible,clear
+03-merge.png,'001857262,visible,clear
+03-merge.png,'n.whitby+opt@example.net,email,full / 0 pixels exposed / similar / with suggestions: full
+03-merge.png,'+1 415 555 0165,phone,full / 0 pixels exposed / similar / with suggestions: full
+03-merge.png,'001857262,identity,full / 0 pixels exposed / original / with suggestions: full
+03-merge.png,'3096010722,tax,full / 0 pixels exposed / original / with suggestions: full
+03-merge.png,'3096010722,visible,clear
+03-merge.png,'378282246310005,visible,clear
+03-merge.png,'3782 822463 10005,card,full / 0 pixels exposed / original / with suggestions: full
+03-merge.png,'UA470000000971346280603185172,iban,full / 0 pixels exposed / original / with suggestions: full
+03-merge.png,'n.whitby+0ps@example.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+03-merge.png,'415555O162,phone,full / 0 pixels exposed / damaged / with suggestions: full
+03-merge.png,'Nolan Whitby,name,full / 0 pixels exposed / soft / with suggestions: full
+03-merge.png,'001857262,identity,full / 0 pixels exposed / soft / with suggestions: full
+04-yard.png,'Софія Руденко,name,full / 0 pixels exposed / original / with suggestions: full
+04-yard.png,'СТ 308213,passport,full / 0 pixels exposed / original / with suggestions: full
+04-yard.png,'001857263,identity,full / 0 pixels exposed / original / with suggestions: full
+04-yard.png,'3096010723,tax,full / 0 pixels exposed / original / with suggestions: full
+04-yard.png,'001857263,visible,clear
+04-yard.png,'s.ruden+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+04-yard.png,'+380 (50) 555-01-63,phone,full / 0 pixels exposed / original / with suggestions: full
+04-yard.png,'s.ruden+opt@example.net,email,full / 0 pixels exposed / similar / with suggestions: full
+04-yard.png,'+380 (50) 555-01-66,phone,full / 0 pixels exposed / similar / with suggestions: full
+04-yard.png,'0505550163,visible,clear
+04-yard.png,'3096010723,visible,clear
+04-yard.png,'s.ruden+ops@exampIe.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+04-yard.png,'050555O163,phone,full / 0 pixels exposed / damaged / with suggestions: full
+04-yard.png,'Софія Руденко,name,full / 0 pixels exposed / soft / with suggestions: full
+04-yard.png,'СТ 308213,passport,full / 0 pixels exposed / soft / with suggestions: full
+04-yard.png,'001857263,identity,full / 0 pixels exposed / soft / with suggestions: full
+04-yard.png,'6011111111111117,card,full / 0 pixels exposed / original / with suggestions: full
+04-yard.png,'UA20 0000 0009 7134 6280 6031 8517 3,iban,full / 0 pixels exposed / original / with suggestions: full
+04-yard.png,'001857263,visible,clear
+05-proof.png,'Iris Corbett,name,full / 0 pixels exposed / original / with suggestions: full
+05-proof.png,'PL308214,passport,full / 0 pixels exposed / original / with suggestions: full
+05-proof.png,'001 857 264,identity,full / 0 pixels exposed / original / with suggestions: full
+05-proof.png,'3096010724,tax,full / 0 pixels exposed / original / with suggestions: full
+05-proof.png,'iris.c+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+05-proof.png,'+1 415 555 0164,phone,full / 0 pixels exposed / original / with suggestions: full
+05-proof.png,'4242 4242 4242 4242,card,full / 0 pixels exposed / original / with suggestions: full
+05-proof.png,'UA90 0000 0009 7134 6280 6031 8517 4,iban,full / 0 pixels exposed / original / with suggestions: full
+05-proof.png,'Iris Corbett,name,full / 0 pixels exposed / soft / with suggestions: full
+05-proof.png,'+1 415 555 0164,phone,full / 0 pixels exposed / soft / with suggestions: full
+05-proof.png,'іris Corbett,name,full / 0 pixels exposed / damaged / with suggestions: full
+05-proof.png,'iris.c+0ps@example.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+05-proof.png,'415555O164,phone,full / 0 pixels exposed / damaged / with suggestions: full
+05-proof.png,'001857264,visible,clear
+05-proof.png,'3096010724,visible,clear
+05-proof.png,'10.42.109.124,visible,clear
+05-proof.png,'4155550164,visible,clear
+05-proof.png,'iris.c+opt@example.net,email,full / 0 pixels exposed / similar / with suggestions: full
+05-proof.png,'+1 415 555 0167,phone,full / 0 pixels exposed / similar / with suggestions: full
+06-vault.png,'Данило Ткачук,name,full / 0 pixels exposed / original / with suggestions: full
+06-vault.png,'d.tkach+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+06-vault.png,'+380 (50) 555-01-65,phone,full / 0 pixels exposed / original / with suggestions: full
+06-vault.png,'ЕК 308215,passport,full / 0 pixels exposed / original / with suggestions: full
+06-vault.png,'001857265,identity,full / 0 pixels exposed / original / with suggestions: full
+06-vault.png,'3096010725,tax,full / 0 pixels exposed / original / with suggestions: full
+06-vault.png,'4000056655665556,card,full / 0 pixels exposed / original / with suggestions: full
+06-vault.png,'UA630000000971346280603185175,iban,full / 0 pixels exposed / original / with suggestions: full
+06-vault.png,'001857265,visible,clear
+06-vault.png,'3096010725,visible,clear
+06-vault.png,'172.18.100.125,visible,clear
+06-vault.png,'0505550165,visible,clear
+06-vault.png,'Дaнило Ткачук,name,full / 0 pixels exposed / damaged / with suggestions: full
+06-vault.png,'d.tkach+0ps@example.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+06-vault.png,'050555O165,phone,full / 0 pixels exposed / damaged / with suggestions: full
+06-vault.png,'d.tkach+ops@example.net,email,full / 0 pixels exposed / soft / with suggestions: full
+06-vault.png,'3096010725,tax,full / 0 pixels exposed / soft / with suggestions: full
+07-shift.png,'Ronan Pike,name,full / 0 pixels exposed / original / with suggestions: full
+07-shift.png,'+1 415 555 0166,phone,full / 0 pixels exposed / original / with suggestions: full
+07-shift.png,'r.pike+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+07-shift.png,'r.pike+opt@example.net,email,full / 0 pixels exposed / similar / with suggestions: full
+07-shift.png,'+1 415 555 0169,phone,full / 0 pixels exposed / similar / with suggestions: full
+07-shift.png,'r.pike+ops@exampIe.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+07-shift.png,'415555O166,phone,full / 0 pixels exposed / damaged / with suggestions: full
+07-shift.png,'Ronan Pike,name,full / 0 pixels exposed / soft / with suggestions: full
+07-shift.png,'001857266,visible,clear
+07-shift.png,'3096010726,visible,clear
+07-shift.png,'4155550166,visible,clear
+07-shift.png,'VX308216,passport,full / 0 pixels exposed / original / with suggestions: full
+07-shift.png,'001857266,identity,full / 0 pixels exposed / original / with suggestions: full
+07-shift.png,'3096010726,tax,full / 0 pixels exposed / original / with suggestions: full
+07-shift.png,'5555 5555 5555 4444,card,full / 0 pixels exposed / original / with suggestions: full
+07-shift.png,'UA36 0000 0009 7134 6280 6031 8517 6,iban,full / 0 pixels exposed / original / with suggestions: full
+07-shift.png,'+1 415 555 0166,phone,full / 0 pixels exposed / soft / with suggestions: full
+08-reel.png,'Марія Зеленко,name,full / 0 pixels exposed / original / with suggestions: full
+08-reel.png,'+380 (50) 555-01-67,phone,full / 0 pixels exposed / original / with suggestions: full
+08-reel.png,'m.zel+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+08-reel.png,'Мaрія Зеленко,name,full / 0 pixels exposed / damaged / with suggestions: full
+08-reel.png,'m.zel+0ps@example.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+08-reel.png,'050555O167,phone,full / 0 pixels exposed / damaged / with suggestions: full
+08-reel.png,'ВМ 308217,passport,full / 0 pixels exposed / original / with suggestions: full
+08-reel.png,'001 857 267,identity,full / 0 pixels exposed / original / with suggestions: full
+08-reel.png,'3096010727,tax,full / 0 pixels exposed / original / with suggestions: full
+08-reel.png,'3782 822463 10005,card,full / 0 pixels exposed / original / with suggestions: full
+08-reel.png,'UA09 0000 0009 7134 6280 6031 8517 7,iban,full / 0 pixels exposed / original / with suggestions: full
+08-reel.png,'001857267,visible,clear
+08-reel.png,'3096010727,visible,clear
+08-reel.png,'10.42.109.127,visible,clear
+08-reel.png,'Марія Зеленко,name,full / 0 pixels exposed / soft / with suggestions: full
+08-reel.png,'m.zel+ops@example.net,email,full / 0 pixels exposed / soft / with suggestions: full
+09-fax.png,'Simone Adler,name,full / 0 pixels exposed / original / with suggestions: full
+09-fax.png,'s.adler+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+09-fax.png,'+1 415 555 0168,phone,full / 0 pixels exposed / original / with suggestions: full
+09-fax.png,'TN308218,passport,full / 0 pixels exposed / original / with suggestions: full
+09-fax.png,'001857268,identity,full / 0 pixels exposed / original / with suggestions: full
+09-fax.png,'3096010728,tax,full / 0 pixels exposed / original / with suggestions: full
+09-fax.png,'6011 1111 1111 1117,card,full / 0 pixels exposed / original / with suggestions: full
+09-fax.png,'UA790000000971346280603185178,iban,full / 0 pixels exposed / original / with suggestions: full
+09-fax.png,'001857268,visible,clear
+09-fax.png,'3096010728,visible,clear
+09-fax.png,'10.42.109.128,visible,clear
+09-fax.png,'s.adler+0ps@example.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+09-fax.png,'415555O168,phone,full / 0 pixels exposed / damaged / with suggestions: full
+09-fax.png,'TN308218,passport,full / 0 pixels exposed / soft / with suggestions: full
+09-fax.png,'3096010728,tax,full / 0 pixels exposed / soft / with suggestions: full
+10-steps.png,'Орест Дорош,name,full / 0 pixels exposed / original / with suggestions: full
+10-steps.png,'o.dor+ops@example.net,email,full / 0 pixels exposed / original / with suggestions: full
+10-steps.png,'+380 (50) 555-01-69,phone,full / 0 pixels exposed / original / with suggestions: full
+10-steps.png,'АА 308219,passport,full / 0 pixels exposed / original / with suggestions: full
+10-steps.png,'001857269,identity,full / 0 pixels exposed / original / with suggestions: full
+10-steps.png,'3096010729,tax,full / 0 pixels exposed / original / with suggestions: full
+10-steps.png,'oрест Дорош,name,missed / 457 pixels exposed / damaged / with suggestions: full
+10-steps.png,'АА 308219,passport,full / 0 pixels exposed / soft / with suggestions: full
+10-steps.png,'4242424242424242,card,full / 0 pixels exposed / original / with suggestions: full
+10-steps.png,'UA52 0000 0009 7134 6280 6031 8517 9,iban,full / 0 pixels exposed / original / with suggestions: full
+10-steps.png,'o.dor+ops@exampIe.net,email,full / 0 pixels exposed / damaged / with suggestions: full
+10-steps.png,'050555O169,phone,full / 0 pixels exposed / damaged / with suggestions: full
+10-steps.png,'o.dor+ops@example.net,email,full / 0 pixels exposed / soft / with suggestions: full
+10-steps.png,'+380 (50) 555-01-69,phone,full / 0 pixels exposed / soft / with suggestions: full
+10-steps.png,'001857269,visible,clear
+10-steps.png,'3096010729,visible,clear
+10-steps.png,'10.42.109.129,visible,clear
+10-steps.png,'0505550169,visible,clear

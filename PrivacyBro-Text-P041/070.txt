@@ -1,0 +1,6 @@
+Delivery note from the mobile export
+recipient_name: 'Juno Blake'
+recipient_phone: '+1 617 555 0127'
+locker_pin: '603995'
+parcel_id: '6175559127'
+The scanner lost the last line on yesterday’s run.

@@ -1,0 +1,4 @@
+Please preserve the comma in the second column.
+reference,full_name,email
+7058143296,"O'Keefe, Maeve",maeve.ok@example.com
+It's part of the sort key.

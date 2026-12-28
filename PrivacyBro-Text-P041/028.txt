@@ -1,0 +1,6 @@
+HR export • row 218
+full_name = "Василь Лев"
+tax_id = "3051003627"
+personal_id = "001845627"
+work_email = "v.lev+hr@example.net"
+Увімкніть доступ після підписання.

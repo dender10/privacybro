@@ -1,0 +1,5 @@
+Agent: The spelling must match your travel document.
+Пасажир: Іван Петренко
+Passport No. XX123456
+Дата вильоту: 2027-04-18
+Agent: We’ll send the corrected ticket to ivan.p@example.net. Is +1 202 555 0116 still active?

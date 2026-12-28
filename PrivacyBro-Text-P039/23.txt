@@ -1,0 +1,4 @@
+🛠 Case CS-781 • переписка
+David Walsh: The account still shows my old phone.
+Оператор: Вкажіть новий номер.
+David Walsh: +1-202-555-0133. Please confirm by email (dw+alerts@example.org).

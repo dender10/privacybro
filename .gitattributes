@@ -1,0 +1,6 @@
+# Keep frozen fixtures and checksums identical on Windows and other systems.
+* -text
+*.zip binary
+*.png binary
+*.jpg binary
+*.ico binary

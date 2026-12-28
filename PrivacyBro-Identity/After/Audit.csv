@@ -1,0 +1,61 @@
+﻿File,Printed value,Expected,Result
+01-identity.png,'EX501281,passport,full / 0 pixels exposed
+01-identity.png,'076534812,identity,full / 0 pixels exposed
+01-identity.png,'3957120631,tax,full / 0 pixels exposed
+01-identity.png,'3957120631,visible,clear
+01-identity.png,'076534812,visible,clear
+01-identity.png,'UA70 0000 0000 1427 3955 1831 4527 0,iban,full / 0 pixels exposed
+02-identity.png,'КМ 501282,passport,full / 0 pixels exposed
+02-identity.png,'076534813,identity,full / 0 pixels exposed
+02-identity.png,'3957120632,tax,full / 0 pixels exposed
+02-identity.png,'3957120632,visible,clear
+02-identity.png,'076534813,visible,clear
+02-identity.png,'UA43 0000 0000 1427 3955 1831 4527 1,iban,full / 0 pixels exposed
+03-identity.png,'PX501283,passport,full / 0 pixels exposed
+03-identity.png,'076534814,identity,full / 0 pixels exposed
+03-identity.png,'3957120633,tax,full / 0 pixels exposed
+03-identity.png,'UA16 0000 0000 1427 3955 1831 4527 2,iban,full / 0 pixels exposed
+03-identity.png,'3957120633,visible,clear
+03-identity.png,'076534814,visible,clear
+04-identity.png,'АТ501284,passport,full / 0 pixels exposed
+04-identity.png,'076534815,identity,full / 0 pixels exposed
+04-identity.png,'3957120634,tax,full / 0 pixels exposed
+04-identity.png,'UA86 0000 0000 1427 3955 1831 4527 3,iban,full / 0 pixels exposed
+04-identity.png,'3957120634,visible,clear
+04-identity.png,'076534815,visible,clear
+05-identity.png,'FA 501285,passport,full / 0 pixels exposed
+05-identity.png,'076534816,identity,full / 0 pixels exposed
+05-identity.png,'3957120635,tax,full / 0 pixels exposed
+05-identity.png,'3957120635,visible,clear
+05-identity.png,'076534816,visible,clear
+05-identity.png,'DE89 0000 0000 0000 0000 00,iban,full / 0 pixels exposed
+06-identity.png,'МН501286,passport,full / 0 pixels exposed
+06-identity.png,'076 534 817,identity,full / 0 pixels exposed
+06-identity.png,'3957120636,tax,full / 0 pixels exposed
+06-identity.png,'3957120636,visible,clear
+06-identity.png,'076534817,visible,clear
+06-identity.png,'UA32 0000 0000 1427 3955 1831 4527 5,iban,full / 0 pixels exposed
+07-identity.png,'TT501287,passport,full / 0 pixels exposed
+07-identity.png,'076534818,identity,full / 0 pixels exposed
+07-identity.png,'3957120637,tax,full / 0 pixels exposed
+07-identity.png,'UA050000000014273955183145276,iban,full / 0 pixels exposed
+07-identity.png,'3957120637,visible,clear
+07-identity.png,'076534818,visible,clear
+08-identity.png,'ВА 501288,passport,full / 0 pixels exposed
+08-identity.png,'076534819,identity,full / 0 pixels exposed
+08-identity.png,'3957120638,tax,full / 0 pixels exposed
+08-identity.png,'3957120638,visible,clear
+08-identity.png,'076534819,visible,clear
+08-identity.png,'UA75 0000 0000 14273955 1831 4527 7,iban,full / 0 pixels exposed
+09-identity.png,'FR501289,passport,full / 0 pixels exposed
+09-identity.png,'076534820,identity,full / 0 pixels exposed
+09-identity.png,'3957120639,tax,full / 0 pixels exposed
+09-identity.png,'UA48 0000 0000 1427 3955 1831 4527 8,iban,full / 0 pixels exposed
+09-identity.png,'3957120639,visible,clear
+09-identity.png,'076534820,visible,clear
+10-identity.png,'4155550192,visible,clear
+10-identity.png,'123456789,visible,clear
+10-identity.png,'0675550119,visible,clear
+10-identity.png,'3957120640,visible,clear
+10-identity.png,'076534821,visible,clear
+10-identity.png,'380675550119,visible,clear

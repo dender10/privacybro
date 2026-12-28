@@ -1,0 +1,86 @@
+﻿File,Printed value,Expected,Result
+01-en-rental.png,'Paige Hollis,name,full / 0 pixels exposed
+01-en-rental.png,'2025550189,phone,full / 0 pixels exposed
+01-en-rental.png,'p.hollis+trips@example.net,email,full / 0 pixels exposed
+01-en-rental.png,'Devon Park,name,missed / 360 pixels exposed
+01-en-rental.png,'(503) 555-0168,phone,full / 0 pixels exposed
+01-en-rental.png,'2025550189,visible,clear
+02-uk-creator.png,'Роксолана Марківна Стець,name,full / 0 pixels exposed
+02-uk-creator.png,'0006831954,tax,full / 0 pixels exposed
+02-uk-creator.png,'+380 (00) 672-84-19,phone,full / 0 pixels exposed
+02-uk-creator.png,'r.stets@example.org,email,full / 0 pixels exposed
+02-uk-creator.png,'0006831954,visible,overmasked
+03-en-payout.png,'4242424242424242,card,missed / 4624 pixels exposed
+03-en-payout.png,'ELIAS TURNER,name,full / 0 pixels exposed
+03-en-payout.png,'Elias Turner,name,full / 0 pixels exposed
+03-en-payout.png,'2025550189,tax,missed / 0 pixels exposed
+03-en-payout.png,'eli.t@example.org,email,full / 0 pixels exposed
+03-en-payout.png,'4242424242424242,visible,overmasked
+04-uk-pickup.png,'8036057129,visible,clear
+04-uk-pickup.png,'Івана Франка,visible,clear
+04-uk-pickup.png,'Іван Франко,name,full / 0 pixels exposed
+04-uk-pickup.png,'0006831954,phone,full / 0 pixels exposed
+04-uk-pickup.png,'Марта Біла,name,missed / 411 pixels exposed
+04-uk-pickup.png,'+380 00 725 81 96,phone,full / 0 pixels exposed
+04-uk-pickup.png,'m.bila@example.net,email,full / 0 pixels exposed
+05-mixed-accreditation.png,'Kit Donovan,name,full / 0 pixels exposed
+05-mixed-accreditation.png,'kd@example.net,email,full / 0 pixels exposed
+05-mixed-accreditation.png,'+1 602 555 0114,phone,full / 0 pixels exposed
+05-mixed-accreditation.png,'7029430810,visible,overmasked
+05-mixed-accreditation.png,'Антоніна Лісова,name,full / 0 pixels exposed
+05-mixed-accreditation.png,'a.lisova@example.org,email,full / 0 pixels exposed
+05-mixed-accreditation.png,'+380006321274,phone,full / 0 pixels exposed
+05-mixed-accreditation.png,'7029430811,visible,overmasked
+05-mixed-accreditation.png,'Jules Hartley,name,full / 0 pixels exposed
+05-mixed-accreditation.png,'jules.h@example.net,email,full / 0 pixels exposed
+05-mixed-accreditation.png,'+1 (415) 555-0136,phone,full / 0 pixels exposed
+05-mixed-accreditation.png,'7029430812,visible,overmasked
+05-mixed-accreditation.png,'Любомир Яценко,name,full / 0 pixels exposed
+05-mixed-accreditation.png,'lyubomyr@example.org,email,full / 0 pixels exposed
+05-mixed-accreditation.png,'+380 00 257 32 98,phone,full / 0 pixels exposed
+05-mixed-accreditation.png,'7029430813,visible,overmasked
+05-mixed-accreditation.png,'Maya Chen,name,full / 0 pixels exposed
+05-mixed-accreditation.png,'mchen@example.net,email,full / 0 pixels exposed
+05-mixed-accreditation.png,'(212) 555-0185,phone,full / 0 pixels exposed
+05-mixed-accreditation.png,'7029430814,visible,overmasked
+05-mixed-accreditation.png,'Христина Сокіл,name,full / 0 pixels exposed
+05-mixed-accreditation.png,'kh.sokil@example.org,email,full / 0 pixels exposed
+05-mixed-accreditation.png,'+380 (00) 284-39-72,phone,full / 0 pixels exposed
+05-mixed-accreditation.png,'7029430815,visible,overmasked
+05-mixed-accreditation.png,'Reese Bennett,name,full / 0 pixels exposed
+05-mixed-accreditation.png,'r.bennett@example.net,email,full / 0 pixels exposed
+05-mixed-accreditation.png,'+1 412 555 0129,phone,full / 0 pixels exposed
+05-mixed-accreditation.png,'7029430816,visible,overmasked
+06-uk-grant.png,'Дарина Юріївна Верес,name,full / 0 pixels exposed
+06-uk-grant.png,'8036057129,tax,missed / 0 pixels exposed
+06-uk-grant.png,'veres.art@example.net,email,full / 0 pixels exposed
+06-uk-grant.png,'+380 00 158 41 73,phone,full / 0 pixels exposed
+06-uk-grant.png,'UA34 3000 0400 0000 00000000 0612 9,iban,full / 0 pixels exposed
+06-uk-grant.png,'Ростислав Тимчук,name,full / 0 pixels exposed
+06-uk-grant.png,'Ростислав Тимчук,name,full / 0 pixels exposed
+06-uk-grant.png,'r.tymchuk@fund-office.example.org,email,full / 0 pixels exposed
+07-en-travel.png,'Nora Villanueva,name,full / 0 pixels exposed
+07-en-travel.png,'4556063221967802,visible,overmasked
+07-en-travel.png,'Ari Mendoza,name,full / 0 pixels exposed
+07-en-travel.png,'ari.mendoza+rail@example.com,email,full / 0 pixels exposed
+07-en-travel.png,'+1 (617) 555-0141,phone,full / 0 pixels exposed
+07-en-travel.png,'4000 0000 0000 0002,card,full / 0 pixels exposed
+08-mixed-reconciliation.png,'Цвітанна Книш,name,full / 0 pixels exposed
+08-mixed-reconciliation.png,'UA950000000000000000000605172,iban,full / 0 pixels exposed
+08-mixed-reconciliation.png,'0023187056,tax,missed / 0 pixels exposed
+08-mixed-reconciliation.png,'Cameron Pike,name,full / 0 pixels exposed
+08-mixed-reconciliation.png,'GB13 TEST 0000 0000 0000 50,iban,full / 0 pixels exposed
+08-mixed-reconciliation.png,'c.pike@example.com,email,full / 0 pixels exposed
+08-mixed-reconciliation.png,'0023187056,visible,overmasked
+09-en-control.png,'4242424242424242,visible,clear
+09-en-control.png,'2025550189,visible,clear
+09-en-control.png,'4012888888881881,visible,clear
+09-en-control.png,'203.0.113.125,visible,clear
+09-en-control.png,'192.0.2.201,visible,clear
+09-en-control.png,'2027-05-21 10:25:48,visible,clear
+10-uk-control.png,'0006831954,visible,overmasked
+10-uk-control.png,'4141414141414141,visible,overmasked
+10-uk-control.png,'09.04.2027,visible,clear
+10-uk-control.png,"'вул. Лесі Українки, 12",visible,clear
+10-uk-control.png,"'вул. Івана Франка, 36",visible,clear
+10-uk-control.png,'8036057129,visible,overmasked

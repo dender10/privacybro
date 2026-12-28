@@ -1,0 +1,1 @@
+Member 4273691852 requested a pause. The form lists card 4000 0052 1185 8742 but the authorisation used 4000008378455419. Which one should we retain?

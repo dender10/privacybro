@@ -1,0 +1,3 @@
+Rejected record on line 509
+{"id":"9071234062","billing":{"fullName":"Dion Fox","taxId":"2738471062","contact":"d.fox+ops@example.net"}}
+The email field is already verified. Should I change the key?

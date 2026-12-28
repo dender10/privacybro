@@ -1,0 +1,6 @@
+Two vendors trade under the same name, Lake House Studio. Please verify the account holder before paying.
+
+Farah Aziz → GB82 TEST 1589 1333 8020 91
+Freya Aziz → GB23 TEST 2880 3007 4604 41
+
+The quote came from freya+paint@example.com. Only the second account should receive the deposit.

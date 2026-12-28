@@ -1,0 +1,6 @@
+Please merge the two vendor records only after comparing tax numbers.
+
+Запис V-751: Маргарита Ладна, РНОКПП 2863456089, IBAN UA16 0000 0054 6780 9845 4010 1256 1.
+Запис V-752: Marharyta Ladna, Tax ID 2863456089, IBAN GB42 TEST 0926 6806 5558 98.
+
+Same person, different settlement currencies. Keep both accounts active. Підтвердження чекаємо до кінця тижня.

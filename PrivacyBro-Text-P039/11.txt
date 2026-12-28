@@ -1,0 +1,4 @@
+09:11 Customer: The replacement router keeps rebooting.
+09:12 Support: Can you check the sticker on the base?
+09:13 Customer: Device ID 0675550127, gateway 192.168.100.123.
+09:14 Customer: Call me on 0675550127 after lunch. My name is Alex Green.

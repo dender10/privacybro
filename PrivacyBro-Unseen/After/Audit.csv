@@ -1,0 +1,82 @@
+﻿File,Printed value,Expected,Result
+01-en-vet.png,'Jasmine Holt,name,full / 0 pixels exposed
+01-en-vet.png,'+1 415 555 0136,phone,full / 0 pixels exposed
+01-en-vet.png,'j.holt+vet@example.org,email,full / 0 pixels exposed
+01-en-vet.png,'4155550136,visible,clear
+01-en-vet.png,'Elliot Frost,name,full / 0 pixels exposed
+01-en-vet.png,'(628) 555-0174,phone,full / 0 pixels exposed
+02-uk-theatre.png,'Ярина Гончар,name,full / 0 pixels exposed
+02-uk-theatre.png,'+380 00 672 48 15,phone,full / 0 pixels exposed
+02-uk-theatre.png,'yaryna.h@example.net,email,full / 0 pixels exposed
+02-uk-theatre.png,'6724815093,visible,clear
+02-uk-theatre.png,"'вул. Панаса Мирного, 8",visible,clear
+03-en-crew.png,'Fernanda Ruiz,name,full / 0 pixels exposed
+03-en-crew.png,'1039846712,visible,clear
+03-en-crew.png,'2125550103,phone,full / 0 pixels exposed
+03-en-crew.png,'f.ruiz@example.com,email,full / 0 pixels exposed
+03-en-crew.png,'Neil O’Shea,name,full / 0 pixels exposed
+03-en-crew.png,'2947715890,visible,clear
+03-en-crew.png,'6465550184,phone,full / 0 pixels exposed
+03-en-crew.png,'neil.oshea@example.com,email,full / 0 pixels exposed
+03-en-crew.png,'Bethany Ng,name,full / 0 pixels exposed
+03-en-crew.png,'6012000053,visible,clear
+03-en-crew.png,'7185550129,phone,full / 0 pixels exposed
+03-en-crew.png,'bethany.ng@example.com,email,full / 0 pixels exposed
+03-en-crew.png,'Darius Wells,name,full / 0 pixels exposed
+03-en-crew.png,'9175550195,visible,clear
+03-en-crew.png,'9175550195,phone,full / 0 pixels exposed
+03-en-crew.png,'dwells@example.com,email,full / 0 pixels exposed
+03-en-crew.png,'Joanna Reed,name,full / 0 pixels exposed
+03-en-crew.png,'5276104891,visible,clear
+03-en-crew.png,'3475550182,phone,full / 0 pixels exposed
+03-en-crew.png,'jo.reed@example.com,email,full / 0 pixels exposed
+04-uk-payroll.png,'Аліна Вернигора,name,full / 0 pixels exposed
+04-uk-payroll.png,'7334219081,tax,full / 0 pixels exposed
+04-uk-payroll.png,'UA160000000000000000000008201,iban,full / 0 pixels exposed
+04-uk-payroll.png,'7334219081,visible,clear
+04-uk-payroll.png,'Орест Дячук,name,full / 0 pixels exposed
+04-uk-payroll.png,'0217896534,tax,full / 0 pixels exposed
+04-uk-payroll.png,'UA860000000000000000000008202,iban,full / 0 pixels exposed
+04-uk-payroll.png,'0217896534,visible,clear
+04-uk-payroll.png,'Злата Ярош,name,full / 0 pixels exposed
+04-uk-payroll.png,'3957408126,tax,full / 0 pixels exposed
+04-uk-payroll.png,'UA590000000000000000000008203,iban,full / 0 pixels exposed
+04-uk-payroll.png,'3957408126,visible,clear
+05-en-wallet.png,'5555 5555 5555 4444,card,full / 0 pixels exposed
+05-en-wallet.png,'PHOEBE HART,name,full / 0 pixels exposed
+05-en-wallet.png,'DE89 3704 0044 0532 0130 00,iban,full / 0 pixels exposed
+05-en-wallet.png,'phart@example.com,email,full / 0 pixels exposed
+05-en-wallet.png,'5555555555554444,visible,clear
+06-uk-library.png,'Журавель Соломія Романівна,name,full / 0 pixels exposed
+06-uk-library.png,'0957178064,visible,clear
+06-uk-library.png,'095 717 80 64,phone,full / 0 pixels exposed
+06-uk-library.png,'sol.zhuravel@example.org,email,full / 0 pixels exposed
+06-uk-library.png,"'вул. Григорія Сковороди, 19",visible,clear
+06-uk-library.png,'Людмила Зінчук,name,full / 0 pixels exposed
+07-en-handover.png,'Malik Owens,name,full / 0 pixels exposed
+07-en-handover.png,'198.51.100.47,visible,clear
+07-en-handover.png,'2027-06-03 22:08:12,visible,clear
+07-en-handover.png,'field.ops+overnight@example.org,email,full / 0 pixels exposed
+07-en-handover.png,'Nadia Sato,name,full / 0 pixels exposed
+07-en-handover.png,'+44 7700 900327,phone,full / 0 pixels exposed
+07-en-handover.png,'7700900327,visible,clear
+08-uk-invoice.png,'Гнатюк Емілія Олегівна,name,full / 0 pixels exposed
+08-uk-invoice.png,'3075246190,tax,full / 0 pixels exposed
+08-uk-invoice.png,'Вадим Рябко,name,full / 0 pixels exposed
+08-uk-invoice.png,'UA13 0000 0000 0000 0000 0080 5013 7,iban,full / 0 pixels exposed
+08-uk-invoice.png,'4000 0566 5566 5556,card,full / 0 pixels exposed
+08-uk-invoice.png,'studio.h@example.net,email,full / 0 pixels exposed
+08-uk-invoice.png,'+380 (00) 572-69-12,phone,full / 0 pixels exposed
+09-en-stock.png,'North Point,visible,clear
+09-en-stock.png,'Rose Gold,visible,clear
+09-en-stock.png,'378282246310005,visible,clear
+09-en-stock.png,'6505550161,visible,clear
+09-en-stock.png,'4111111111111111,visible,clear
+09-en-stock.png,'192.0.2.114,visible,clear
+10-uk-tram.png,'Площа Ринок,visible,clear
+10-uk-tram.png,'вул. Івана Мазепи,visible,clear
+10-uk-tram.png,'вул. Олени Теліги,visible,clear
+10-uk-tram.png,'вул. Максима Рильського,visible,clear
+10-uk-tram.png,'Центральний вокзал,visible,clear
+10-uk-tram.png,'0672198054,visible,clear
+10-uk-tram.png,'10.120.35.229,visible,clear
