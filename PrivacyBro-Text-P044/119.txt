@@ -1,0 +1,5 @@
+Після імпорту на склад пропали початкові нулі в колонці carton_id. Оригінал нижче.
+warehouse,carton_id,sku
+Cherry Vale,001248703,VN812304
+Cherry Vale,001248704,VN812305
+Please treat both codes as text on the next run.

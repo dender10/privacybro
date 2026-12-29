@@ -1,0 +1,4 @@
+Legacy file | row 84
+worker_key=0942005761
+personal_tax_number=0942005671
+Both columns need leading zeroes preserved. If you open the file in a spreadsheet, import them as text.

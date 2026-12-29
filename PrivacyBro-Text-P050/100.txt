@@ -1,0 +1,1 @@
+Payment trace: 4242424242424242. Номер картки 4000 0566 5566 5556. Reply to checkout@example.org.

@@ -117,3 +117,45 @@ P043 fixes reuse the P039, P040, P041 and P043 fictional sets, saved P042 and P0
 ## 2026-12-28 · Repository backup through P043
 
 The snapshot uses [Git attributes](https://git-scm.com/docs/gitattributes) to disable line ending conversion and preserve benchmark files.
+
+## P044 · Unfamiliar names and numerical contexts · 2026-12-29
+
+P044 reused the P043 text detector, P041 scoring script, existing TypeScript editor and pinned local Xenova export of Davlan multilingual DistilBERT credited above. Existing model version, licensing and Ukrainian language limitations apply. All new test data is fictional. No new dependencies or external datasets.
+
+## P044 · Numerical context and name boundaries
+
+The P044 revision reuses the P039, P040, P041, P043 and P044 fictional datasets, the original P043 and P044 production predictions and the previously credited Xenova quantized multilingual DistilBERT model. Model versions, licensing limits and Ukrainian language caveats are unchanged. No new package, weights or outside dataset.
+
+## P045 · Screenshot confidence
+
+P045 uses the existing P044 text rules, P036 screenshot fingerprints, nine existing image sets and eight newly fabricated examples rendered in Edge using the installed Arial font. Screenshot OCR and person recognition use the same local Tesseract language files and quantized multilingual DistilBERT export already credited here. Versions, language limitations and license notes remain unchanged. No font files, additional weights or external data were added.
+
+## P046 · Screenshot baseline
+
+The P046 benchmark uses the previously credited P045 local OCR and person model, existing Playwright and Edge, system fonts, Pillow and NumPy. Existing license and language limitations apply. No new dependency or external dataset.
+
+## P046 · Screenshot improvements
+
+The work reuses the frozen P046 synthetic screenshots, the earlier nine screenshot suites and P045 probes. The local readers remain Tesseract 5.5.4 with the English and Ukrainian data credited above. The person scorer uses the same pinned Xenova ONNX export of Davlan multilingual DistilBERT. The upstream model card lists AFL-3.0 and does not list Ukrainian among the fine-tuning languages. Existing redistribution checks remain open.
+
+Ink detection uses the installed OpenCV connected-component implementation and NumPy. Rendering and checks use the existing Pillow, Windows Arial font, Edge and Playwright Core 1.57.0. The test package contains fabricated data and review files. No new weights, dependencies, external images or font binaries were added.
+
+## P047 · Unseen screenshot baseline
+
+Reused the P046 renderer logic, viewer, scorer and Rust harness with the existing Edge, Playwright and Windows fonts. The credited Tesseract 5.5.4 English and Ukrainian data and Xenova ONNX export of Davlan multilingual DistilBERT remain unchanged. Earlier license and language limitations apply. No new model or external dataset.
+
+## P048 · Reused resources
+
+Reused the project’s fabricated P036 through P047 fixtures, mask fingerprints, ink scoring, text labels, and P046 comparison viewer. The existing Tesseract 5.5.4, tesserocr 2.13.0, English and Ukrainian tessdata_fast and quantized Xenova export of Davlan multilingual DistilBERT are unchanged. The earlier source, license and language notes still apply. No new dependency, weights or external dataset. Reviewed the [Software Development rubric](https://www.infomatrix.ro/categories/software-development.html) and [regulations](https://infomatrix.ro/regulations/) for documentation and AI credit.
+
+## P049 · Text suggestion review
+
+Reused the original P039, P040, P041, P043 and P044 synthetic documents and annotations, frozen P048 predictions and the P042 comparison code. The existing Xenova quantized ONNX export of Davlan multilingual DistilBERT and its tokenizer are unchanged. The source, pinned revision, license and language limitations previously documented here still apply. No new external data or software.
+
+## P050 · Fresh text challenge
+
+P050 reuses the P041 scorer, P044 challenge structure, P049 scanner, the existing quantized Xenova export of Davlan multilingual DistilBERT and Playwright Core 1.57.0. Previously documented model source, version, licensing and language limitations apply. No new weights, third-party corpus or dependency. The invented texts include payment test patterns and reserved example domains.
+
+## P051 · International names and text suggestions
+
+Reused the project’s P039–P044 and P050 synthetic text sets, P049 and P050 predictions, and local [Xenova DistilBERT NER export](https://huggingface.co/Xenova/distilbert-base-multilingual-cased-ner-hrl/tree/c2a4dbf593c57f47004c5bc2d3770d311aee9c43). The [Davlan upstream card](https://huggingface.co/Davlan/distilbert-base-multilingual-cased-ner-hrl) lists AFL-3.0. Ukrainian is outside its listed fine-tuning languages. Existing redistribution checks still apply. No new third-party resources entered the application.

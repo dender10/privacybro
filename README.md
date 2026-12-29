@@ -18,6 +18,10 @@ The text limit is 100,000 UTF-16 code units. An emoji can use two or more. Embed
 
 Number scoring uses nearby field names, punctuation and grouping. For example, **Phone** and **Build number** can give the very same digits different meanings. Misleading labels can hide a real number from the list. Check IDs and phone numbers in the original even when there are no suggestions.
 
+P044 treats ambiguous numbers in prose as unchecked suggestions. A reference can look like a phone or pass a bank card checksum. Check the surrounding words and select a suggestion only if you want it hidden. Unchecked text stays visible in Preview and Copy. Confidence tiers are rules for review, not calibrated probabilities.
+
+[See the P044 comparison across 420 texts](PrivacyBro-Text-P044/AFTER.md). In the prepared Windows checkout, run `./scripts/benchmark_text.ps1 -P044` followed by `node scripts/check_p042.mjs --p044 --verify`. To test individual checkboxes in Edge, run `npm.cmd run build` and `node scripts/test.mjs --text-exports --p044`. Earlier detector comparisons below refer to their original versions.
+
 [See the P043 before and after results](PrivacyBro-Text-P043/AFTER.md). To reproduce them in the prepared Windows checkout, run `./scripts/benchmark_text.ps1 -P043` and then `node scripts/check_p042.mjs --p043 --verify`. The harness checks frozen fictional files and fails if the local worker falls back during the benchmark.
 
 ### Redact a screenshot
@@ -27,6 +31,12 @@ Number scoring uses nearby field names, punctuation and grouping. For example, *
 3. Choose **Draw mask** and drag over anything the scanner missed, including names, avatars or account numbers. Escape cancels drawing. Remove a manual box with its trash button.
 4. Choose **Preview** to see the flattened result. Return to Review for corrections. Choose **Export PNG** (Ctrl+S) and pick a new filename, or **Copy image**. Copy replaces your clipboard. The original remains wherever you opened it.
 5. Close the image with × to clear the editor. Switch between English and Ukrainian at the top. The OCR always reads both.
+
+Screenshots now use the same numerical context checks as plain text alongside OCR layout and local name recognition. For example, a job reference resembling a telephone number can appear as a dashed suggestion while the same digits beside **Phone** are selected. Review each amber box before exporting. Selecting everything may hide useful information.
+
+[See the P045 screenshot comparison](SAMPLE_RESULTS.md#p045--screenshot-confidence) or [compare the P046 screenshots side by side](PrivacyBro-Scenes/COMPARE.html).
+
+A number can take its meaning from a short label above it or a nearby label to its left. The scanner also looks for initials, surname particles and reversed names. A second pass can recover missing rows on sparse forms. When letters extend past a detected word, the mask can grow along that edge. Inspect accents, the ends of names, and numbers near column boundaries before exporting. Optional suggestions stay visible until checked.
 
 ## Fresh Windows development setup
 

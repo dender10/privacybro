@@ -98,3 +98,43 @@ P043 fixes. The user requested a general approach to numerical classification an
 ## 2026-12-28 · Repository backup through P043
 
 The project owner selected the GitHub repository and requested a backup before continuing P044. A restore on a second computer has not been confirmed.
+
+## P044 · Unfamiliar names and numerical contexts · 2026-12-29
+
+The project owner requested new cases emphasizing unfamiliar names and difficult numerical contexts and asked for results before changes to the app. No independent human review of the P044 labels or scores has been reported.
+
+## P044 · Numerical context and name boundaries
+
+The project owner proposed leaving suspected false positives unchecked until the reviewer explicitly chooses them. The implementation uses the existing low-confidence checkbox behavior. Independent human validation of the new selection thresholds is still pending.
+
+## P045 · Screenshot confidence
+
+The project owner proposed bringing the plain text confidence policy to screenshot detection. The current review controls were retained. No human assessment of the eight new synthetic screenshots has been reported.
+
+## P046 · Screenshot baseline
+
+The owner requested unfamiliar layouts, difficult names and numeric contexts and a baseline before fixes. No human review of the new labels has been reported.
+
+## P046 · Screenshot improvements
+
+The project owner chose the three changes after the initial benchmark. They asked for better association between labels and numbers, complete international names, and padding based on character size and visible ink. The revised annotations, examples and results have automated checks. No independent human assessment of the changes has been reported.
+
+## P047 · Unseen screenshot baseline
+
+The project owner requested fresh layouts, international names and numerical ambiguity before any fixes. No human validation of these labels has been reported.
+
+## P048 · Detection review
+
+The project owner asked for general numerical classification, international name detection, better suggestions and a comparison across the existing corpora. No independent human review of the new rules, labels or output is recorded. Implementation and automated verification were performed by Codex.
+
+## P049 · Text suggestion review
+
+The project owner selected false text suggestions as the priority, requested a general approach and required coverage preservation across 420 texts. Codex implemented and tested the change. No independent human review was reported.
+
+## P050 · Fresh text challenge
+
+The owner requested fresh texts and a test. Codex chose the size, language mix and cases, annotated them and ran the benchmark. No independent human assessment of the examples or labels was reported.
+
+## P051 · International names and text suggestions
+
+The user chose international names, fewer false suggestions and preservation of coverage as the priorities and requested a comparison on all 540 texts. Codex implemented and ran the checks. No independent human review of the revised scanner or the synthetic labels has been recorded.

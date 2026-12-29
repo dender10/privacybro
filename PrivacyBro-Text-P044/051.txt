@@ -1,0 +1,4 @@
+Reported by Nkiru Nwafọ
+Exported line from the repair kiosk:
+{"ticket":"4255550132","callback":"4255550138","part":"4255550133"}
+The receipt prints the part number twice and drops the callback.

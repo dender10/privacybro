@@ -26,6 +26,7 @@ pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
     const BREAKS: [char; 4] = ['\r', '\n', '\u{2028}', '\u{2029}'];
     let mut table: Option<text_fields::Table> = None;
     let mut previous = Field::Unknown;
+    let mut non_person_cells = Vec::new();
     for part in text.split_inclusive(BREAKS) {
         let line = part.trim_end_matches(BREAKS);
         let base = offset;
@@ -50,6 +51,9 @@ pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
                         tier: "high",
                     });
                 } else {
+                    if field == Field::Product {
+                        non_person_cells.push(base + span.start..base + span.end);
+                    }
                     add_fields(&mut hits, cell, base + span.start, field);
                 }
             }
@@ -106,6 +110,12 @@ pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
         |\p{Lu}\p{Ll}+\x20+(?:\p{Lu}|St)\.\x20+\p{Lu}[\p{L}’'-]+)\b
         |\b(?P<reverse>(?:van\x20|de\x20)?\p{Lu}[\p{L}’'-]+,\x20+\p{Lu}\p{Ll}+)\x20+\((?:host|guest|speaker)\)
         |(?i:\bthis\x20is)\x20+(?P<intro>\p{Ll}{2,}\x20+\p{Ll}{2,})\x20+calling\b
+        |\b(?P<inverted>\p{Lu}[\p{Lu}’ʼ'-]{2,}(?:\x20+\p{Lu}[\p{Lu}’ʼ'-]{1,})?,\x20+\p{Lu}[\p{Ll}’ʼ'-]+(?:\x20+\p{Lu}[\p{Ll}’ʼ'-]+)?)\b
+        |(?i:\b(?:surname,\x20given\x20names|from|last,\x20first)):\x20*["“]?(?P<list>\p{Lu}[\p{L}’ʼ'-]+,\x20+\p{Lu}\p{Ll}+(?:\x20+\p{Lu}\p{Ll}+)?)\b
+        |(?i:\b(?:first_name|last_name|по\x20батькові)):\x20*(?P<single>\p{Lu}[\p{L}’ʼ'-]+)\b
+        |\b(?P<suffix>\p{Lu}\p{Ll}+\x20+\p{Lu}[\p{Ll}’ʼ'-]+\x20+(?:Jr|Sr)\.)
+        |(?i:\b(?:signed|name|звати|підпис|написано))[:\x20«“]+(?P<lower>\p{Ll}{2,}\x20+\p{Ll}{2,})(?:[»”]|\r|\n|$)
+        |(?i:\bwith)\x20+(?P<question>\p{Ll}{2,}\x20+\p{Ll}{2,})\?
         "#).unwrap()
     });
     let mut bylines = Vec::new();
@@ -114,20 +124,36 @@ pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
         if text[..m.start()].ends_with(['/', '-', '#']) {
             continue;
         }
+        // Lowercase pairs are too ambiguous for automatic masking unless
+        // a separate local model also recognizes the same complete span.
+        let uncertain = caps.name("lower").is_some() || caps.name("question").is_some();
         bylines.push(Contact {
             span: m.range(),
             kind: "name",
-            tier: "medium",
+            tier: if uncertain { "low" } else { "medium" },
         });
     }
     // Multiple dotted initials can form a single byline with a surname.
     static INITIALS: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r"\b(?:\p{Lu}\. *){1,2}\p{Lu}\. *\p{Lu}[\p{Ll}’'-]{2,}\b").unwrap()
+        Regex::new(
+            r"(?x)\b(?:\p{Lu}\.\x20*){2,3}
+            (?:(?:van|von|de|da|del|di)\x20+(?:(?:der|den|la|le)\x20+)?)?
+            \p{Lu}[\p{L}\p{M}]*(?:[’ʼ'-][\p{L}\p{M}]+)*\b",
+        )
+        .unwrap()
     });
     // Keep a byline from consuming the local part of a following email.
     hits.sort_by_key(|hit| hit.span.start);
 
     for m in INITIALS.find_iter(text) {
+        // A postscript marker introduces prose rather than a byline.
+        let family = m.as_str().split('.').next_back().unwrap().trim();
+        if m.as_str().starts_with("P.S.")
+            || family.chars().count() < 2
+            || names::heading(&names::key(family))
+        {
+            continue;
+        }
         bylines.push(Contact {
             span: m.range(),
             kind: "name",
@@ -143,6 +169,22 @@ pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
     hits.sort_by_key(|hit| hit.span.start);
     let people = person_names(text, &hits);
     hits.extend(people);
+    hits.retain(|hit| {
+        if hit.kind != "name" {
+            return true;
+        }
+        if object_slot(
+            &text[..hit.span.start],
+            &text[hit.span.end..],
+            &text[hit.span.clone()],
+        ) {
+            return false;
+        }
+        let i = non_person_cells.partition_point(|s| s.end <= hit.span.start);
+        !non_person_cells
+            .get(i)
+            .is_some_and(|s| s.start <= hit.span.start && hit.span.end <= s.end)
+    });
     hits.sort_by_key(|hit| hit.span.start);
 
     // One forward pass, even when a very long input has many matches.
@@ -196,7 +238,39 @@ fn structured(line: &str, inherited: Field) -> Vec<Contact> {
         if inherited != Field::Unknown && !prefix.chars().any(char::is_alphanumeric) {
             return inherited;
         }
-        let local = text_fields::classify(&prefix[begin..]);
+        let nearby = &prefix[begin..];
+        let local = text_fields::classify(nearby);
+        // A number directly following a full name on a roster line
+        // can lack a phone heading. Require a conventional grouped number.
+        let mut parts = prefix.split_whitespace();
+        if local == Field::Unknown
+            && matches!((parts.next(),parts.next(),parts.next()),
+            (Some(a),Some(b),None) if [a,b].iter().all(|s|s.starts_with(char::is_uppercase)
+                && s.chars().skip(1).all(char::is_lowercase) && !names::heading(&names::key(s))))
+            && line[start..].split_whitespace().next().is_some_and(|s| {
+                s.split('-').map(str::len).eq([3, 3, 4])
+                    && s.chars().all(|c| c == '-' || c.is_ascii_digit())
+            })
+        {
+            return Field::Phone;
+        }
+        if matches!(local, Field::Unknown | Field::Reference) {
+            let clause = nearby
+                .rsplit(['.', ';', '|'])
+                .next()
+                .unwrap_or("")
+                .trim_end_matches([' ', ':'])
+                .to_lowercase();
+            if matches!(
+                clause.trim(),
+                "replacement" | "new" | "old" | "новий" | "старий" | "попередній"
+            ) && (nearby.to_lowercase().contains("mobile")
+                || nearby.contains("номер")
+                || nearby.to_lowercase().contains("phone"))
+            {
+                return Field::Phone;
+            }
+        }
         // Question on one line, speaker and answer on the next.
         if local == Field::Unknown
             && matches!(inherited, Field::Identity | Field::Passport | Field::Tax)
@@ -312,6 +386,19 @@ fn form_label(key: &str) -> bool {
             | "підрядник"
             | "контакт"
             | "учасник"
+            | "beneficiary"
+            | "payee"
+            | "holder"
+            | "owner"
+            | "отримувачка"
+            | "одержувачка"
+            | "заявниця"
+            | "перекладачка"
+            | "касирка"
+            | "касир"
+            | "забере"
+            | "скажіть"
+            | "фото"
     )
 }
 
@@ -413,7 +500,16 @@ fn non_person_phrase(text: &str, group: &[Token], evidence: bool) -> bool {
 fn name_context(text: &str, first: &Token, last: &Token) -> bool {
     let prefix = &text[..first.span.start];
     let after = &text[last.span.end..];
-    if prefix.ends_with('\t') && after.starts_with('\t') {
+    let left = prefix.trim_end_matches(' ');
+    let right = after.trim_start_matches(' ');
+    if (left.ends_with('|') && right.starts_with('|'))
+        || (prefix.ends_with("  ")
+            && after.starts_with("  ")
+            && left.ends_with(|c: char| c.is_ascii_digit()))
+        || right.starts_with("](mailto:")
+        || right.trim_start_matches(['»', '"', ' ']).starts_with('<')
+        || (prefix.ends_with('\t') && after.starts_with('\t'))
+    {
         return true;
     }
     let before = prefix.trim_end_matches([' ', '\t']);
@@ -426,7 +522,87 @@ fn name_context(text: &str, first: &Token, last: &Token) -> bool {
         .next()
         .unwrap_or("")
         .to_lowercase();
-    if after.starts_with(" ↔")
+    let leading = local.trim_end_matches([' ', '—', '–', ':', '«', '“', '"', ',', '→']);
+    let role = leading.split_whitespace().next_back().unwrap_or("");
+    // In a roster the name may follow a label, timestamp, or numbered role.
+    let speaker_time = local.split_whitespace().next_back().is_some_and(|s| {
+        s.split_once(':').is_some_and(|(h, m)| {
+            (1..=2).contains(&h.len())
+                && m.len() == 2
+                && h.bytes().chain(m.bytes()).all(|c| c.is_ascii_digit())
+        })
+    });
+    let next = right
+        .split_whitespace()
+        .next()
+        .unwrap_or("")
+        .trim_end_matches([',', '.', '?', '!']);
+    if (matches!(role, "can" | "could" | "will" | "would" | "did" | "does")
+        && matches!(
+            next,
+            "meet"
+                | "help"
+                | "call"
+                | "confirm"
+                | "attend"
+                | "send"
+                | "join"
+                | "check"
+                | "come"
+                | "bring"
+        ))
+        || (introduction(role)
+            && !matches!(role, "can" | "could" | "will" | "would" | "did" | "does"))
+        || matches!(
+            role,
+            "вестиме"
+                | "виступить"
+                | "виступає"
+                | "говорить"
+                | "підпише"
+                | "записав"
+                | "записала"
+        )
+        || leading.ends_with("measurements for")
+        || leading.ends_with("suggestion of")
+        || matches!(role, "badge" | "signature" | "byline" | "перепустка")
+            && local.ends_with(['→', ':'])
+    {
+        return true;
+    }
+    if matches!(
+        role,
+        "i’m"
+            | "i'm"
+            | "it's"
+            | "it’s"
+            | "це"
+            | "забере"
+            | "фото"
+            | "скажіть"
+            | "замість"
+            | "holder"
+            | "заявника"
+            | "заявниці"
+            | "автора"
+            | "авторки"
+            | "interpreter"
+            | "translator"
+    ) || (speaker_time && after.starts_with(':'))
+        || leading.ends_with("should read")
+        || leading.ends_with("за паспортом")
+        || (role == "for"
+            && right.starts_with(',')
+            && right
+                .chars()
+                .take(48)
+                .collect::<String>()
+                .to_lowercase()
+                .contains("passport"))
+        || (right.starts_with('·')
+            && before.ends_with(['\n', '\r'])
+            && (accented_latin(&first.key) || last.key.contains('-')))
+        || after.starts_with(" ↔")
         || local.ends_with('↔')
         || local.ends_with("підпис")
         || local.ends_with("імені")
@@ -442,6 +618,428 @@ fn name_context(text: &str, first: &Token, last: &Token) -> bool {
     // Document lists often put the holder after the document number.
     local.ends_with(['—', '–'])
         && (local.contains("passport") || local.contains("паспорт") || local.contains("id-картк"))
+}
+
+// Latin extended letters are weak evidence alone. A run of several
+// differently accented words can disambiguate multilingual bylines.
+fn accented_latin(s: &str) -> bool {
+    s.chars()
+        .any(|c| matches!(c,'\u{00c0}'..='\u{024f}'|'\u{1e00}'..='\u{1eff}'))
+}
+
+// A repeated spelling can have different roles. Require explicit
+// object syntax to override even a known name or a repeated match.
+fn object_slot(prefix: &str, suffix: &str, value: &str) -> bool {
+    let start = prefix.char_indices().rev().nth(64).map_or(0, |(i, _)| i);
+    let left = prefix[start..]
+        .rsplit(['\n', '\r', ';', '.'])
+        .next()
+        .unwrap_or("")
+        .trim_end()
+        .to_lowercase();
+    let end = suffix
+        .char_indices()
+        .nth(64)
+        .map_or(suffix.len(), |(i, _)| i);
+    let right = suffix[..end].trim_start().to_lowercase();
+    let label = left.trim_end_matches(['«', '“', '"', ' ', ':', '—', '→', '=']);
+    let key = label.split_whitespace().next_back().unwrap_or("");
+    let quoted = left.ends_with(['«', '“', '"']) && right.starts_with(['»', '”', '"']);
+    let kind = value
+        .split_whitespace()
+        .next_back()
+        .unwrap_or("")
+        .to_lowercase();
+    (quoted
+        && matches!(
+            key,
+            "book"
+                | "album"
+                | "film"
+                | "novel"
+                | "кабінет"
+                | "роман"
+                | "експозиції"
+                | "тема"
+                | "секції"
+                | "подія"
+        ))
+        || matches!(
+            kind.as_str(),
+            "lane" | "street" | "road" | "avenue" | "drive"
+        ) && right.starts_with("itself")
+        || matches!(kind.as_str(), "pier" | "station" | "airport" | "terminal")
+            && (label.ends_with("speaking from") || label.ends_with("live from"))
+        || left.is_empty()
+            && right.strip_prefix(',').is_some_and(|s| {
+                s.trim_start()
+                    .split_once(',')
+                    .is_some_and(|(year, credit)| {
+                        year.len() == 4
+                            && year.bytes().all(|c| c.is_ascii_digit())
+                            && credit.trim_start().starts_with("gift of ")
+                    })
+            })
+}
+
+// Only an unconfirmed, two-word title-case suggestion can be a caption.
+// Walk sorted UTF-16 offsets once. Keep fallback results if inference fails.
+pub(crate) fn review_names(text: &str, matches: &mut Vec<TextMatch>) {
+    let mut chars = text.chars();
+    let mut units = 0;
+    let mut advance = |target| {
+        while units < target {
+            units += chars.next().expect("internal text range").len_utf16();
+        }
+        text.len() - chars.as_str().len()
+    };
+    matches.retain(|m| {
+        if m.kind != "name" || m.tier != "low" {
+            return true;
+        }
+        let start = advance(m.start);
+        let end = advance(m.end);
+        let mut parts = text[start..end].split_whitespace();
+        let (Some(first), Some(last), None) = (parts.next(), parts.next(), parts.next()) else {
+            return true;
+        };
+        if !first.starts_with(char::is_uppercase) || !last.starts_with(char::is_uppercase) {
+            return true;
+        }
+        !descriptive_phrase(
+            &text[..start],
+            &text[end..],
+            &names::key(first),
+            &names::key(last),
+        )
+    });
+}
+
+// Capitalization is common in interfaces, addresses, schedules and titles.
+// Only use non-person cues on an unlabelled, otherwise unsupported phrase.
+fn descriptive_phrase(prefix: &str, suffix: &str, first: &str, last: &str) -> bool {
+    let start = prefix.char_indices().rev().nth(85).map_or(0, |(i, _)| i);
+    let before = prefix[start..]
+        .rsplit(['\r', '\n', ';', '!', '?'])
+        .next()
+        .unwrap_or("")
+        .trim_end();
+
+    let end = suffix
+        .char_indices()
+        .nth(85)
+        .map_or(suffix.len(), |(i, _)| i);
+    let after = suffix[..end]
+        .split(['\r', '\n', ';', '!', '?'])
+        .next()
+        .unwrap_or("")
+        .trim_start();
+    let left = before
+        .trim_end_matches(['«', '“', '"', ' ', ':', '=', '—'])
+        .to_lowercase();
+    let prior = left.split_whitespace().next_back().unwrap_or("");
+    let right = after
+        .trim_start_matches(['»', '”', '"', ' '])
+        .to_lowercase();
+    // A heading introducing a count, price, score or code.
+    let payload = right.trim_start_matches([':', '—', '–', '-', ' ', '#', '№', '=']);
+    // A contact beside a name can be the only evidence in a roster.
+    if payload.starts_with('+')
+        || payload
+            .split_whitespace()
+            .next()
+            .is_some_and(|v| v.contains('@'))
+        || payload
+            .chars()
+            .take_while(|c| c.is_ascii_digit() || " ()-.".contains(*c))
+            .filter(char::is_ascii_digit)
+            .count()
+            >= 7
+    {
+        return false;
+    }
+    if payload.starts_with(char::is_numeric)
+        && (before.is_empty() || before.ends_with(char::is_numeric))
+    {
+        return true;
+    }
+    static FIELD: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"(?x)^(?:
+            number|code|type|status|date|address|reference|id|identifier|amount|total|account
+            |format|details|information|bank|banking|card|phone|mobile|passport|tax|error|version
+            |settings|options|menu|tools|data|system|service|request|receipt|payment|invoice|order
+            |delivery|summary|report|schedule|notice|warning|access|control|support|tracking
+            |transfer|номер|рахунок|переказ|квитанція|реєстр|відділ|заява|виплата|повернення
+            |платіж|статус|код|дата|сума|форма|доставка|операція
+        )$",
+        )
+        .unwrap()
+    });
+    if FIELD.is_match(last)
+        || FIELD.is_match(first) && (before.is_empty() || right.starts_with([':', '=']))
+    {
+        return true;
+    }
+    static OBJECT: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+        r"(?x)\b(?:
+            title|titlecard|headings?|posters?|catalog|monument|landmark|signage|junction
+            |directions|district|concert|performance|installation|gate|marker|premiere|lighting
+            |preview|printer|toner|diagnostics|guide|trail|route|labels?|software|upgrade|buttons?
+            |tabs?|menus?|sports?|season|goal|trophy|club|schedule|ticket|compartment|platform
+            |league|feed|scoreboard|station|railway|rain|forecast|weather|forest|reserve|trees?
+            |habitat|wildlife|birds?|species|plaza|trains?|exhibition|halls?|paint|road|stores?
+            |prices?|books?|films?|paintings?|art|sculpture|display|track|invitation|pattern
+            |fabric|tile|playlist|section|tab|page|sign|entrance|exit|rail|train|bus|cabin
+            |building|garden|island|hills?|valley|towers?|court|county|harbor|hotels?|harbour
+            |center|centre|theater|square|studio|factory|rovers|tournament|game|round|scored|beat
+            |won|tool|heading|volume|series|dish|coffee|tea|bread|soup|salad|recipe|lunch|music
+            |sound|audio|video|logo|colour|shade|channel|magazine|newspaper|edition|headline
+            |release|album|song|exhibit|artwork|gallery|brand|product|company|shop|model|mode
+            |select|click|choose|folder|file|map|stop|street|avenue|city|team|score|versus|vs
+            |match|room|venue|school|restaurant|color|font|package|warehouse|depot|plant|terminal
+            |version|network|project|collection|catalogue|programme|program|stage|screen|device
+            |camera|library|museum|theatre|festival|patterns?|specials|projection
+            |(?:експозиці|зал[иаі]|секці|тема|режим|сорт|постанов|фестиваль|трансляц|випуск|кліп|ролик|відео|страв|печив|чай|стенд|товар
+            |покажчик|напис|зупин|столиц|станц|метео|погод|област|вітер|театр|марка|сукн|тканин
+            |детал|пункт|каса|касі|поштомат|наклейк|технічн|режим|назв|хор|гурт|плакат|стрічк
+            |виставк|афіш|марку|рецепт|суп|видання|журнал|збірк|текст|магазин|кав’ярн|вивіск
+            |відділен|карті|інсталяц|ілюстрац|шахов|футбол|поїзд|потяг|зупинц|збірн|вокзал|сектор
+            |район|вулиц|мост|порт|книг|книж|альбом|пісн|фільм|вистав|картин|твор|колекц|галере
+            |бренд|кнопк|меню|оберіть|виберіть|натисн|папк|файл|етикет|маршрут|платформ|площ|парк
+            |місто|клуб|команд|рахунок|матч|турнір|кімнат|готел|кольор|колір|шрифт|склад|будин
+            |термінал|мереж|проєкт|сері|видан|каталог|канал|програм|пристр|екран|музей|школ|кафе)\w*)\b").unwrap()
+    });
+    // Stop at sentence boundaries. In prose, require the governing
+    // noun next to the phrase, not an unrelated word later in the line.
+    let left = left.rsplit(['.', ',']).next().unwrap_or("");
+    let right = right.split(['.', ',']).next().unwrap_or("");
+
+    let contextual = OBJECT.is_match(left) || OBJECT.is_match(right);
+    let quoted = before.ends_with(['«', '“', '"']) && after.starts_with(['»', '”', '"']);
+    let heading = before.is_empty() && after.starts_with(['—', '–', '-', ':', '=', '|', '·']);
+
+    let place_type = matches!(
+        last,
+        "square"
+            | "street"
+            | "lane"
+            | "drive"
+            | "road"
+            | "bridge"
+            | "station"
+            | "avenue"
+            | "city"
+            | "gallery"
+            | "hotel"
+            | "school"
+            | "museum"
+            | "club"
+            | "centre"
+            | "center"
+            | "hall"
+            | "studio"
+            | "market"
+            | "store"
+            | "festival"
+            | "airport"
+            | "harbour"
+            | "парк"
+            | "вокзал"
+            | "площа"
+    );
+    let noun = OBJECT.is_match(first) || OBJECT.is_match(last);
+    let coordinate =
+        before.ends_with(char::is_numeric) && (after.is_empty() || after.starts_with([',', ';']));
+    let competition = matches!(prior, "vs" | "versus")
+        || right.starts_with("vs ")
+        || right.starts_with("versus ");
+    // "To" and "from" commonly introduce recipients. A place-like
+    // surname or one preposition is insufficient in ordinary prose.
+    let spatial = matches!(
+        prior,
+        "at" | "near"
+            | "in"
+            | "via"
+            | "towards"
+            | "between"
+            | "through"
+            | "біля"
+            | "на"
+            | "між"
+            | "через"
+    );
+    let address = place_type && (spatial || coordinate || quoted || heading);
+    let attached_code = after
+        .strip_prefix('-')
+        .is_some_and(|s| s.starts_with(char::is_numeric))
+        && suffix.starts_with('-');
+    let markup = before.ends_with("##")
+        || (before.ends_with('→') && before.split_whitespace().count() >= 3 && after.is_empty())
+        || heading && after.starts_with('·') && after.chars().any(char::is_numeric);
+    let entry = after
+        .strip_prefix(',')
+        .is_some_and(|s| s.starts_with(char::is_numeric) && s.contains(','));
+    let score = before.ends_with(char::is_numeric) && before.contains('—');
+    let street = before.ends_with(char::is_numeric)
+        && right.split_whitespace().next().is_some_and(|s| {
+            matches!(
+                s,
+                "st" | "street"
+                    | "avenue"
+                    | "lane"
+                    | "road"
+                    | "drive"
+                    | "way"
+                    | "court"
+                    | "boulevard"
+                    | "place"
+                    | "parkway"
+                    | "square"
+            )
+        });
+    if attached_code || markup || entry || score || street {
+        return true;
+    }
+    // Treat an object category and a syntactic cue as independent evidence.
+    let title = quoted && contextual;
+    // A field's own label has more weight than a noun elsewhere in prose.
+    static LABEL: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+        r"(?x)\b(?:subject|topic|zone|track|studio|film|fabric|material|venue|location|destination|projection|title|bank|album|colour|color|lot\s+\d+|місце|банк|режим|станція|тема|секція|подія)$"
+    ).unwrap()
+    });
+    let label = left.trim_end_matches([' ', '→', '–', '—', ':', '=']);
+    if LABEL.is_match(label)
+        && (before.ends_with(['→', '–', '—', ':', '='])
+            || matches!(prior, "studio" | "destination" | "projection")
+            || quoted)
+    {
+        return true;
+    }
+    // Preserve list context across commas but never across sentences.
+    let sentence = before.rsplit('.').next().unwrap_or("").to_lowercase();
+    static LIST: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+        r"(?x)\b(?:specials|patterns|flavours|flavors|colours|colors|stops|stations|routes|зупинках|станціях|маршрути|кольори|сорти)\b"
+    ).unwrap()
+    });
+    let listing = LIST.is_match(&sentence)
+        && (sentence.ends_with(':')
+            || LIST.is_match(prior)
+            || matches!(prior, "and" | "or" | "та" | "і" | "або")
+            || sentence.ends_with(','));
+    static EVENT: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+        r"(?x)^(?:[—–-]\s*(?:doors|admission|entry|last\s+entry|opening|closing|вхід|відкриття)\b|(?:advance|win|qualify)\s+on\s+(?:points|penalties|aggregate)\b)"
+    ).unwrap()
+    });
+    let legend = matches!(prior, "means" | "означає") && label.split_whitespace().count() == 2
+        || before.ends_with(['—', '–']);
+    let color = matches!(
+        label.split_whitespace().next_back().unwrap_or(""),
+        "жовтий" | "зелений" | "червоний" | "синій" | "red" | "green" | "blue" | "yellow"
+    );
+    let location = matches!(last, "pier" | "balcony" | "terminal" | "зала" | "браму")
+        && (spatial || prior == "the" || heading || before.is_empty())
+        || spatial
+            && (left.contains("lift ") || left.contains("station ") || left.contains("bus "))
+        || matches!(
+            first,
+            "destination" | "projection" | "location" | "origin" | "venue"
+        ) && (left.trim().is_empty() || before.is_empty())
+        || matches!(last, "school" | "college" | "university")
+            && left.trim_start().starts_with("at ")
+        || left.ends_with("photo of")
+        || left.ends_with("tickets say")
+        || spatial && (right.starts_with("school") || right.starts_with("station"));
+    if listing
+        || location
+        || EVENT.is_match(right)
+        || legend && (color || matches!(prior, "means" | "означає"))
+    {
+        return true;
+    }
+    let recipient = matches!(prior, "to" | "from" | "до" | "for" | "від" | "для");
+    let prose = !recipient && after.starts_with(char::is_lowercase) && (contextual || noun);
+
+    let caption = before.is_empty()
+        && (right.starts_with("contains ")
+            || after.starts_with(',')
+                && after.contains(',')
+                && after
+                    .split(',')
+                    .nth(2)
+                    .is_some_and(|part| part.trim().starts_with(char::is_numeric)));
+    address
+        || competition
+        || title
+        || caption
+        || prose
+        || contextual && (heading || spatial || before.is_empty())
+        || noun && (coordinate || heading || before.is_empty() || quoted || spatial)
+}
+
+// A sentence opener or a job title can share the casing of a person's
+// name. Consume it as context only when a complete pair follows.
+fn introduction(word: &str) -> bool {
+    matches!(
+        word,
+        "can"
+            | "could"
+            | "will"
+            | "would"
+            | "did"
+            | "does"
+            | "ask"
+            | "send"
+            | "tell"
+            | "meet"
+            | "replace"
+            | "notify"
+            | "contact"
+            | "invite"
+            | "email"
+            | "message"
+            | "thank"
+            | "зателефонуй"
+            | "зателефонуйте"
+            | "напиши"
+            | "передай"
+            | "запросіть"
+            | "повідомте"
+            | "викладач"
+            | "викладачка"
+            | "бухгалтер"
+            | "бухгалтерка"
+            | "учасниця"
+            | "координатор"
+            | "організаторка"
+            | "доповідач"
+            | "доповідачка"
+            | "редактор"
+            | "редакторка"
+    )
+}
+
+fn family_particle(key: &str) -> bool {
+    names::particle(key)
+        || matches!(
+            key,
+            "ель"
+                | "аль"
+                | "ван"
+                | "фон"
+                | "де"
+                | "дель"
+                | "да"
+                | "ді"
+                | "el"
+                | "della"
+                | "das"
+                | "do"
+        )
 }
 
 fn person_names(text: &str, structured: &[Contact]) -> Vec<Contact> {
@@ -463,7 +1061,7 @@ fn person_names(text: &str, structured: &[Contact]) -> Vec<Contact> {
         });
     }
 
-    // A name can contain two or three words. Spaces belong to the match,
+    // Include particles inside a name. Spaces belong to the match,
     // but commas, tabs, sentence breaks and surrounding quotes do not.
     let joins = |a: &Token, b: &Token| {
         text[a.span.end..b.span.start]
@@ -492,8 +1090,26 @@ fn person_names(text: &str, structured: &[Contact]) -> Vec<Contact> {
     let mut i = 0;
     while i < words.len() {
         let first = &words[i];
+        if introduction(&first.key)
+            && !(i > 0 && (names::label(&words[i - 1].key) || form_label(&words[i - 1].key)))
+            && words.get(i + 1).is_some_and(|a| {
+                plausible(a)
+                    && joins(first, a)
+                    && words
+                        .get(i + 2)
+                        .is_some_and(|b| joins(a, b) && (plausible(b) || family_particle(&b.key)))
+            })
+        {
+            i += 1;
+            continue;
+        }
         // Exclude introductions only at the start. "Call" can be a surname.
-        if !plausible(first) || matches!(first.key.as_str(), "the" | "call") {
+        if !plausible(first)
+            || matches!(
+                first.key.as_str(),
+                "the" | "call" | "i'm" | "it's" | "це" | "for" | "put" | "та"
+            )
+        {
             i += 1;
             continue;
         }
@@ -512,26 +1128,30 @@ fn person_names(text: &str, structured: &[Contact]) -> Vec<Contact> {
         let mut end = i + 1;
         while end < words.len() && end < i + 3 {
             let next = &words[end];
-            if end == i + 1
-                && !next.capital
-                && matches!(
-                    next.key.as_str(),
-                    "van" | "von" | "de" | "da" | "del" | "di" | "де" | "да"
-                )
-            {
+            if !next.capital && family_particle(&next.key) {
                 let mut surname = end + 1;
-                if words
-                    .get(surname)
-                    .is_some_and(|w| matches!(w.key.as_str(), "der" | "den" | "la" | "le"))
-                {
+                if words.get(surname).is_some_and(|w| {
+                    matches!(
+                        w.key.as_str(),
+                        "der" | "den" | "la" | "le" | "las" | "los" | "ден" | "дер"
+                    )
+                }) {
                     surname += 1;
                 }
-                if words.get(surname).is_some_and(&plausible)
-                    && words[i..=surname]
-                        .windows(2)
-                        .all(|pair| joins(&pair[0], &pair[1]))
+                if words.get(surname).is_some_and(|w| {
+                    plausible(w) || (surname > end + 1 && w.capital && w.key.chars().count() == 1)
+                }) && words[i..=surname]
+                    .windows(2)
+                    .all(|pair| joins(&pair[0], &pair[1]))
                 {
                     end = surname + 1;
+                    // A compound family name may itself contain two words.
+                    if words.get(end).is_some_and(&plausible)
+                        && joins(&words[surname], &words[end])
+                        && !matches!(words[end].key.as_str(), "the" | "for")
+                    {
+                        end += 1;
+                    }
                 }
                 break;
             }
@@ -542,7 +1162,21 @@ fn person_names(text: &str, structured: &[Contact]) -> Vec<Contact> {
             if !labelled && names::given(&next.key) && !names::surname(&first.key) {
                 break;
             }
-            if end == i + 2 && !(labelled || names::surname(&next.key)) {
+            if end == i + 2
+                && !(labelled
+                    || names::surname(&next.key)
+                    || names::surname(&words[end - 1].key)
+                    || name_context(text, first, next)
+                    || matches!(
+                        words[end - 1].key.as_str(),
+                        "el" | "al" | "le" | "la" | "ní" | "ben"
+                    )
+                    || words[i..=end]
+                        .iter()
+                        .filter(|w| accented_latin(&w.key))
+                        .count()
+                        >= 2)
+            {
                 break;
             }
             end += 1;
@@ -570,9 +1204,40 @@ fn person_names(text: &str, structured: &[Contact]) -> Vec<Contact> {
             i = end;
             continue;
         }
+        // A field ending in an acronym, an explicit title and a location
+        // after a preposition are common sources of spurious people.
+        let last_key = words[end - 1].key.as_str();
+        if (last_key == "pan" && text[words[end - 1].span.end..].starts_with(':'))
+            || (matches!(
+                last_key,
+                "square" | "sound" | "bay" | "station" | "bridge" | "harbour" | "airport"
+            ) && matches!(
+                local.split_whitespace().next_back(),
+                Some("from" | "at" | "near" | "to")
+            ))
+            || [
+                "scene called",
+                "song called",
+                "book called",
+                "show called",
+                "film called",
+            ]
+            .iter()
+            .any(|x| local.trim_end_matches([' ', '“', '"']).ends_with(x))
+        {
+            i = end;
+            continue;
+        }
         let evidence = name_evidence(group)
             || (group.len() > 1
-                && (!group[1].capital || name_context(text, first, &words[end - 1])));
+                && (group.iter().any(|w| !w.capital)
+                    || (group.len() == 3
+                        && matches!(
+                            group[1].key.as_str(),
+                            "el" | "al" | "le" | "la" | "ní" | "ben"
+                        ))
+                    || group.iter().filter(|w| accented_latin(&w.key)).count() >= 2
+                    || name_context(text, first, &words[end - 1])));
         let chat = labelled && speaker(&words[i - 1].key);
         let continues = text[group.last().unwrap().span.end..]
             .trim_start_matches([' ', '\t'])
@@ -607,7 +1272,7 @@ fn person_names(text: &str, structured: &[Contact]) -> Vec<Contact> {
     // Revisit exact repeats, including lowercase occurrences before the label.
     if !known.is_empty() {
         for i in 0..words.len() {
-            for n in (1..=4.min(words.len() - i)).rev() {
+            for n in (1..=6.min(words.len() - i)).rev() {
                 let group = &words[i..i + n];
                 if group.iter().all(|w| w.key.len() <= 144)
                     && group.windows(2).all(|pair| joins(&pair[0], &pair[1]))
@@ -646,6 +1311,73 @@ mod tests {
                 )
             })
             .collect()
+    }
+
+    #[test]
+    fn international_names_keep_their_own_boundaries() {
+        for (line, who) in [
+            ("Can Mira Wells join tomorrow?", "Mira Wells"),
+            ("Invite Rosa de los Santos.", "Rosa de los Santos"),
+            ("Учасниця Олена ван Дорн.", "Олена ван Дорн"),
+            ("SILVA COSTA, Ana Rita", "SILVA COSTA, Ana Rita"),
+        ] {
+            assert_eq!(ranges(line), [("name", who.to_owned())]);
+            assert_ne!(detect(line)[0].tier, "low");
+        }
+    }
+
+    #[test]
+    fn distinguish_people_from_repeated_place_names_and_table_values() {
+        let line = "Name: Maya Lane\nWalk to Maya Lane itself.";
+        assert_eq!(ranges(line), [("name", "Maya Lane".to_owned())]);
+        assert_eq!(detect(line)[0].start, 6);
+        assert_eq!(
+            ranges("full_name,city\nSora Ito,Silver Bay"),
+            [("name", "Sora Ito".to_owned())]
+        );
+    }
+
+    #[test]
+    fn machine_fields_do_not_consume_the_next_contact() {
+        let line = "Unix time: 1735689600; landline: 2125550118";
+        assert_eq!(ranges(line), [("phone", "2125550118".to_owned())]);
+        assert_ne!(detect(line)[0].tier, "low");
+    }
+
+    #[test]
+    fn international_bylines_and_compound_family_names() {
+        for name in [
+            "S. Y. de la Cruz",
+            "W. T. Okeke-Adams",
+            "Laila bint Hassan Al-Shammari",
+            "María Teresa de la Vega",
+            "Mário da Silva Neto",
+            "NOVAČ, Žana",
+            "Thanh Thị Nguyễn",
+        ] {
+            let text = format!("🎟️ {name} — 16:00");
+            assert_eq!(ranges(&text), [("name", name.to_owned())]);
+            assert_ne!(detect(&text)[0].tier, "low");
+        }
+    }
+
+    #[test]
+    fn introductions_and_headings_do_not_become_people() {
+        for (sentence, name) in [
+            ("I'm Owe ap Bell.", "Owe ap Bell"),
+            ("Це Лада Рибак.", "Лада Рибак"),
+            ("Recipient: Seul Park", "Seul Park"),
+        ] {
+            assert_eq!(ranges(sentence), [("name", name.to_owned())]);
+            assert_ne!(detect(sentence)[0].tier, "low");
+        }
+        for sentence in [
+            "P.S. This has changed.",
+            "A film called “Birch Creek” opened.",
+            "Weather from Kite Bay.",
+        ] {
+            assert!(detect(sentence).iter().all(|m| m.tier == "low"));
+        }
     }
 
     #[test]

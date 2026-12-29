@@ -191,7 +191,7 @@ pub(super) fn heading(row: &[Word]) -> Field {
         }
     }
     if row.is_empty()
-        || row.len() > 4
+        || row.len() > 6
         || row.iter().any(|w| {
             let token = w.text.to_lowercase();
             token.contains('@')
@@ -213,10 +213,202 @@ pub(super) fn heading(row: &[Word]) -> Field {
     if classify(&row[0].text) == Field::Iban && row.len() <= 2 {
         return Field::Iban;
     }
-    classify(&text)
+    let field = classify(&text);
+    if field != Field::Unknown {
+        return field;
+    }
+    let caption = text
+        .trim_end_matches(|c: char| !c.is_alphanumeric())
+        .to_lowercase();
+    // Printed Cyrillic Номер may be read entirely in Latin letters.
+    if caption.starts_with("homep ") || caption.starts_with("nomer ") {
+        return Field::Reference;
+    }
+    // Structured keys can have a namespace and separators introduced by OCR.
+    let key = caption.replace(['.', '_', '-'], " ");
+    if matches!(
+        key.split_whitespace().last(),
+        Some("name" | "fullname" | "displayname")
+    ) || matches!(
+        caption.as_str(),
+        "patient"
+            | "пацієнт"
+            | "майстриня"
+            | "майстер"
+            | "surveyor"
+            | "skipper"
+            | "talent"
+            | "relief"
+            | "runner"
+            | "guest"
+            | "reader"
+            | "перекладачка"
+            | "перекладач"
+            | "тренер"
+            | "на заміні"
+    ) {
+        return Field::Person;
+    }
+    match caption.as_str() {
+        "passenger"
+        | "operator"
+        | "crew lead"
+        | "team lead"
+        | "account holder"
+        | "applicant"
+        | "beneficiary"
+        | "cardholder"
+        | "author"
+        | "driver"
+        | "presenter"
+        | "coordinator"
+        | "черговий"
+        | "чергова"
+        | "виконавець"
+        | "виконавиця"
+        | "водій"
+        | "пасажир"
+        | "одержувачка"
+        | "отримувачка"
+        | "авторка"
+        | "координатор" => Field::Person,
+        "film title" | "book title" | "назва твору" | "назва фільму" => {
+            Field::Product
+        }
+        _ => match super::text_fields::classify(&caption) {
+            v @ (Field::Identity
+            | Field::Passport
+            | Field::Tax
+            | Field::Phone
+            | Field::Reference) => v,
+            Field::Order => Field::Reference,
+            _ if super::text_numbers::reference_heading(&caption) => Field::Reference,
+            _ => Field::Unknown,
+        },
+    }
+}
+
+// Only a specific unit, machine identifier or count can rule out a
+// contact. Generic labels such as "reference" still warrant review.
+pub(super) fn measurement(label: &str) -> bool {
+    let normalized = label.to_lowercase().replace(['_', '-', '‑'], " ");
+    let mut parts = normalized.split_whitespace().rev();
+    let unit = parts.next().unwrap_or("");
+    let noun = parts.next().unwrap_or("");
+    // Combine a domain noun with a field type. A bare key, code or
+    // reference can still refer to a person and stays reviewable.
+    let operational = matches!(
+        noun,
+        "packet"
+            | "traffic"
+            | "data"
+            | "channel"
+            | "session"
+            | "device"
+            | "clock"
+            | "timer"
+            | "shift"
+            | "work"
+            | "plate"
+            | "inventory"
+            | "trip"
+            | "parcel"
+            | "routing"
+            | "clearing"
+            | "payment"
+            | "visit"
+            | "location"
+            | "asset"
+            | "archive"
+            | "cabin"
+            | "registration"
+            | "unit"
+            | "grant"
+            | "equipment"
+            | "warehouse"
+            | "sensor"
+            | "shipment"
+            | "build"
+            | "server"
+    );
+    operational
+        && matches!(
+            unit,
+            "volume"
+                | "token"
+                | "event"
+                | "pattern"
+                | "number"
+                | "key"
+                | "trace"
+                | "code"
+                | "reference"
+                | "id"
+                | "count"
+                | "size"
+                | "reel"
+        )
+        || matches!(
+            unit,
+            "seconds"
+                | "milliseconds"
+                | "bytes"
+                | "metres"
+                | "meters"
+                | "cents"
+                | "ns"
+                | "ms"
+                | "мкс"
+                | "секунд"
+                | "байтів"
+                | "uptime"
+                | "epoch"
+                | "counter"
+                | "лічильник"
+                | "serial"
+                | "sequence"
+                | "cursor"
+                | "hash"
+                | "batch"
+                | "transponder"
+                | "квитанція"
+                | "timestamp"
+                | "kilometres"
+                | "kilometers"
+                | "microseconds"
+                | "nanoseconds"
+                | "millis"
+                | "kb"
+                | "mb"
+                | "gb"
+                | "ticks"
+                | "frames"
+                | "cycles"
+                | "checksum"
+                | "offset"
+                | "kilobytes"
+                | "байти"
+                | "секунди"
+                | "метрів"
+        )
+        || matches!(
+            (noun, unit),
+            (
+                "samples" | "frames" | "packets",
+                "recorded" | "received" | "sent"
+            ) | ("мітка", "часу")
+                | ("код", "термінала" | "ділянки")
+                | ("номер", "направлення" | "кошторису")
+                | ("код", "запису" | "локації" | "антени")
+                | ("номер", "акта")
+                | ("ключ", "рядка")
+                | ("табель", "зміни")
+                | ("інвентарний", "номер")
+        )
 }
 
 pub(super) struct Context<'a> {
+    captions: Vec<(&'a Word, &'a Word, Field, bool)>,
     words: Vec<&'a Word>,
     headings: Vec<(&'a Word, &'a Word, Field)>,
 }
@@ -233,7 +425,31 @@ impl<'a> Context<'a> {
                 }
             })
             .collect();
+        let captions = sections
+            .iter()
+            .filter_map(|row| {
+                let a = row.first()?;
+                if row.len() > 5
+                    || a.column.is_some()
+                    || row
+                        .iter()
+                        .any(|w| w.text.contains('@') || w.text.chars().any(char::is_numeric))
+                {
+                    return None;
+                }
+                let label = row
+                    .iter()
+                    .map(|w| w.text.as_str())
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                let role = heading(row);
+                let strong = measurement(&label)
+                    && matches!(role, Field::Unknown | Field::Reference | Field::Order);
+                Some((a, row.last()?, role, strong))
+            })
+            .collect();
         Self {
+            captions,
             headings,
             words: sections
                 .iter()
@@ -241,6 +457,69 @@ impl<'a> Context<'a> {
                 .filter(|w| w.column.is_none())
                 .collect(),
         }
+    }
+
+    // Forms may place captions below the value or on the opposite side
+    // of a gutter. Match the whole value and reject intervening cells.
+    pub fn caption(&self, row: &[Word]) -> Option<(Field, bool)> {
+        let first = row.first()?;
+        let right = row.last()?.right;
+        let h = (first.bottom - first.y).max(10);
+        self.captions
+            .iter()
+            .filter_map(|&(a, b, role, strong)| {
+                let stacked = a.x < right
+                    && b.right > first.x
+                    && (a.x.abs_diff(first.x) <= h
+                        || (a.x + b.right).abs_diff(first.x + right) <= 2 * h);
+                let distance = if stacked && b.bottom <= first.y {
+                    first.y - b.bottom
+                } else if stacked && first.bottom <= a.y {
+                    a.y - first.bottom
+                } else {
+                    let gap = first
+                        .x
+                        .saturating_sub(b.right)
+                        .max(a.x.saturating_sub(right));
+                    if gap == 0
+                        || gap > h * 56
+                        || (a.y + a.bottom).abs_diff(first.y + first.bottom) > h
+                        || self.words.iter().any(|w| {
+                            w.x >= right.min(b.right)
+                                && w.right <= first.x.max(a.x)
+                                && w.bottom > first.y
+                                && w.y < first.bottom
+                        })
+                    {
+                        return None;
+                    }
+                    return Some((3 * h + gap, role, strong));
+                };
+                if distance > 2 * h
+                    || self.words.iter().any(|w| {
+                        w.y >= b.bottom.min(first.bottom)
+                            && w.bottom <= a.y.max(first.y)
+                            && w.x < right
+                            && w.right > first.x
+                    })
+                {
+                    return None;
+                }
+                Some((distance, role, strong))
+            })
+            .min_by_key(|v| v.0)
+            .map(|(_, role, strong)| (role, strong))
+    }
+
+    pub fn has_number_below(&self, left: &Word, right: &Word) -> bool {
+        let h = (left.bottom - left.y).max(8);
+        self.words.iter().any(|w| {
+            w.y >= left.bottom
+                && w.y - left.bottom <= h * 2
+                && w.x <= right.right + h
+                && w.right + h >= left.x
+                && w.text.bytes().filter(u8::is_ascii_digit).count() >= 3
+        })
     }
 
     pub fn in_copy_block(&self, first: &Word) -> bool {
@@ -252,6 +531,45 @@ impl<'a> Context<'a> {
             })
             .max_by_key(|(_, b, _)| b.bottom)
             .is_some_and(|(_, _, kind)| *kind == Field::CopyBlock)
+    }
+
+    // Secondary lookup for stacked form captions. Match the span of
+    // the whole value (including grouped digits) to a centered caption.
+    // Limit the search to this column and reject intervening rows.
+    pub fn above_value(&self, row: &[Word]) -> Field {
+        let first = &row[0];
+        let right = row.last().unwrap().right;
+        let h = (first.bottom - first.y).max(8);
+        self.headings
+            .iter()
+            .filter(|(a, b, role)| {
+                matches!(
+                    role,
+                    Field::Tax
+                        | Field::Passport
+                        | Field::Identity
+                        | Field::Reference
+                        | Field::Phone
+                        | Field::Card
+                        | Field::Product
+                ) && b.bottom <= first.y
+                    && first.y - b.bottom <= h * 2
+                    && (a.x + b.right).abs_diff(first.x + right) <= h * 3
+                    && a.x < right
+                    && b.right > first.x
+            })
+            .min_by_key(|(a, b, _)| {
+                (
+                    first.y - b.bottom,
+                    (a.x + b.right).abs_diff(first.x + right),
+                )
+            })
+            .filter(|(_, b, _)| {
+                !self.words.iter().any(|w| {
+                    w.y >= b.bottom && w.bottom <= first.y && w.x < right && w.right > first.x
+                })
+            })
+            .map_or(Field::Unknown, |(_, _, kind)| *kind)
     }
 
     pub fn field(&self, previous: &[Word], prefix: &str, first: &Word) -> Field {
@@ -266,7 +584,19 @@ impl<'a> Context<'a> {
         let h = (first.bottom - first.y).max(8);
         // A label and its value may arrive in separate OCR blocks. Stay on
         // the same baseline and stop at the first intervening text.
-        let aligned = |w: &Word| (w.bottom + w.y).abs_diff(first.y + first.bottom) <= h;
+        // Labels often use smaller type. Require meaningful vertical
+        // overlap, even if the two baselines are slightly offset.
+        let aligned = |w: &Word| {
+            let overlap = w.bottom.min(first.bottom).saturating_sub(w.y.max(first.y));
+            let smaller = (w.bottom - w.y).min(h);
+            (w.bottom + w.y).abs_diff(first.y + first.bottom) <= h
+                // A small vertical overlap is weaker evidence. Only use it
+                // within a nearby field, never across a wide panel gutter.
+                || (smaller >= 6
+                    && overlap * 3 >= smaller
+                    && w.y.abs_diff(first.y) <= h
+                    && first.x.saturating_sub(w.right) <= 16 * h)
+        };
         if let Some(last) = previous.last() {
             if aligned(last) && last.right <= first.x {
                 // OCR can keep the preceding cell and its neighbour's

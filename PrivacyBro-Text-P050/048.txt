@@ -1,0 +1,1 @@
+Restore job 1733011200 finished. Forward the report to restore.team@example.com, cc restore.team@example.com.

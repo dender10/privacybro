@@ -329,6 +329,64 @@ fn initials(text: &str) -> bool {
             .all(|p| p.chars().count() == 1 && p.starts_with(char::is_uppercase))
 }
 
+// Shared with plain text. OCR additionally requires that all boxes touch
+// the same baseline, including the capitalized surname after a particle.
+pub(super) fn particle(word: &str) -> bool {
+    matches!(
+        word,
+        "van"
+            | "von"
+            | "de"
+            | "da"
+            | "del"
+            | "di"
+            | "де"
+            | "да"
+            | "bint"
+            | "bin"
+            | "ibn"
+            | "al"
+            | "ap"
+            | "dos"
+            | "du"
+    )
+}
+
+fn family_end(row: &[Word], start: usize) -> Option<usize> {
+    let token = row.get(start)?;
+    if !token.text.starts_with(char::is_lowercase)
+        || !(particle(&key(&token.text))
+            || matches!(key(&token.text).as_str(), "фон" | "ван" | "дель" | "аль"))
+    {
+        return None;
+    }
+    let mut family = start + 1;
+    if matches!(row.get(family)?.text.as_str(), "der" | "den" | "la" | "le") {
+        family += 1;
+    }
+    let last = row.get(family)?;
+    if !plausible(last)
+        || implausible_box(last, row)
+        || !row[start..=family]
+            .windows(2)
+            .all(|p| adjacent(&p[0], &p[1]))
+    {
+        return None;
+    }
+    // Patronymics can be followed by a second family name on this line.
+    if matches!(token.text.as_str(), "bin" | "bint" | "ibn")
+        && row.get(family + 1).is_some_and(|next| {
+            adjacent(last, next)
+                && plausible(next)
+                && !implausible_box(next, row)
+                && !label(&key(&next.text))
+        })
+    {
+        family += 1;
+    }
+    Some(family + 1)
+}
+
 fn plausible(w: &Word) -> bool {
     let s = clean(&w.text);
     let n = s.chars().count();
@@ -510,6 +568,36 @@ fn repair_fragments(lines: &mut [Vec<Word>]) {
     }
 }
 
+// OCR can render a leading capital as lowercase or a digit. Only recover
+// compact pairs of dotted initials when a family name follows on the same
+// baseline and the model supports the reading.
+fn initial_block(row: &[Word]) -> bool {
+    let short = |w: &Word| {
+        w.text.strip_suffix('.').is_some_and(|body| {
+            body.chars().count() == 1 && body.chars().all(char::is_alphanumeric)
+        })
+    };
+    let [first, second, third, ..] = row else {
+        return false;
+    };
+    // The generic joiner rejects a period after a digit, even though
+    // OCR often reads the first initial as a digit. Check geometry here.
+    let h = (first.bottom - first.y)
+        .max(second.bottom - second.y)
+        .max(6);
+    short(first)
+        && initials(&second.text)
+        && second.x >= first.x
+        && second.x <= first.right + h
+        && first.y.abs_diff(second.y) <= h / 2
+        && adjacent(second, third)
+        && (plausible(third) || family_end(row, 2).is_some())
+        && row
+            .iter()
+            .take(3)
+            .any(|w| w.person.unwrap_or_default() >= 0.65)
+}
+
 fn name_field(row: &[Word]) -> bool {
     matches!(
         phrase(row).as_str(),
@@ -553,6 +641,109 @@ fn holder_position(lines: &[Vec<Word>], first: &Word) -> bool {
                 .iter()
                 .all(|w| w.text.bytes().all(|b| b.is_ascii_digit()))
     })
+}
+
+// In an isolated name field OCR can lose case, accents or an initial.
+// Use the original boxes and never try to reconstruct the spelling.
+fn complete_name(row: &[Word], person_field: bool) -> bool {
+    if !(2..=5).contains(&row.len()) {
+        return false;
+    }
+    let strong = row
+        .iter()
+        .filter(|w| w.person.unwrap_or_default() >= 0.75)
+        .count();
+    let inverted = row[0].text.ends_with(',');
+    let suffix = matches!(
+        key(&row.last().unwrap().text).as_str(),
+        "огли" | "оглу" | "кизи" | "oğlu" | "oglu" | "jr" | "sr"
+    );
+    // A short OCR-damaged particle is only plausible between two capitals.
+    let bridge = row.len() == 3
+        && row[1].text.chars().all(char::is_lowercase)
+        && (2..=3).contains(&row[1].text.chars().count())
+        && !matches!(
+            key(&row[1].text).as_str(),
+            "and" | "for" | "the" | "to" | "at" | "in" | "та" | "для"
+        )
+        && plausible(&row[0])
+        && plausible(&row[2])
+        && row[2].person.unwrap_or_default() >= 0.9;
+    if !person_field
+        && !(strong >= 1
+            && (bridge
+                || inverted
+                || suffix
+                || row.iter().any(|w| particle(&key(&w.text)))
+                || (strong >= 2 && row[0].text.ends_with('.'))))
+    {
+        return false;
+    }
+    let mut capitals = 0;
+    for (i, w) in row.iter().enumerate() {
+        let word = clean(&w.text);
+        let initial = w.text.ends_with('.') && w.text.chars().count() == 2;
+        if i > 0 {
+            let prev = &row[i - 1];
+            let h = (prev.bottom - prev.y).max(w.bottom - w.y).max(8);
+            if w.x < prev.x || w.x > prev.right + h || w.y.abs_diff(prev.y) > h * 2 / 3 {
+                return false;
+            }
+        }
+        if initial && i + 1 < row.len() && (person_field || strong >= 2) {
+            continue;
+        }
+        if bridge && i == 1 {
+            continue;
+        }
+        if person_field
+            && i == 2
+            && row.len() == 3
+            && capitals == 2
+            && strong >= 2
+            && (3..=4).contains(&word.chars().count())
+            && word.chars().all(char::is_lowercase)
+            && row[0]
+                .text
+                .chars()
+                .any(|c| matches!(c, 'А'..='я' | 'і' | 'ї' | 'є' | 'ґ'))
+            && !matches!(word, "для" | "або" | "при" | "від" | "про")
+        {
+            continue;
+        }
+        if person_field
+            && strong >= 2
+            && i > 0
+            && w.text.starts_with(char::is_uppercase)
+            && w.text.chars().filter(|c| c.is_alphabetic()).count() >= 2
+            && w.text.chars().filter(|c| !c.is_alphabetic()).count() == 1
+            && w.text.chars().any(|c| c.is_ascii_digit())
+        {
+            capitals += 1;
+            continue;
+        }
+        if word.chars().count() < 2
+            || !w
+                .text
+                .chars()
+                .all(|c| c.is_alphabetic() || "-’ʼ',".contains(c))
+            || heading(&key(word))
+            || implausible_box(w, row)
+        {
+            return false;
+        }
+        if word.starts_with(char::is_uppercase) {
+            capitals += 1;
+        } else if !(i > 0
+            && i + 1 < row.len()
+            && (particle(&key(word)) || matches!(word, "der" | "den" | "la" | "le"))
+            || suffix && i + 1 == row.len()
+            || i == 0 && strong >= 1)
+        {
+            return false;
+        }
+    }
+    capitals >= 2 || capitals == 1 && strong >= 1
 }
 
 pub(super) fn detect(
@@ -628,7 +819,109 @@ pub(super) fn detect(
         .collect();
     let mut out = Vec::new();
     let mut known = HashSet::new();
+    // Look for a window strip with a small icon and controls on the
+    // opposite edge. Do not drop ordinary contact lists with avatars.
+    let chrome = |icon: &Word| {
+        icon.y < height / 7
+            && icon.x < width / 5
+            && icon.text.chars().count() == 1
+            && lines
+                .iter()
+                .flatten()
+                .filter(|w| {
+                    w.x > width * 4 / 5
+                        && w.y.abs_diff(icon.y) <= (icon.bottom - icon.y).max(8)
+                        && w.text.chars().count() <= 2
+                })
+                .take(2)
+                .count()
+                == 2
+    };
     for words in lines {
+        // A caption above digits can itself receive a high PER score.
+        // Suppress it only when both a non-person label and a value agree.
+        if let Some(first) = words.first() {
+            if matches!(
+                super::context::heading(words),
+                super::Field::Reference
+                    | super::Field::Order
+                    | super::Field::Phone
+                    | super::Field::Tax
+            ) && fields_context.has_number_below(first, words.last().unwrap())
+            {
+                continue;
+            }
+        }
+        // A symbol followed by a product title in the top window strip
+        // is weak evidence even when the model tags the brand as a person.
+        if let [icon, brand, ..] = words.as_slice() {
+            // OCR sometimes omits the controls. A larger title below
+            // a compact icon and a single brand provides a second cue.
+            let title_below = icon.y < height / 7
+                && icon.x < width / 5
+                && icon.text.chars().count() == 1
+                && lines.iter().filter_map(|r| r.first()).any(|w| {
+                    w.x.abs_diff(icon.x) < icon.bottom - icon.y
+                        && w.y > brand.bottom
+                        && w.y - brand.bottom <= (brand.bottom - brand.y) * 5
+                        && (w.bottom - w.y) * 4 >= (brand.bottom - brand.y) * 5
+                });
+            let brand_only = words.len() == 2
+                || words.len() == 3
+                    && words[2].text.chars().all(char::is_lowercase)
+                    && words[2].person.unwrap_or_default() < 0.2
+                    && !surname(&key(&words[2].text));
+            if (chrome(icon) || title_below) && brand_only && !given(&key(&brand.text)) {
+                continue;
+            }
+        }
+        // A large dashboard heading between window controls and a live
+        // status strip is not a byline. Preserve familiar personal forms.
+        if let [first, last] = words.as_slice() {
+            let h = first.bottom - first.y;
+            if first.y < height / 4
+                && first.x < width / 4
+                && !given(&key(&first.text))
+                && !surname(&key(&last.text))
+                && lines
+                    .iter()
+                    .filter_map(|r| r.first())
+                    .any(|w| w.bottom < first.y && chrome(w))
+                && lines.iter().filter_map(|r| r.first()).any(|w| {
+                    w.x.abs_diff(first.x) < h
+                        && w.y >= first.bottom
+                        && w.y - first.bottom <= 3 * h
+                        && h * 2 > 3 * (w.bottom - w.y)
+                        && matches!(
+                            key(&w.text).as_str(),
+                            "live" | "offline" | "online" | "connected"
+                        )
+                })
+            {
+                continue;
+            }
+        }
+        if matches!(super::context::heading(words), super::Field::Reference)
+            && lines.iter().any(|row| {
+                row.first().is_some_and(|a| {
+                    a.x.abs_diff(words[0].x) < 12
+                        && a.bottom <= words[0].y
+                        && words[0].y - a.bottom <= (a.bottom - a.y) * 2
+                        && a.text.bytes().filter(u8::is_ascii_digit).count() >= 6
+                })
+            })
+        {
+            continue;
+        }
+        let person_field = matches!(
+            fields_context.caption(words),
+            Some((super::Field::Person, _))
+        );
+        if complete_name(words, person_field) {
+            known.insert(phrase(words));
+            out.push(mask(words, "high", width, height));
+            continue;
+        }
         let mut i = 0;
         while i < words.len() {
             let first = &words[i];
@@ -640,7 +933,18 @@ pub(super) fn detect(
                 && words.get(i + 1).is_some_and(|w| {
                     plausible(w) && adjacent(first, w) && w.person.unwrap_or_default() >= 0.9
                 });
-            if (!plausible(first) && !lost_capital) || implausible_box(first, words) {
+            // A dotted initial can begin an explicitly labelled name.
+            // Require a following name word rather than an isolated icon.
+            let initialled = i > 0
+                && initials(&first.text)
+                && label(&key(&words[i - 1].text))
+                && words.get(i + 1).is_some_and(|next| {
+                    adjacent(first, next) && (plausible(next) || initials(&next.text))
+                });
+            let byline = initial_block(&words[i..]);
+            if (!plausible(first) && !lost_capital && !initialled && !byline)
+                || implausible_box(first, words)
+            {
                 i += 1;
                 continue;
             }
@@ -682,9 +986,35 @@ pub(super) fn detect(
                             && first.y >= field.bottom
                             && first.y - field.bottom <= h * 2
                     }));
-            let mut end = i + 1;
+            // Manifest format: uppercase family name, comma, given name.
+            // A comma still breaks ordinary lists or an inline label.
+            let inverted = first.text.ends_with(',')
+                && clean(&first.text).chars().all(char::is_uppercase)
+                && words.get(i + 1).is_some_and(|w| {
+                    plausible(w)
+                        && w.x >= first.right
+                        && w.x - first.right <= h
+                        && first.y.abs_diff(w.y) <= h / 2
+                        && (labelled || w.person.unwrap_or_default() >= 0.65)
+                });
+            let mut end = i + if inverted || byline { 2 } else { 1 };
+            let mut compound = false;
             while end < words.len() && end < i + 3 && adjacent(&words[end - 1], &words[end]) {
                 let w = &words[end];
+                if let Some(next) = family_end(words, end) {
+                    end = next;
+                    // A second capitalized family word may follow the particle.
+                    if words.get(end).is_some_and(|tail| {
+                        plausible(tail)
+                            && adjacent(&words[end - 1], tail)
+                            && tail.person.unwrap_or_default() >= 0.75
+                            && words[end - 1].person.unwrap_or_default() >= 0.75
+                    }) {
+                        end += 1;
+                    }
+                    compound = true;
+                    break;
+                }
                 let initial = initials(&w.text);
                 if (!plausible(w) && !initial) || implausible_box(w, words) {
                     break;
@@ -752,6 +1082,15 @@ pub(super) fn detect(
             let is_given = given(&key(&first.text));
             let pattern = multi
                 && (is_given
+                    || group.iter().any(|w| {
+                        let Some((left, right)) = w.text.split_once('-') else {
+                            return false;
+                        };
+                        left.starts_with(char::is_uppercase)
+                            && right.starts_with(char::is_uppercase)
+                            && w.conf >= 75.
+                            && score >= 0.2
+                    })
                     || group
                         .iter()
                         .any(|w| surname(&key(&w.text)) || given(&key(&w.text))));
@@ -808,11 +1147,46 @@ pub(super) fn detect(
                                     && local.split(['.', '_', '-']).any(|s| s == part)
                             }))
                 });
-            let tier = if labelled || (multi && score >= 0.88) {
+            // In an app header even a single brand can score highly as a
+            // person. A clock aligned with the title adds contrary evidence.
+            if !multi && !labelled && !is_given && !surname(&key(&first.text)) && i == 0 {
+                let clock = lines.iter().flatten().any(|w| {
+                    w.x >= first.right
+                        && w.x - first.right < 8 * h
+                        && first.y.abs_diff(w.y) <= h / 2
+                        && w.text.split_once(':').is_some_and(|(a, b)| {
+                            (1..=2).contains(&a.len())
+                                && b.len() == 2
+                                && a.bytes().chain(b.bytes()).all(|x| x.is_ascii_digit())
+                        })
+                });
+                if clock {
+                    i = end;
+                    continue;
+                }
+            }
+            // A short title followed by several numeric attributes may be
+            // a venue or category. Keep it reviewable without seeding repeats.
+            let metadata = !multi
+                && !labelled
+                && !is_given
+                && i == 0
+                && words
+                    .get(1)
+                    .is_some_and(|w| matches!(w.text.as_str(), "-" | "·" | "•" | "—"))
+                && words
+                    .iter()
+                    .skip(2)
+                    .filter(|w| w.text.chars().any(char::is_numeric))
+                    .count()
+                    >= 2;
+            let tier = if metadata {
+                "low"
+            } else if labelled || (multi && score >= 0.88) {
                 "high"
             } else if roster || pattern || score >= 0.75 || (multi && score >= 0.4) {
                 "medium"
-            } else if (multi && first.person.is_none()) || score >= 0.2 || is_given {
+            } else if compound || (multi && first.person.is_none()) || score >= 0.2 || is_given {
                 "low"
             } else {
                 i += 1;
@@ -830,7 +1204,7 @@ pub(super) fn detect(
     if !known.is_empty() {
         for line in lines {
             for i in 0..line.len() {
-                for n in (1..=3.min(line.len() - i)).rev() {
+                for n in (1..=5.min(line.len() - i)).rev() {
                     let group = &line[i..i + n];
                     if group.windows(2).all(|p| adjacent(&p[0], &p[1]))
                         && known.contains(&phrase(group))
@@ -858,7 +1232,15 @@ pub(super) fn detect(
             .iter_mut()
             .find(|p| p.x.abs_diff(d.x) <= 5 && p.y.abs_diff(d.y) <= 4)
         {
-            if prev.tier == "low" && d.tier != "low" {
+            // Two OCR passes may agree on the start but only one captures
+            // the suffix. Prefer the complete high-confidence reading.
+            if (prev.tier == "low" && d.tier != "low")
+                || (d.tier == "high"
+                    && d.right > prev.right + 5
+                    && d.value.split_whitespace().count() > prev.value.split_whitespace().count()
+                    && d.value.chars().next().map(|c| c.is_uppercase())
+                        == prev.value.chars().next().map(|c| c.is_uppercase()))
+            {
                 *prev = d
             }
         } else {
@@ -872,6 +1254,36 @@ pub(super) fn detect(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn international_screenshot_fields_are_single_masks() {
+        for input in [
+            "L. G. van der Wal",
+            "MIRZA, Aida",
+            "Марія фон Штайн",
+            "Laura del Sol Ramos",
+        ] {
+            let words: Vec<_> = input
+                .split_whitespace()
+                .enumerate()
+                .map(|(i, s)| Word {
+                    x: 40 * i as u32,
+                    y: 10,
+                    right: 40 * i as u32 + 35,
+                    bottom: 28,
+                    text: s.into(),
+                    conf: 95.,
+                    column: None,
+                    person: Some(0.95),
+                })
+                .collect();
+            let lines = [words];
+            let ctx = super::super::context::Context::new(&lines);
+            let found = detect(&lines, 600, 60, &ctx);
+            assert_eq!(found.len(), 1);
+            assert_eq!(found[0].value, input);
+        }
+    }
 
     #[test]
     fn spelling_distance_counts_characters() {

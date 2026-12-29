@@ -263,6 +263,53 @@ class OcrTests(unittest.TestCase):
                 retry_document_rows(lines, gray, page, None)
         page.SetPageSegMode.assert_called_with(tess.PSM.AUTO)
 
+    def test_clipped_glyph_ignores_separate_neighbours(self):
+        from ocr import ink_extensions
+        gray = np.full((70, 110), 255, np.uint8)
+        row = [dict(x=20, y=20, right=68, bottom=40)]
+        gray[22:45, 56:60] = 10
+        gray[20:40, 71:74] = 10
+        for image in (gray, 255-gray):
+            self.assertEqual(ink_extensions([row], image),
+                             [[20, 20, 68, 40, 20, 20, 68, 45]])
+        gray[40:, :] = 255
+        self.assertEqual(ink_extensions([row], gray), [])
+
+    def test_clipped_email_descenders_at_multiple_sizes(self):
+        from ocr import ink_extensions
+        for size in (24, 32, 40, 48):
+            for bg in (0, 255):
+                with self.subTest(size=size, background=bg):
+                    img = Image.new("L", (620, 150), bg)
+                    draw = ImageDraw.Draw(img)
+                    font = ImageFont.truetype("arial.ttf", size)
+                    draw.text((30, 20), "gaby@example.org", font=font, fill=255-bg)
+                    y, x = np.where(abs(np.array(img, dtype=int)-bg) > 45)
+                    l, t, r, b = map(int, (x.min(), y.min(), x.max()+1, y.max()+1))
+                    draw.text((r+6, 20), "OK", font=font, fill=255-bg)
+                    # Simulate an OCR word ending above the tails of g, p and y.
+                    clipped = b - max(4, size//6)
+                    row = [dict(x=l, y=t, right=r, bottom=clipped)]
+                    self.assertGreater(np.count_nonzero(y >= clipped+3), 0)
+                    self.assertEqual(ink_extensions([row], np.array(img)),
+                                     [[l, t, r, clipped, l, t, r, b]])
+
+    def test_sparse_retry_skips_existing_words_and_restores_page_mode(self):
+        from unittest.mock import Mock
+        from ocr import retry_sparse_page, tess
+        reader = Mock()
+        regions = [(x, y, 50, 15) for x in (10, 110) for y in (5, 30)]
+        rows = [[dict(x=10, y=5, right=60, bottom=20)]]
+        gray = np.full((80, 180), 255, np.uint8)
+        with patch("ocr.text_regions", return_value=regions), patch("ocr.read_lines", return_value=[]) as read:
+            retry_sparse_page(rows, gray, reader)
+            self.assertEqual(read.call_count, 3)
+            reader.SetPageSegMode.assert_called_with(tess.PSM.AUTO)
+            read.side_effect = RuntimeError
+            with self.assertRaises(RuntimeError):
+                retry_sparse_page(rows, gray, reader)
+            reader.SetPageSegMode.assert_called_with(tess.PSM.AUTO)
+
     def test_empty(self):
         black = np.zeros((100, 100, 3), np.uint8)
         gray, ready = preprocess(black)

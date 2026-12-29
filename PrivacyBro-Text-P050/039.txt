@@ -1,0 +1,3 @@
+display_name,location
+Ірина Хміль,Rose Garden
+Jules Martin,Скляна Вежа

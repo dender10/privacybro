@@ -167,7 +167,11 @@ export function attachTextEditor(toast: (key: Key) => void) {
     element('textHint').textContent = !valid ? t.textLimit : editing ? (edited ? t.textEdited : t.textDraft)
       : reviewing ? (adjusting ? t.textAdjust : t.textSelect) : t.textResult
     const selected = items.some(m=>m.enabled)
-    element('textNotice').textContent = editing ? t.textLocal : reviewing ? t.textWarning : selected ? t.textCheck : t.textNone
+    const unchecked = items.some(item=>item.tier === 'low' && !item.enabled)
+    element('textNotice').textContent = editing ? t.textLocal
+      : !reviewing && !selected ? t.textNone
+      : unchecked ? t.textUnchecked
+      : reviewing ? t.textWarning : t.textCheck
     for (const [id,active] of [['textEdit',editing],['textReview',reviewing],['textPreview',step==='preview']] as const) {
       button(id).setAttribute('aria-pressed',String(active))
       button(id).disabled = busy || (id !== 'textEdit' && (!scanned || scanning)) || !!adjusting

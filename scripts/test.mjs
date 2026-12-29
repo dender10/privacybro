@@ -53,11 +53,17 @@ try {
   page.on('pageerror', () => pageErrors++)
   page.on('dialog', d => d.accept())
   await page.goto('https://privacybro.test/index.html')
-  if (process.argv[2] === '--exports') {
+  if (process.argv[2] === '--p045-exports') {
+    const {checkProbes} = await import('./check_p045.mjs')
+    await checkProbes(process.argv.slice(3), page)
+  } else if (process.argv[2] === '--p046-exports') {
+    const {checkScenes} = await import('./check_exports.mjs')
+    await checkScenes(page)
+  } else if (process.argv[2] === '--exports') {
     const {checkExports} = await import('./check_exports.mjs')
     await checkExports(page, process.argv[3])
   } else if (process.argv[2] === '--text-exports') {
-    const {checkTextOutputs} = await import((process.argv.includes('--p041') || process.argv.includes('--p043')) ? './check_p041.mjs' : './check_text_benchmark.mjs')
+    const {checkTextOutputs} = await import(['--p041','--p043','--p044','--p050'].some(flag=>process.argv.includes(flag)) ? './check_p041.mjs' : './check_text_benchmark.mjs')
     await checkTextOutputs(page)
   } else {
     await checkEditor(page)

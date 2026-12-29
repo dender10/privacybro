@@ -5,16 +5,22 @@ import assert from 'node:assert/strict'
 import {validSpan, selections, redact} from '../ui/text.ts'
 import {checkPreviews} from './check_text_previews.mjs'
 
-const fresh=process.argv.includes('--p043')
-const dir=fresh?'PrivacyBro-Text-P043/':'PrivacyBro-Text-P041/'
+const suites={
+  P050:{hash:'b277553069bf4b949df00cc10c4fdd66ec54c417f8d6a769e3030005599f7d0c',bounds:[0,40,80,100,120]},
+  P041:{hash:'96b27b471f5ccd9717093305a2a4e9b64a18f1497e24af409950c4051763a31b',bounds:[0,20,41,61,80,100,120]},
+  P043:{hash:'f472a44de02eb3ee5f54bb33ee8ef9d4b626b24eff48facb374bd0e18ca437ae',bounds:[0,25,50,70,80,100,120]},
+  P044:{hash:'e8c9ff7f2b2fdc1466cc49e85c86a92926889277945f3768881b9f546dd44731',bounds:[0,40,80,100,120]}
+}
+const suite=Object.keys(suites).find(id=>process.argv.includes('--'+id.toLowerCase())) ?? 'P041'
+const dir='PrivacyBro-Text-'+suite+'/'
 const read=file=>fs.readFileSync(dir+file,'utf8')
 const hash=file=>createHash('sha256').update(read(file)).digest('hex')
-assert.equal(hash('Frozen.json'),fresh?'f472a44de02eb3ee5f54bb33ee8ef9d4b626b24eff48facb374bd0e18ca437ae':'96b27b471f5ccd9717093305a2a4e9b64a18f1497e24af409950c4051763a31b')
+assert.equal(hash('Frozen.json'),suites[suite].hash)
 for(const [file,digest] of Object.entries(JSON.parse(read('Frozen.json'))))
   assert.equal(hash(file),digest,file)
 const key=JSON.parse(read('targets.json'))
 assert.equal(key.length,120)
-const scans=execFileSync('.checks/p039/scan.exe',[fresh?'--p043':'--p041'],{encoding:'utf8'})
+const scans=execFileSync('.checks/p039/scan.exe',['--'+suite.toLowerCase()],{encoding:'utf8'})
   .trim().split(/\r?\n/).map(line=>JSON.parse(line))
 assert.equal(scans.length,key.length)
 
@@ -85,11 +91,13 @@ const categoryTable=table(['Type','Targets','Default exact','All exact','Default
     count(a,'partial'),count(a,'visible'),modes.map(m=>rows.flatMap(r=>r[m].extras)
       .filter(h=>h.kind===kind).length).join(' / ')]
 }))
-const sections=['Correspondence','Identity and tax','Payments','Structured records','Longer threads','Negative controls']
-const bounds=fresh?[0,25,50,70,80,100,120]:[0,20,41,61,80,100,120]
+const sections=suite==='P044' || suite==='P050'
+  ? ['Unfamiliar names','Contact and document numbers','Payments','Negative controls']
+  : ['Correspondence','Identity and tax','Payments','Structured records','Longer threads','Negative controls']
+const {bounds}=suites[suite]
 const groups=table(['Set','Documents','Targets','Default exact','All exact','Default exposures','Extra default / all'],
   [...sections,'EN','UK','MIX'].map((name,i)=>{
-    const group=i>=6?rows.filter(r=>r.lang===name):rows.slice(bounds[i],bounds[i+1])
+    const group=i>=sections.length?rows.filter(r=>r.lang===name):rows.slice(bounds[i],bounds[i+1])
     const sum=(f,m='default')=>group.reduce((s,r)=>s+r[m][f],0)
     return [name,group.length,sum('n'),sum('exact'),sum('exact','all'),sum('visible')+sum('partial'),
       sum('extra')+' / '+sum('extra','all')]
@@ -111,7 +119,7 @@ const details=rows.flatMap((r,i)=>{
   for(const h of r.all.extras) notes.push('extra '+span(h)+' ('+h.tier+')')
   return notes.length?['- ['+r.file+']('+r.file+') · '+notes.join(' · ')]:[]
 }).join('\n')
-const report=[fresh?'# P043 · Unseen text benchmark':'# P041 · Unseen text benchmark',
+const report=['# '+suite+' · Unseen text benchmark',
   '120 fictional documents scored with frozen UTF-16 labels. Each occurrence counts separately. Default uses high and medium confidence. All adds the unchecked low-confidence suggestions.',
   summary,
   'Exact requires the correct category and both boundaries. Precision divides exact matches by predictions. Fully hidden includes complete coverage with a different category or different boundaries. Partial and visible distinguish some exposure from full exposure. Extra predictions do not overlap any sensitive target. Controls clear counts labelled items untouched by any selected prediction. Perfect means every prediction matches the answer key exactly.',

@@ -1,0 +1,1 @@
+Roll back the kiosk at Pearl Arcade to build 2026.12.18.04. The bad release wrote zeros over the map tiles after byte 4294967296. Expected file size is 6442450944 bytes, even on the smaller display.

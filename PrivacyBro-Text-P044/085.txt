@@ -1,0 +1,5 @@
+photo transcription, right edge torn
+MERCHANT 4000 0000 0922 2045
+CARD     4000 0000 0922 1831
+AUTH     613901
+I can bring in the paper copy if the till still disagrees.

@@ -1,0 +1,1 @@
+The inventory import stripped the hyphens out of the ISBN. Search the returns shelf for 9780306406157 and look inside the back cover for the stock stamp AB728514. The shop at Winter Hill sent the whole carton back unopened.

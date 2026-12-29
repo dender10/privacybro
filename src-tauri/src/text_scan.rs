@@ -41,7 +41,10 @@ impl TextScanner {
         let mut matches = detect(text);
         if matches.iter().any(|m| m.kind == "name" && m.tier == "low") {
             match infer() {
-                Ok(ranges) => confirm(&mut matches, ranges),
+                Ok(ranges) => {
+                    confirm(&mut matches, ranges);
+                    crate::rules::text::review_names(text, &mut matches);
+                }
                 Err(_) => return (matches, true),
             }
         }
@@ -86,6 +89,45 @@ mod tests {
             HashSet::from([(3, 15), (16, 25), (26, 31), (32, 41), (99, 101)]),
         );
         assert_eq!(hits.map(|h| h.tier), ["medium", "low", "high", "low"]);
+    }
+
+    #[test]
+    fn captions_wait_for_confirmation_and_leave_utf16_positions_intact() {
+        let text = "🎧 Choose “Velvet Lantern” from the menu.\r\nMira Finch";
+        let scanner = TextScanner::default();
+        let rules = detect(text);
+        let caption = rules
+            .iter()
+            .find(|m| m.kind == "name" && m.start < 20)
+            .unwrap();
+        assert_eq!(caption.tier, "low");
+        let range = (caption.start, caption.end);
+        let (filtered, failed) = scanner.scan_with(text, || Ok(HashSet::new()));
+        assert!(!failed);
+        assert_eq!(filtered.len(), 1);
+        assert_eq!(
+            filtered[0].start,
+            text.find("Mira")
+                .map(|i| text[..i].encode_utf16().count())
+                .unwrap()
+        );
+        let (confirmed, _) = scanner.scan_with(text, || Ok(HashSet::from([range])));
+        assert!(confirmed
+            .iter()
+            .any(|m| (m.start, m.end) == range && m.tier == "medium"));
+        let (fallback, failed) = scanner.scan_with(text, || Err("worker"));
+        assert!(failed);
+        assert_eq!(fallback.len(), rules.len());
+    }
+
+    #[test]
+    fn keep_unfamiliar_name_beside_contact_even_without_confirmation() {
+        let scanner = TextScanner::default();
+        let (hits, failed) = scanner.scan_with("Mira Finch 3125550155", || Ok(HashSet::new()));
+        assert!(!failed);
+        assert!(hits
+            .iter()
+            .any(|h| h.kind == "name" && h.start == 0 && h.end == 10));
     }
 
     #[test]

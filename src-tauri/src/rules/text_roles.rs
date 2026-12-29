@@ -18,9 +18,18 @@ pub(super) fn role(prefix: &str) -> Field {
         .rsplit([',', ';', '|', '\t', '\n', '{', '}', '"', '.', '!', '?'])
         .next()
         .unwrap_or("");
-    let parts = tokens(clause);
+    // A short parenthesis may qualify a field without changing the subject.
+    // Keep numbers and field boundaries intact to avoid crossing into a new field.
+    let subject = clause.rsplit_once('(').and_then(|(before, tail)| {
+        let (note, after) = tail.split_once(')')?;
+        (note.chars().all(|c| c.is_alphabetic() || c.is_whitespace())
+            && note.split_whitespace().count() <= 10
+            && matches!(after.trim(), "is" | "was" | "number"))
+        .then_some(before)
+    });
+    let parts = tokens(subject.unwrap_or(clause));
     let mut hint = Unknown;
-    for (i, w) in parts.iter().rev().take(6).enumerate() {
+    for (i, w) in parts.iter().rev().take(8).enumerate() {
         let word = w.as_str();
         if word.chars().any(|c| c.is_ascii_digit()) {
             break;
@@ -30,6 +39,16 @@ pub(super) fn role(prefix: &str) -> Field {
                 Passport
             }
             "tin" | "tax" | "taxpayer" | "taxid" | "іпн" | "рнокпп" | "податковий" | "податків" => {
+                Tax
+            }
+            // "taxpayer identification number" is a tax identifier.
+            "identification"
+                if parts
+                    .iter()
+                    .rev()
+                    .nth(i + 1)
+                    .is_some_and(|v| matches!(v.as_str(), "taxpayer" | "tax")) =>
+            {
                 Tax
             }
             "identity" | "national" | "personal" | "identification"

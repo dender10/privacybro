@@ -4,6 +4,8 @@ mod rules;
 mod text_scan;
 fn main() {
     let (suite, count, width) = match std::env::args().nth(1).as_deref() {
+        Some("--p050") => ("P050", 120, 3),
+        Some("--p044") => ("P044", 120, 3),
         Some("--p043") => ("P043", 120, 3),
         Some("--p041") => ("P041", 120, 3),
         Some("--p040") => ("P040", 30, 2),

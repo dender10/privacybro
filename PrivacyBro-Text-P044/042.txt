@@ -1,0 +1,4 @@
+Two columns got swapped on the way into the coach app. Please import this row as tab-separated text.
+Seat	Passport no.	Bag seal	Passenger
+14D	LT604291	LT604219	Lê Thị Quỳnh
+The seal goes on the hold luggage.

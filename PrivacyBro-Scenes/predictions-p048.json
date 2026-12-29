@@ -1,0 +1,597 @@
+{
+  "01.png": [
+    {
+      "bottom": 407,
+      "kind": "name",
+      "right": 531,
+      "tier": "high",
+      "x": 331,
+      "y": 369
+    },
+    {
+      "bottom": 487,
+      "kind": "passport",
+      "right": 436,
+      "tier": "high",
+      "x": 331,
+      "y": 466
+    }
+  ],
+  "02.png": [
+    {
+      "bottom": 427,
+      "kind": "name",
+      "right": 505,
+      "tier": "medium",
+      "x": 279,
+      "y": 404
+    },
+    {
+      "bottom": 533,
+      "kind": "phone",
+      "right": 507,
+      "tier": "high",
+      "x": 359,
+      "y": 509
+    },
+    {
+      "bottom": 639,
+      "kind": "phone",
+      "right": 426,
+      "tier": "low",
+      "x": 278,
+      "y": 617
+    }
+  ],
+  "03.png": [
+    {
+      "bottom": 485,
+      "kind": "phone",
+      "right": 542,
+      "tier": "high",
+      "x": 414,
+      "y": 465
+    },
+    {
+      "bottom": 486,
+      "kind": "name",
+      "right": 215,
+      "tier": "high",
+      "x": 98,
+      "y": 466
+    }
+  ],
+  "04.png": [
+    {
+      "bottom": 459,
+      "kind": "name",
+      "right": 856,
+      "tier": "high",
+      "x": 658,
+      "y": 423
+    },
+    {
+      "bottom": 525,
+      "kind": "passport",
+      "right": 856,
+      "tier": "high",
+      "x": 743,
+      "y": 504
+    }
+  ],
+  "05.png": [
+    {
+      "bottom": 454,
+      "kind": "name",
+      "right": 526,
+      "tier": "high",
+      "x": 297,
+      "y": 422
+    },
+    {
+      "bottom": 540,
+      "kind": "email",
+      "right": 549,
+      "tier": "high",
+      "x": 296,
+      "y": 512
+    },
+    {
+      "bottom": 629,
+      "kind": "phone",
+      "right": 436,
+      "tier": "low",
+      "x": 296,
+      "y": 607
+    }
+  ],
+  "06.png": [
+    {
+      "bottom": 452,
+      "kind": "card",
+      "right": 666,
+      "tier": "high",
+      "x": 453,
+      "y": 434
+    },
+    {
+      "bottom": 622,
+      "kind": "name",
+      "right": 618,
+      "tier": "high",
+      "x": 503,
+      "y": 596
+    }
+  ],
+  "07.png": [
+    {
+      "bottom": 449,
+      "kind": "name",
+      "right": 632,
+      "tier": "high",
+      "x": 440,
+      "y": 419
+    },
+    {
+      "bottom": 626,
+      "kind": "phone",
+      "right": 582,
+      "tier": "high",
+      "x": 439,
+      "y": 604
+    }
+  ],
+  "08.png": [
+    {
+      "bottom": 450,
+      "kind": "name",
+      "right": 671,
+      "tier": "high",
+      "x": 488,
+      "y": 421
+    },
+    {
+      "bottom": 525,
+      "kind": "identity",
+      "right": 601,
+      "tier": "high",
+      "x": 487,
+      "y": 504
+    }
+  ],
+  "09.png": [
+    {
+      "bottom": 405,
+      "kind": "name",
+      "right": 577,
+      "tier": "high",
+      "x": 445,
+      "y": 382
+    },
+    {
+      "bottom": 485,
+      "kind": "email",
+      "right": 672,
+      "tier": "medium",
+      "x": 444,
+      "y": 453
+    }
+  ],
+  "10.png": [
+    {
+      "bottom": 364,
+      "kind": "name",
+      "right": 651,
+      "tier": "high",
+      "x": 507,
+      "y": 335
+    },
+    {
+      "bottom": 455,
+      "kind": "tax",
+      "right": 620,
+      "tier": "high",
+      "x": 506,
+      "y": 433
+    }
+  ],
+  "11.png": [
+    {
+      "bottom": 302,
+      "kind": "name",
+      "right": 389,
+      "tier": "low",
+      "x": 327,
+      "y": 282
+    },
+    {
+      "bottom": 402,
+      "kind": "name",
+      "right": 545,
+      "tier": "high",
+      "x": 329,
+      "y": 373
+    },
+    {
+      "bottom": 487,
+      "kind": "phone",
+      "right": 520,
+      "tier": "high",
+      "x": 328,
+      "y": 465
+    },
+    {
+      "bottom": 579,
+      "kind": "phone",
+      "right": 482,
+      "tier": "low",
+      "x": 328,
+      "y": 557
+    }
+  ],
+  "12.png": [
+    {
+      "bottom": 428,
+      "kind": "name",
+      "right": 483,
+      "tier": "high",
+      "x": 280,
+      "y": 401
+    },
+    {
+      "bottom": 537,
+      "kind": "email",
+      "right": 601,
+      "tier": "high",
+      "x": 360,
+      "y": 509
+    },
+    {
+      "bottom": 639,
+      "kind": "phone",
+      "right": 408,
+      "tier": "low",
+      "x": 278,
+      "y": 617
+    }
+  ],
+  "13.png": [
+    {
+      "bottom": 490,
+      "kind": "name",
+      "right": 246,
+      "tier": "high",
+      "x": 98,
+      "y": 466
+    },
+    {
+      "bottom": 484,
+      "kind": "passport",
+      "right": 508,
+      "tier": "high",
+      "x": 417,
+      "y": 466
+    }
+  ],
+  "14.png": [
+    {
+      "bottom": 452,
+      "kind": "name",
+      "right": 855,
+      "tier": "high",
+      "x": 706,
+      "y": 429
+    },
+    {
+      "bottom": 525,
+      "kind": "identity",
+      "right": 855,
+      "tier": "high",
+      "x": 726,
+      "y": 504
+    },
+    {
+      "bottom": 600,
+      "kind": "phone",
+      "right": 854,
+      "tier": "low",
+      "x": 725,
+      "y": 578
+    }
+  ],
+  "15.png": [
+    {
+      "bottom": 454,
+      "kind": "name",
+      "right": 560,
+      "tier": "high",
+      "x": 297,
+      "y": 422
+    },
+    {
+      "bottom": 539,
+      "kind": "tax",
+      "right": 440,
+      "tier": "high",
+      "x": 296,
+      "y": 513
+    }
+  ],
+  "16.png": [
+    {
+      "bottom": 452,
+      "kind": "card",
+      "right": 667,
+      "tier": "high",
+      "x": 454,
+      "y": 434
+    },
+    {
+      "bottom": 620,
+      "kind": "email",
+      "right": 684,
+      "tier": "high",
+      "x": 437,
+      "y": 596
+    }
+  ],
+  "17.png": [
+    {
+      "bottom": 450,
+      "kind": "name",
+      "right": 623,
+      "tier": "high",
+      "x": 440,
+      "y": 418
+    },
+    {
+      "bottom": 534,
+      "kind": "phone",
+      "right": 589,
+      "tier": "high",
+      "x": 439,
+      "y": 512
+    }
+  ],
+  "18.png": [
+    {
+      "bottom": 445,
+      "kind": "name",
+      "right": 715,
+      "tier": "high",
+      "x": 487,
+      "y": 422
+    },
+    {
+      "bottom": 525,
+      "kind": "tax",
+      "right": 605,
+      "tier": "high",
+      "x": 487,
+      "y": 503
+    }
+  ],
+  "19.png": [
+    {
+      "bottom": 410,
+      "kind": "name",
+      "right": 641,
+      "tier": "high",
+      "x": 443,
+      "y": 379
+    },
+    {
+      "bottom": 479,
+      "kind": "phone",
+      "right": 636,
+      "tier": "high",
+      "x": 444,
+      "y": 455
+    }
+  ],
+  "20.png": [
+    {
+      "bottom": 357,
+      "kind": "name",
+      "right": 682,
+      "tier": "high",
+      "x": 508,
+      "y": 337
+    },
+    {
+      "bottom": 454,
+      "kind": "iban",
+      "right": 791,
+      "tier": "high",
+      "x": 508,
+      "y": 435
+    }
+  ],
+  "21.png": [
+    {
+      "bottom": 408,
+      "kind": "name",
+      "right": 444,
+      "tier": "high",
+      "x": 330,
+      "y": 381
+    },
+    {
+      "bottom": 489,
+      "kind": "passport",
+      "right": 419,
+      "tier": "high",
+      "x": 330,
+      "y": 471
+    }
+  ],
+  "22.png": [
+    {
+      "bottom": 437,
+      "kind": "name",
+      "right": 447,
+      "tier": "high",
+      "x": 279,
+      "y": 414
+    },
+    {
+      "bottom": 535,
+      "kind": "phone",
+      "right": 476,
+      "tier": "medium",
+      "x": 358,
+      "y": 515
+    },
+    {
+      "bottom": 637,
+      "kind": "phone",
+      "right": 396,
+      "tier": "low",
+      "x": 278,
+      "y": 617
+    }
+  ],
+  "23.png": [
+    {
+      "bottom": 495,
+      "kind": "email",
+      "right": 610,
+      "tier": "high",
+      "x": 414,
+      "y": 465
+    },
+    {
+      "bottom": 489,
+      "kind": "phone",
+      "right": 860,
+      "tier": "low",
+      "x": 732,
+      "y": 469
+    },
+    {
+      "bottom": 490,
+      "kind": "name",
+      "right": 229,
+      "tier": "high",
+      "x": 99,
+      "y": 470
+    }
+  ],
+  "24.png": [
+    {
+      "bottom": 473,
+      "kind": "name",
+      "right": 856,
+      "tier": "high",
+      "x": 727,
+      "y": 426
+    },
+    {
+      "bottom": 527,
+      "kind": "identity",
+      "right": 855,
+      "tier": "high",
+      "x": 761,
+      "y": 509
+    },
+    {
+      "bottom": 597,
+      "kind": "phone",
+      "right": 856,
+      "tier": "low",
+      "x": 760,
+      "y": 578
+    }
+  ],
+  "25.png": [
+    {
+      "bottom": 456,
+      "kind": "name",
+      "right": 394,
+      "tier": "high",
+      "x": 296,
+      "y": 434
+    },
+    {
+      "bottom": 541,
+      "kind": "tax",
+      "right": 401,
+      "tier": "high",
+      "x": 295,
+      "y": 519
+    },
+    {
+      "bottom": 627,
+      "kind": "phone",
+      "right": 401,
+      "tier": "low",
+      "x": 295,
+      "y": 605
+    }
+  ],
+  "26.png": [
+    {
+      "bottom": 456,
+      "kind": "card",
+      "right": 656,
+      "tier": "low",
+      "x": 463,
+      "y": 440
+    }
+  ],
+  "27.png": [],
+  "28.png": [
+    {
+      "bottom": 447,
+      "kind": "phone",
+      "right": 609,
+      "tier": "low",
+      "x": 486,
+      "y": 427
+    },
+    {
+      "bottom": 529,
+      "kind": "phone",
+      "right": 594,
+      "tier": "low",
+      "x": 486,
+      "y": 509
+    },
+    {
+      "bottom": 609,
+      "kind": "phone",
+      "right": 606,
+      "tier": "low",
+      "x": 486,
+      "y": 589
+    }
+  ],
+  "29.png": [
+    {
+      "bottom": 551,
+      "kind": "phone",
+      "right": 571,
+      "tier": "low",
+      "x": 443,
+      "y": 531
+    }
+  ],
+  "30.png": [
+    {
+      "bottom": 357,
+      "kind": "phone",
+      "right": 644,
+      "tier": "low",
+      "x": 506,
+      "y": 337
+    },
+    {
+      "bottom": 455,
+      "kind": "phone",
+      "right": 626,
+      "tier": "low",
+      "x": 506,
+      "y": 435
+    }
+  ]
+}

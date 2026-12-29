@@ -1,0 +1,5 @@
+The cancellation page at Blue Heron Glassworks is showing the wrong footer. It should read:
+Phone bookings suspended
+Next kiln cycle · 09:30–11:45
+Event code · 212-555-0178
+Please leave the telephone link disabled until the desk reopens.

@@ -18,7 +18,7 @@ const suites = [
 
 // Run in Edge. Build the expected bitmap with row intervals independently
 // of Canvas fillRect, so off-by-one errors at mask edges are visible.
-async function comparePixels(masks) {
+export async function comparePixels(masks) {
   const read = async bytes => {
     const image = await createImageBitmap(new Blob([bytes]))
     const {width, height} = image
@@ -68,8 +68,7 @@ export async function checkExports(page, executable) {
   const env = {...process.env, RUST_MIN_STACK:'8388608'}
   env.PATH = dirname(dirname(harness)) + delimiter + process.env.PATH
   for (const [,,flag] of suites) if (flag) delete env[flag]
-  let pixels = 0, masked = 0, wrapped = 0, empty = 0
-  let reviewed = 0, reviewedPixels = 0
+  const totals = counters()
   const regressions = []
   // P036 sample_boxes removes recognized values before emitting each array.
   // Include order, kind, tier and both rectangles so equal totals cannot hide a swap.
@@ -97,46 +96,69 @@ export async function checkExports(page, executable) {
     })
     if (score.error) throw score.error
     if (score.status !== 0) regressions.push(name)
-    for (const [i,file] of files.entries()) {
-      const selected = scans[i].filter(m=>['high','medium'].includes(m.tier))
-      if (!selected.length) empty++
-      wrapped += selected.filter(m=>m.continuation).length
-      await page.evaluate(masks=>{
-        window.fixtureMasks = masks.map(m=>({...m,value:''}))
-        window.original = window.saved = window.copied = undefined
-      }, scans[i])
-      await page.setInputFiles('#file',{name:'fixture.png',mimeType:'image/png',
-        buffer:readFileSync(folder+'/'+file)})
-      await page.waitForFunction(()=>!!window.original)
-      await page.waitForSelector('#export:enabled')
-      const checked = await page.locator('#list input').evaluateAll(inputs=>inputs.map(i=>i.checked))
-      assert.deepEqual(checked,scans[i].map(m=>m.tier !== 'low'),name+'/'+file)
-      await page.click('#preview')
-      await page.click('#export')
-      await page.click('#copy')
-      await page.waitForFunction(()=>!!window.copied)
-      const result = await page.evaluate(comparePixels,selected)
-      pixels += result.pixels
-      masked += result.masked
-      if (scans[i].length > selected.length) {
-        await page.click('#all')
-        assert.equal(await page.locator('#list :checked').count(),scans[i].length)
-        await page.evaluate(()=>{ window.saved = window.copied = undefined })
-        await page.click('#export')
-        await page.click('#copy')
-        await page.waitForFunction(()=>!!window.copied)
-        const review = await page.evaluate(comparePixels,scans[i])
-        reviewed++
-        reviewedPixels += review.pixels
-      }
-      await page.click('#clear')
-    }
+    await checkImages(page,folder,files,scans,totals)
     console.log(name,count,'pixel checks passed')
   }
+  const {wrapped,empty,masked,pixels,reviewed,reviewedPixels} = totals
   assert(wrapped && empty && masked && pixels>masked)
   console.log({pixels,masked,wrapped,empty,reviewed,reviewedPixels})
   assert.deepEqual(Object.keys(baseline), [], 'P036 images missing from this run')
   assert.deepEqual(changed, [], 'Mask order, category, tier or region changed since P036')
   console.log('All P036 mask fingerprints and initial selections matched.')
   assert.deepEqual(regressions, [], 'Review the suites with failed answer-key checks')
+}
+
+function counters() {
+  return {pixels:0,masked:0,wrapped:0,empty:0,reviewed:0,reviewedPixels:0}
+}
+
+// The P046 scanner is verified separately. Replay its value-free masks
+// through the same editor and independent pixel checks as the older suites.
+export async function checkScenes(page) {
+  const folder = 'PrivacyBro-Scenes'
+  const predictions = JSON.parse(readFileSync(folder+'/predictions-after.json','utf8'))
+  const files = readdirSync(folder).filter(f=>f.endsWith('.png')).sort()
+  assert.equal(files.length,30)
+  assert.deepEqual(Object.keys(predictions),files)
+  const totals = counters()
+  await checkImages(page,folder,files,Object.values(predictions),totals)
+  assert(totals.reviewed && totals.masked && totals.empty && totals.pixels > totals.masked)
+  console.log('Scenes',files.length,'pixel checks passed',totals)
+}
+
+async function checkImages(page,folder,files,scans,totals) {
+  for (const [i,file] of files.entries()) {
+    const selected = scans[i].filter(m=>['high','medium'].includes(m.tier))
+    if (!selected.length) totals.empty++
+    totals.wrapped += selected.filter(m=>m.continuation).length
+    await page.evaluate(masks=>{
+      window.fixtureMasks = masks.map(m=>({...m,value:''}))
+      window.original = window.saved = window.copied = undefined
+    }, scans[i])
+    await page.setInputFiles('#file',{name:'fixture.png',mimeType:'image/png',
+      buffer:readFileSync(folder+'/'+file)})
+    await page.waitForFunction(()=>!!window.original)
+    await page.waitForSelector('#export:enabled')
+    const checked = await page.locator('#list input').evaluateAll(inputs=>inputs.map(i=>i.checked))
+    assert.deepEqual(checked,scans[i].map(m=>m.tier !== 'low'),folder+'/'+file)
+    await page.click('#preview')
+    await page.click('#export')
+    await page.click('#copy')
+    await page.waitForFunction(()=>!!window.copied)
+    const result = await page.evaluate(comparePixels,selected)
+    totals.pixels += result.pixels
+    totals.masked += result.masked
+    if (scans[i].length > selected.length) {
+      await page.click('#all')
+      assert.equal(await page.locator('#list :checked').count(),scans[i].length)
+      await page.evaluate(()=>{ window.saved = window.copied = undefined })
+      await page.click('#export')
+      await page.click('#copy')
+      await page.waitForFunction(()=>!!window.copied)
+      const review = await page.evaluate(comparePixels,scans[i])
+      totals.reviewed++
+      totals.reviewedPixels += review.pixels
+    }
+    await page.click('#clear')
+  }
 }

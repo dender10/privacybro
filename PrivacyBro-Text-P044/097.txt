@@ -1,0 +1,3 @@
+Звіряю виписку, сума в євро правильна. Why did the machine print the full number?
+PAN: 4000000009238272    TRACE: 4000000009238488
+Квитанцію можна надіслати на fx-receipts@example.net.

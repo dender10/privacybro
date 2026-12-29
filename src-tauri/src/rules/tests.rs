@@ -730,3 +730,209 @@ fn no_phone_inside_email_or_short_dates() {
     assert_eq!(scan("1234567890@example.org").len(), 1);
     assert!(scan("2027-04-12 meeting at 10:00").is_empty());
 }
+
+#[test]
+fn screenshot_confidence_is_local_to_each_occurrence() {
+    for (label, personal, value, kind) in [
+        ("Print job", "Phone", "415-555-0128", "phone"),
+        ("Merchant", "Card", "4242 4242 4242 4242", "card"),
+        ("Номер партії", "Телефон", "067 555 01 73", "phone"),
+    ] {
+        let input = format!("{label}: {value}; {personal}: {value}");
+        let masks = scan(&input);
+        let matched: Vec<_> = masks.iter().filter(|m| m.kind == kind).collect();
+        assert_eq!(matched.len(), 2);
+        assert_eq!(matched[0].tier, "low");
+        assert_ne!(matched[1].tier, "low");
+        assert!(matched[0].right <= matched[1].x);
+    }
+    assert_ne!(
+        scan("Shift leader · 412-555-0117")
+            .iter()
+            .find(|m| m.kind == "phone")
+            .unwrap()
+            .tier,
+        "low"
+    );
+}
+
+#[test]
+fn screenshot_name_particles_require_a_contiguous_surname() {
+    for value in [
+        "Ida van der Veen",
+        "Asha bint Jabril Al-Sayed",
+        "R. J. da Costa",
+    ] {
+        let masks = scan(&format!("Name: {value}"));
+        assert!(masks
+            .iter()
+            .any(|d| d.kind == "name" && d.value == value && d.tier != "low"));
+    }
+    let mut row = words("Name: Ida van der Veen", 95.);
+    row[4].x += 180;
+    row[4].right += 180;
+    assert!(detect(&[row], 800, 21)
+        .iter()
+        .all(|d| d.right < 200 || d.x > 200));
+}
+
+#[test]
+fn screenshot_document_roles_preserve_private_display() {
+    for (line, kind) in [
+        ("Taxpayer identification number 3481 2093 15", "tax"),
+        ("National ID (as printed) is 002345678", "identity"),
+        ("123456789 — номер ID-картки", "identity"),
+    ] {
+        let masks = scan(line);
+        let found = masks.iter().find(|d| d.kind == kind).unwrap();
+        assert!(found.value.starts_with("•••• "));
+        assert_ne!(found.tier, "low");
+    }
+}
+
+fn positioned(text: &str, dx: u32, dy: u32) -> Vec<Word> {
+    let mut row = words(text, 94.);
+    for word in &mut row {
+        word.x += dx;
+        word.right += dx;
+        word.y += dy;
+        word.bottom += dy;
+    }
+    row
+}
+
+#[test]
+fn centered_caption_follows_grouped_value_but_stops_at_intervening_row() {
+    let value = positioned("202 555 01 87", 12, 52);
+    let mut rows = vec![positioned("Ticket reference", 52, 0), value.clone()];
+    assert_eq!(
+        context::Context::new(&rows).above_value(&value),
+        Field::Reference
+    );
+    rows.push(positioned("Status", 80, 25));
+    assert_eq!(
+        context::Context::new(&rows).above_value(&value),
+        Field::Unknown
+    );
+}
+
+#[test]
+fn offset_side_label_cannot_jump_over_a_cell() {
+    let value = positioned("3481209315", 200, 11);
+    let mut rows = vec![positioned("Tax ID", 0, 0), value.clone()];
+    assert_eq!(
+        context::Context::new(&rows).field(&[], "", &value[0]),
+        Field::Tax
+    );
+    assert!(detect(&rows, 300, 80)
+        .iter()
+        .any(|d| d.kind == "tax" && d.tier != "low"));
+    rows.push(positioned("Other", 110, 5));
+    assert_eq!(
+        context::Context::new(&rows).field(&[], "", &value[0]),
+        Field::Unknown
+    );
+}
+
+#[test]
+fn ink_padding_tracks_type_size_without_following_neighbours() {
+    let mut masks = scan("Phone: 2025550187");
+    assert_eq!(masks.len(), 1);
+    let mask = &mut masks[0];
+    mask.x = 35;
+    mask.y = 10;
+    mask.right = 80;
+    mask.bottom = 57;
+    mask.continuation = Some(Continuation {
+        x: 35,
+        y: 60,
+        right: 80,
+        bottom: 85,
+    });
+    cover_ink(
+        &mut masks,
+        &[
+            [40, 15, 75, 51, 40, 8, 84, 51],
+            [40, 62, 75, 81, 34, 62, 75, 89],
+            [81, 15, 110, 51, 80, 15, 115, 51],
+        ],
+        120,
+        89,
+    );
+    let d = &masks[0];
+    assert_eq!((d.x, d.y, d.right, d.bottom), (35, 5, 87, 57));
+    let part = d.continuation.as_ref().unwrap();
+    assert_eq!((part.x, part.y, part.right, part.bottom), (33, 60, 80, 89));
+}
+
+#[test]
+fn small_vertical_overlap_cannot_bridge_separate_panels() {
+    let label = positioned("Tax ID", 0, 0);
+    let distant = positioned("20255501X7", 620, 12);
+    let rows = [
+        label,
+        distant.clone(),
+        positioned("Phone: 2025550187", 580, 120),
+    ];
+    assert_eq!(
+        context::Context::new(&rows).field(&[], "", &distant[0]),
+        Field::Unknown
+    );
+    assert!(detect(&rows, 800, 200)
+        .iter()
+        .any(|m| m.kind == "phone" && m.tier == "low" && m.x > 600));
+}
+
+#[test]
+fn captions_resolve_reversed_fields_without_crossing_other_values() {
+    let rows = [
+        positioned("007654321", 50, 0),
+        positioned("National ID", 50, 34),
+        positioned("9988776655", 200, 0),
+        positioned("Server count", 200, 34),
+        positioned("4155550198", 10, 110),
+        positioned("Sensor offset", 390, 110),
+        positioned("Phone", 10, 200),
+        positioned("4155550198", 10, 235),
+    ];
+    let masks = detect(&rows, 700, 300);
+    assert_eq!(
+        masks.iter().map(|d| d.kind).collect::<Vec<_>>(),
+        ["identity", "phone"]
+    );
+    assert!(masks[1].y > 200);
+    let blocked = [
+        positioned("Sensor count", 0, 0),
+        positioned("Other", 0, 25),
+        positioned("4155550165", 0, 50),
+    ];
+    assert!(detect(&blocked, 500, 100).iter().any(|m| m.kind == "phone"));
+}
+
+#[test]
+fn international_fields_keep_the_whole_name_and_stop_at_gutters() {
+    for name in [
+        "DUMITRU, Lia Ana",
+        "Áine Óg",
+        "Nadir Ali оглу",
+        "María dos Reis",
+    ] {
+        let rows = [positioned("display_name", 0, 0), positioned(name, 0, 34)];
+        assert!(detect(&rows, 600, 90)
+            .iter()
+            .any(|d| d.kind == "name" && d.value == name && d.tier != "low"));
+    }
+    let mut row = positioned("Yumi Sat0", 0, 34);
+    for w in &mut row {
+        w.person = Some(0.98);
+    }
+    let rows = [positioned("profile.full_name", 0, 0), row.clone()];
+    assert!(detect(&rows, 600, 90)
+        .iter()
+        .any(|d| d.kind == "name" && d.right > 75));
+    row[1].x += 200;
+    row[1].right += 200;
+    assert!(detect(&[row], 600, 90)
+        .iter()
+        .all(|d| d.x > 200 || d.right < 200));
+}

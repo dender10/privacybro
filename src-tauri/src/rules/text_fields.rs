@@ -4,6 +4,19 @@ use super::{context, text_roles, Field};
 use std::ops::Range;
 
 pub(super) fn classify(prefix: &str) -> Field {
+    // "national identity card, number …" and "under tax ID, put …".
+    // Only cross the comma for a short connector without a competing field.
+    if let Some((left, right)) = prefix.rsplit_once(',') {
+        let link = right
+            .trim_matches(|c: char| !c.is_alphabetic())
+            .to_lowercase();
+        if matches!(link.as_str(), "number" | "no" | "put" | "enter" | "номер") {
+            let role = text_roles::role(left);
+            if matches!(role, Field::Tax | Field::Passport | Field::Identity) {
+                return role;
+            }
+        }
+    }
     let label = prefix.trim_end_matches(|c: char| !c.is_alphanumeric());
     let label = label
         .rsplit(['"', '{', ',', ';', '|'])
@@ -44,7 +57,19 @@ pub(super) fn classify(prefix: &str) -> Field {
     if lower.ends_with("паспорт громадянина україни") {
         return Field::Passport;
     }
+    if lower.ends_with("national identity number") || lower.ends_with("personal identity number") {
+        return Field::Identity;
+    }
     match (prev, last) {
+        (_, "voice" | "cellphone" | "landline" | "мобільний" | "мобільна")
+        | ("номер", "майстра" | "майстрині" | "водія" | "кур’єра" | "кур'єра" | "менеджера") => {
+            Field::Phone
+        }
+        ("staff" | "visitor" | "employee", "badge")
+        | ("код", "комірки" | "кабелю" | "вокзалу")
+        | ("номер", "додатка" | "перенесення")
+        | ("archive", "reel")
+        | ("payment", "trace") => Field::Order,
         (_, "taxid")
         | ("іпн" | "рнокпп", "працівника" | "працівниці" | "отримувача")
         | ("ідентифікаційний", "код") => Field::Tax,
@@ -153,7 +178,14 @@ pub(super) struct Table {
 
 impl Table {
     pub fn header(line: &str) -> Option<Self> {
-        let separator = ['\t', ',', ';'].into_iter().find(|&c| line.contains(c))?;
+        // A decimal comma inside a semicolon-separated export belongs to the value.
+        let separator = ['\t', '|', ';', ',', '/'].into_iter().find(|&c| {
+            if c == '/' {
+                line.contains(" / ")
+            } else {
+                line.contains(c)
+            }
+        })?;
         if line.len() > 1024 || line.chars().any(|c| c.is_ascii_digit()) {
             return None;
         }
@@ -168,9 +200,27 @@ impl Table {
             .iter()
             .map(|s| {
                 let cell = &line[s.clone()];
-                match cell.to_lowercase().as_str() {
-                    "reference" | "sku" | "serial" | "part_no" | "part number" => Field::Reference,
-                    "пасажир" | "passenger" | "holder" | "billing_name" => Field::Person,
+                let key = cell.to_lowercase().replace(['_', '-'], " ");
+                match key.as_str() {
+                    "display name" | "full name" | "contact name" | "billing name" | "ім’я"
+                    | "піб" => Field::Person,
+                    "location" | "venue" | "city" | "місце" | "місто" => Field::Product,
+                    "timestamp" | "container id" | "seal" | "staff badge" | "time" | "epoch"
+                    | "serial number" | "tracking number" => Field::Reference,
+                    "card number" => Field::Card,
+                    "reference"
+                    | "sku"
+                    | "serial"
+                    | "part no"
+                    | "part number"
+                    | "run"
+                    | "batch"
+                    | "merchant"
+                    | "terminal"
+                    | "термінал"
+                    | "читацький квиток"
+                    | "номер акта" => Field::Reference,
+                    "пасажир" | "passenger" | "holder" => Field::Person,
                     _ => classify(cell),
                 }
             })

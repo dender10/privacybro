@@ -8,6 +8,8 @@ use std::{path::Path, process::Command};
 #[derive(Deserialize)]
 struct Reply {
     lines: Vec<Vec<Word>>,
+    #[serde(default)]
+    edges: Vec<[u32; 8]>,
     first: bool,
     setup_ms: u64,
     scan_ms: u64,
@@ -47,8 +49,10 @@ impl Scanner {
         };
         let reply: Reply = worker.request(png, 60)?;
         *slot = Some(worker); // On failure Drop stops the child and the next request restarts it.
+        let mut masks = detect(&reply.lines, width, height);
+        crate::rules::cover_ink(&mut masks, &reply.edges, width, height);
         Ok(Scan {
-            masks: detect(&reply.lines, width, height),
+            masks,
             first: reply.first,
             setup_ms: reply.setup_ms,
             scan_ms: reply.scan_ms,
@@ -62,6 +66,27 @@ impl Scanner {
 #[cfg(test)]
 mod tests {
     use super::*;
+    // Only the fabricated images rendered by scripts/check_p045.mjs.
+    #[test]
+    #[ignore = "P045 synthetic confidence probes"]
+    fn p045_boxes() {
+        let scanner = Scanner::default();
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap()
+            .join(".checks/p045");
+        for i in 1..=8 {
+            let png = std::fs::read(dir.join(format!("{i:02}.png"))).unwrap();
+            let scan = scanner.scan(png).unwrap();
+            assert_eq!(scan.ner, "model");
+            let mut masks = serde_json::to_value(scan.masks).unwrap();
+            for mask in masks.as_array_mut().unwrap() {
+                mask.as_object_mut().unwrap().remove("value");
+            }
+            println!("PBBOX {masks}");
+        }
+    }
+
     #[test]
     #[ignore = "optional local coordinate review"]
     fn check_regions() {

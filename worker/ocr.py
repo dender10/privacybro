@@ -952,6 +952,81 @@ def retry_document_rows(lines, gray, page, reader):
         page.SetPageSegMode(tess.PSM.AUTO)
 
 
+def retry_sparse_page(lines, gray, reader):
+    """Retry isolated print when automatic segmentation found almost nothing."""
+    if len(lines) > 2 or gray.size > 6_000_000:
+        return
+    regions = list(text_regions(gray))
+    if not 4 <= len(regions) <= 48:
+        return
+    # Multiple vertically aligned pairs suggest a form. A logo or a few
+    # disconnected marks are insufficient to trigger a second OCR pass.
+    pairs = [(a, b) for a in regions for b in regions
+             if abs(a[0]-b[0]) < max(a[3], b[3])
+             and 0 < b[1]-a[1]-a[3] <= 2*max(a[3], b[3])]
+    if len(pairs) < 2:
+        return
+    reader.SetPageSegMode(tess.PSM.SINGLE_LINE)
+    try:
+        for x, y, w, h in sorted({box for pair in pairs for box in pair}, key=lambda a:(a[1],a[0]))[:16]:
+            if any(t["x"] < x+w and t["right"] > x and t["y"] < y+h and t["bottom"] > y
+                   for line in lines for t in line):
+                continue
+            l, top = max(0, x-6), max(0, y-4)
+            patch = gray[top:y+h+4, l:x+w+6]
+            if np.median(patch) < 128:
+                patch = 255-patch
+            enlarged = cv2.resize(patch, None, fx=2, fy=2)
+            for row in read_lines(reader, enlarged, patch.shape, (l, top)):
+                if any(word["conf"] >= 55 for word in row):
+                    lines.append(row)
+    finally:
+        reader.SetPageSegMode(tess.PSM.AUTO)
+
+
+def ink_extensions(lines, gray):
+    """Return only clipped glyphs. Original word geometry stays intact for layout."""
+    result = []
+    for row in lines:
+        for word in row:
+            x, y, r, b = (word[k] for k in ("x", "y", "right", "bottom"))
+            h = b-y
+            if "column" in word or not 8 <= h <= 96 or not 4 <= r-x <= 1200:
+                continue
+            radius = min(14, max(4, round(h * .45)))
+            left, top = max(0, x-radius), max(0, y-radius)
+            patch = gray[top:b+radius, left:r+radius]
+            if not patch.size:
+                continue
+            # Reject patterned or split backgrounds. A neighbour separated
+            # by a whitespace gap cannot extend a detected glyph.
+            border = np.concatenate((patch[0], patch[-1]))
+            bg = int(np.median(border))
+            if np.count_nonzero(np.abs(border.astype(np.int16)-bg) > 25) > len(border)//5:
+                continue
+            ink = (cv2.absdiff(patch, bg) > 36).astype(np.uint8)
+            stats = cv2.connectedComponentsWithStats(ink)[2]
+            bounds = [x, y, r, b]
+            for u, v, w, t, area in stats[1:].tolist():
+                a, c = u+left, v+top
+                if a >= r or c >= b or a+w <= x or c+t <= y:
+                    continue
+                if a >= x and c >= y and a+w <= r and c+t <= b:
+                    continue
+                if area < 5 or w > 2*h or t > 1.6*h:
+                    continue
+                if u == 0 or v == 0 or u+w == ink.shape[1] or v+t == ink.shape[0]:
+                    continue
+                # Most of the component must already be inside this word.
+                if (min(r,a+w)-max(x,a))*(min(b,c+t)-max(y,c))*2 < w*t:
+                    continue
+                bounds = [min(bounds[0], a), min(bounds[1], c),
+                          max(bounds[2], a+w), max(bounds[3], c+t)]
+            if max(x-bounds[0], y-bounds[1], bounds[2]-r, bounds[3]-b) >= 3:
+                result.append([x, y, r, b, *bounds])
+    return result
+
+
 class Readers:
     def __init__(self):
         if not tess.tesseract_version().startswith("tesseract 5.5.4"):
@@ -961,7 +1036,7 @@ class Readers:
         if not {"eng", "ukr"}.issubset(self.page.GetLoadedLanguages()):
             raise RuntimeError("Missing OCR language")
 
-    def scan(self, png):
+    def scan(self, png, edges=None):
         rgb = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR_RGB)
         if rgb is None or rgb.shape[0] * rgb.shape[1] > 24_000_000:
             raise ValueError("Invalid screenshot")
@@ -969,8 +1044,9 @@ class Readers:
         lines = read_lines(self.page, ready, gray.shape)
         retry_assignments(lines, gray, self.line)
         # Table detection is supplemental. Keep the ordinary OCR result on failure.
+        original = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
         try:
-            original = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+            retry_sparse_page(lines, original, self.page)
             retry_display_names(lines, original, self.line)
             retry_bank_fields(lines, original, self.line)
             retry_card_rows(lines, original, self.line)
@@ -989,6 +1065,12 @@ class Readers:
                     row[0]["column"]="order"
         except (cv2.error, RuntimeError, ValueError, np.linalg.LinAlgError):
             pass
+        if edges is not None:
+            # An optional refinement must not discard successful OCR.
+            try:
+                edges.extend(ink_extensions(lines, original))
+            except (cv2.error, ValueError):
+                pass
         return lines
 
 
@@ -1010,7 +1092,8 @@ def serve():
         png = stream.read(size)
         start = perf_counter()
         try:
-            result = dict(lines=readers.scan(png), first=first, setup_ms=setup if first else 0,
+            edges = []
+            result = dict(lines=readers.scan(png, edges), edges=edges, first=first, setup_ms=setup if first else 0,
                           scan_ms=round((perf_counter() - start) * 1000))
             status, init, inference = people.score(result["lines"])
             result.update(ner=status, ner_setup_ms=init, ner_ms=inference)
@@ -1018,7 +1101,7 @@ def serve():
         except Exception:
             result = {"error": "ocr"}
         print(json.dumps(result, ensure_ascii=True), flush=True)
-        del png, result
+        del png, result, edges
 
 
 if __name__ == "__main__":

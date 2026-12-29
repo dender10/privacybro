@@ -254,3 +254,71 @@ Final checks passed for 60 Rust tests (three optional skipped), 17 Python worker
 ## 2026-12-28 · Repository backup through P043
 
 Prepared a source snapshot through P043. Git preserves file bytes across Windows checkouts because the benchmark verifies hashes. See the fresh Windows setup in README.md for restoring dependencies and model files. P044 is paused.
+
+## P044 · Unfamiliar names and numerical contexts · 2026-12-29
+
+Extended the text benchmark harness for a [P044 baseline](PrivacyBro-Text-P044/README.md) against the unchanged P043 app. Froze 120 new texts, 172 sensitive occurrences and 172 harmless controls before scanning. Default selections left 31 of 100 positive documents exposed. Of 65 unrelated masks, 51 were phone predictions. Unfamiliar names accounted for 29 of 34 exposed occurrences. No detector fixes were made.
+
+Verified repeat predictions, independent coverage counts, 240 direct substitutions, the frontend build, 17 Python OCR tests, 120 Edge previews, 103 intercepted copies and 17 disabled Copy states. Reproduced the existing 300-text P043 comparison. Checked the offline review filters and verified all 126 archive entries. No screenshot benchmark or native clipboard test in this milestone.
+
+## P044 · Numerical context and name boundaries
+
+P044 separates numeric shape from the decision to select a mask. The scanner compares nearby contact, payment and operational wording within each field. It handles more table separators and short modifiers around document labels. A disputed reference can stay unchecked even when its digits pass a card checksum. Clear order fields remain excluded. International names can now include particles, reversed order, initials and compound surnames. The editor warns in English and Ukrainian that unchecked suggestions stay visible.
+
+The [frozen comparison](PrivacyBro-Text-P044/AFTER.md) reproduced twice with no lost exact matches or coverage in either mode. The 420 synthetic texts improved from 814 to 878 exact default matches out of 919. Twenty-eight still expose some information. The six remaining P044 misses are all optional names. Sixty of the 65 original P044 extras moved to unchecked. The remainder disappeared from the suggestions with those exact spans and labels. The tradeoff is an additional review burden, especially with unlabelled numbers.
+
+Checked 840 direct substitutions and independently compared covered character positions. The Windows test run passed the build, 17 Python tests, editor flows, WebView2 smoke test and 65 Rust tests with three optional checks ignored. Edge verified 120 default previews, 97 default intercepted copies, 23 disabled Copy states and 78 individual opt-in previews and copies. No native clipboard call was made by the benchmark. Screenshot rules were unchanged and the full 85-image corpus was not rerun.
+
+## P045 · Screenshot confidence
+
+Used P044 numerical evidence for OCR candidates while preserving explicit form fields, table geometry, split lines and document masking. Context can move disputed numbers into review. Unchecked card guesses cannot seed automatic copies. Name detection shares surname particles with the text scanner and uses adjacent word boxes for initials and multipart surnames. No UI or OCR model changes.
+
+An initial trial downgraded a genuine signature number and changed another existing mask. OCR can leave an incomplete phrase alongside a number. The revised rule requires conflicting evidence before downgrading an otherwise plausible contact for that reason. All 85 baseline fingerprints then matched. The [eight new tests](SAMPLE_RESULTS.md#p045--screenshot-confidence) improved from 11/12 to 12/12 targets fully covered, and from ten to zero extra automatic masks. The editor passed all ten individual opt-ins and reversals. All 420 plain text predictions and the P044 report reproduced. Windows tests passed with 17 Python tests, 68 Rust tests and four opt-in Rust checks omitted by the normal run. The screenshot benchmarks ran two of those separately.
+
+## P046 · Screenshot baseline
+
+Generated 30 fictional screenshots across ten layout families. Froze PNGs and labels before running the P045 production scanner twice through a Rust harness. Both runs agreed. Eight screens passed by default. The score requires full pixel coverage by the correct type. No detector edits. The local review illustrates the predicted coordinates.
+
+## P046 · Screenshot improvements
+
+The initial 30-scene benchmark exposed three problems. Numbers lost their labels across OCR blocks, names lost parts at punctuation and some text boxes appeared to clip letters. The goal was to cover every sensitive value and leave unrelated fields visible. The existing checkboxes, plain text workflow and local models stay in place.
+
+The Rust detector now checks where a short heading sits relative to the whole group of digits and looks for intervening text. It can borrow a label from the left when the label is in a smaller font. It also uses the text detector’s field vocabulary to distinguish personal numbers from references. A first trial lost a damaged phone suggestion in a signature. A tax caption in another panel overlapped the number by four pixels vertically. The weaker overlap test now requires a nearby label. A separate test guards this case.
+
+For names, the detector considers surname-first lists, pairs of initials, particles, hyphenation and adjacent family names. It checks spacing, local labels and the existing person scores. An early pass covered 49 of 50 values. Checking the geometry of paired initials recovered the remaining case where OCR interpreted an initial as a digit. Sparse forms with at most two recognized lines and multiple pairs of aligned text regions can trigger up to 16 single-line retries. The default OCR language data and model settings remain unchanged.
+
+The worker checks for connected strokes crossing an OCR word boundary on a stable background. It sends only the extra coordinates alongside ordinary OCR. Rust expands a selected or optional mask only on edges where ink escapes its existing padding. An extra one to three pixels depend on character height. This applies to wrapped masks too. Layout and repeat matching still use the original boxes.
+
+We audited the original scoring separately. Labels and values can share pixels inside a CSS line box. A second rendering hides all values without moving any labels. Comparing the renderings isolates the value strokes. Both metrics and every original benchmark file are preserved in the [comparison](PrivacyBro-Scenes/AFTER.md). The examples were used during development and need independent review.
+
+The final Windows run reproduced the masks for every earlier screenshot. All 85 P036 images matched their fingerprints, the eight P045 probes passed and all 420 text predictions reproduced. On the 30 new images, default strict coverage rose from 33 to 41 of 50 under the original measure and from 40 to 50 with isolated value ink. All 40 controls stayed clear by default. Selecting every suggestion would cover 29 of them. See the [full test record](SAMPLE_RESULTS.md#p046--screenshot-improvements) and [offline viewer](PrivacyBro-Scenes/COMPARE.html).
+
+## P047 · Unseen screenshot baseline
+
+Froze 30 PNGs and their value-only labels before scanning. The unchanged P046 scanner covered 39/50 fields fully, 4 partly and missed 7. It left 23/40 controls clear and added 21 extra masks. Eight of 30 screens passed. Names accounted for ten of the eleven incomplete fields. Selecting all suggestions covered one ID under another category and left only four controls clear. Rebuild with scripts/benchmark_frontier.ps1 and run `.venv/Scripts/python.exe -B scripts/frontier.py --verify` on the prepared Windows checkout. No fixes applied.
+
+## P048 · Generalizing the P047 fixes
+
+The first plan was to separate what a number looks like from what it represents. A valid card checksum can occur in a serial number. The rules now combine units and identifier types with nearby subjects. In screenshots they compare alignment, gaps and intervening cells, including captions on the right or below. A clear measurement can remove a false suggestion. Ambiguous references still need review. Explicit personal labels and international dial prefixes carry stronger evidence.
+
+The first Frontier attempt reached 47/50. Later iterations grouped initials, surname-first forms, particles and suffixes using word positions, Unicode case, structured name keys and local person scores. A damaged letter is tolerated only with supporting evidence. Two OCR passes sometimes began at the same pixel but disagreed about the last word. Preferring a longer high-confidence group recovered the missing suffix. Window controls and status labels helped distinguish headings from names.
+
+The final [results](SAMPLE_RESULTS.md#p048--numerical-context-and-international-names) cover 153 screenshots and 420 texts. The scanner kept the same OCR configuration and local model. Misaligned captions can still hide a real contact from suggestions. A name in an app title, scripts without uppercase letters, uncommon suffixes and short connectors remain risks. More unfamiliar layouts and a human check are needed.
+
+## P049 · Text suggestion review
+
+We separated false text suggestions from selected masks and partial hits. Most false names were capitalized phrases such as titles, places and field labels. Reference numbers, codes, coordinates and measurements can have the same shape as phones or satisfy a payment checksum.
+
+An early filter dropped four real name matches. In particular, a destination can be a person, and the local model sometimes classifies a true name as an organization or location. We now confirm exact model ranges before checking unconfirmed pairs for caption, address and list structure. If inference fails, the original name suggestions stay available. A roster name next to a contact is protected. Numerical checks are restricted to optional phone and card candidates and use the closest clause, field role and formatting. Generic case and trace labels remain ambiguous.
+
+The [comparison](PrivacyBro-Text-P044/P049.md) records 181 → 66 false suggestions with unchanged target coverage. Tightening a language rule can still conceal a real suggestion in unfamiliar prose. New independent examples should include names shared with places, mixed languages and operational records with embedded contacts.
+
+## P050 · Fresh text challenge
+
+We tested whether the previous suggestion filters generalize to different texts. The plan matched the P044 language split and added role conflicts, bilingual bylines, structured records, payment lookalikes and 20 negative documents. P050 freezes the examples and answer key before inference. The unchanged scanner recovered ten more fully hidden values with optional selections, while introducing 48 extra masks. [The scorecard](PrivacyBro-Text-P050/RESULTS.md) separates partial masks, complete misses and category errors. No rule changes in this milestone.
+
+## P051 · International names and text suggestions
+
+First reproduced the frozen predictions for the previous 420 documents and the 120 new ones. A leading verb or role could take the place of a surname. Added context checks before grouping words, extended compound and inverted names, and used column headings to distinguish people from places. Checked object roles separately for each occurrence because a street and a person can share a spelling. Used field and measurement context to separate contact numbers from operational values.
+
+The first combined pass improved exact matches but retained five default extras. Reviewing strong object cues and unconfirmed lists reduced default extras to zero. The [540-text comparison](PrivacyBro-Text-P050/P051.md) checks exact categories, boundaries and every previously covered UTF-16 position in both modes. It also checks 1,080 TypeScript replacements. No OCR tuning. A separate blind evaluation is still needed, especially for ambiguous titles and languages beyond English and Ukrainian.

@@ -160,3 +160,45 @@ P043 fixes. Codex GPT-6 implemented context classification and name boundary han
 ## 2026-12-28 · Repository backup through P043
 
 Codex inspected the Git exclusions and test archives and prepared the first repository snapshot. The private prompt records remain local.
+
+## P044 · Unfamiliar names and numerical contexts · 2026-12-29
+
+Codex GPT-6 and three delegated agents prepared the fictional P044 baseline. The agents drafted and annotated 40 name examples, 40 contact and document examples and 20 negative controls. The parent drafted 20 payments, reviewed and adjusted examples, froze labels, extended the harness and produced the [results](PrivacyBro-Text-P044/README.md), offline viewer and ZIP. Tools included PowerShell, Python, GNU Rust, Node, TypeScript, Edge and Playwright. Prompts recorded manually in the private archive. No model training or independent human evaluation.
+
+## P044 · Numerical context and name boundaries
+
+Codex GPT-6 implemented numerical context and review notices, integrated the changes and ran the tests. Two delegated Codex agents worked on name boundaries and the comparison harness. Tools included PowerShell, Python, GNU Rust, Cargo, Node, TypeScript, ONNX Runtime, Playwright, Edge and WebView2. The [comparison](PrivacyBro-Text-P044/AFTER.md) uses the original frozen labels and the same person model. Prompts were recorded manually. No training or independent human scoring.
+
+## P045 · Screenshot confidence
+
+Codex GPT-6 implemented shared numerical context, screenshot name boundaries, Rust tests and Edge export checks. A delegated GPT-6 agent wrote the initial eight synthetic probes and scoring script and checked the original detector. The parent integrated the script with the existing editor test, ran the comparisons and reviewed regressions. Used PowerShell, Rust, GNU Cargo, Python, Node, TypeScript, Edge, WebView2 and Playwright. Private prompts were recorded manually. No new model or training.
+
+## P046 · Screenshot baseline
+
+Codex GPT-6 generated and labelled 30 fictional screenshots, built the local Rust runner, Python scorer and offline viewer, and verified repeated predictions using PowerShell, Node, Playwright, Edge, Rust and Python. No delegated work or independent scoring.
+
+## P046 · Screenshot improvements
+
+Codex GPT-6 implemented and tested the spatial matching rules, sparse OCR retry, connected-component measurements, mask expansion, name-boundary refinements and regression checks. A delegated GPT-6 agent worked on international names and tests. Another extended the comparison scripts and built and checked the offline viewer. The parent integrated those changes, rerendered the value layer, checked the earlier signatures, ran the desktop and benchmark tests and documented the results.
+
+Tools included PowerShell, Rust, Python, Node, Playwright and Edge. No training or new inference service was used. The local OCR and person model limitations in REFERENCES.md still apply. The two scoring methods expose a measurement problem discovered after inspecting the baseline. Neither represents a blind accuracy estimate. See [the measurements and reproduction commands](SAMPLE_RESULTS.md#p046--screenshot-improvements).
+
+## P047 · Unseen screenshot baseline
+
+Codex GPT-6 authored synthetic layouts, values, labels and the test runner. It ran the local scanner once, scored both selections, checked field separation and opened all 30 viewer entries in Edge. The test uses saved coordinates without recognized text.
+
+## P048 · Detection and comparison
+
+OpenAI Codex GPT-6 implemented the Rust field, number and name rules and regression tests. It adapted the P036, P045, P046, P047 and text benchmark tools, ran the Windows checks and wrote the comparison pages and documentation. Tools included PowerShell, Rust, Python, Node, Playwright and Edge. The official Infomatrix rubric and regulations were consulted. The exact request and task instructions are held privately under P048. No delegation, retraining or new model. See [verification and limitations](SAMPLE_RESULTS.md#p048--numerical-context-and-international-names).
+
+## P049 · Text suggestion review
+
+OpenAI Codex GPT-6 analyzed aggregate errors and local model responses, wrote Rust text filters and tests, extended the Node comparison harness, and ran the Windows checks. PowerShell, Node, Rust, Python and the existing local model were used. The P049 prompt is recorded privately. No delegation, model training or new dependencies. See [measurements](SAMPLE_RESULTS.md#p049--text-suggestion-review).
+
+## P050 · Fresh text challenge
+
+OpenAI Codex GPT-6 authored the 120 synthetic examples and answer key, extended the existing text harness, built an offline viewer and ran checks in PowerShell, Rust, Node, Python and headless Edge with Playwright. The first scan used the unchanged P049 model and rules. The exact request is in the private P050 record. No delegated generation or training. See [results](PrivacyBro-Text-P050/README.md).
+
+## P051 · International names and text suggestions
+
+OpenAI Codex GPT-6 used PowerShell, Rust, Node and Python to reproduce the frozen baseline, analyze synthetic errors, implement text rules and regression tests, and compare 540 documents. The private archive contains the P051 request. No delegation, training or new dependencies. See [P051 results](PrivacyBro-Text-P050/P051.md).

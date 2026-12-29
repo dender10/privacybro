@@ -1,0 +1,4 @@
+Дані для запису перенесіть латинкою, як у документі.
+Applicant | Passport number | Appointment reference
+Işıl Gökçe | TR547061 | TR547016
+Вільний час є тільки в середу зранку.

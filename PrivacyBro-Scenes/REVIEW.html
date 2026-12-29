@@ -1,0 +1,1940 @@
+<!doctype html><meta charset="utf-8"><title>P046 screenshot review</title>
+<style>body{max-width:1120px;margin:auto;padding:20px;background:#edf1f5;color:#1b3440;font:16px system-ui}header{position:sticky;top:0;background:white;padding:15px;border-bottom:2px solid #345}select,button{padding:7px;font:inherit}canvas{width:100%}article{background:white;margin:24px 0}h3{padding:16px;margin:0}</style>
+<header><b>PrivacyBro · P046</b>　<select><option>Default masks</option><option>All suggestions</option><option>Original</option><option>Expected masks</option></select>　<label><input type=checkbox checked> Outline sensitive fields in blue and harmless controls in orange</label></header>
+<script>
+const rows=[
+  {
+    "file": "01.png",
+    "title": "Boarding pass",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            330,
+            366,
+            531,
+            403
+          ]
+        ]
+      },
+      {
+        "kind": "passport",
+        "boxes": [
+          [
+            330,
+            458,
+            436,
+            495
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            330,
+            550,
+            457,
+            587
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "02.png",
+    "title": "Обмін змінами",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            280,
+            397,
+            504,
+            433
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "boxes": [
+          [
+            360,
+            504,
+            506,
+            540
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            280,
+            611,
+            425,
+            647
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "03.png",
+    "title": "Batch inspection",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            99,
+            460,
+            214,
+            491
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "boxes": [
+          [
+            416,
+            460,
+            541,
+            491
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            733,
+            460,
+            858,
+            491
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "04.png",
+    "title": "Заява на візу",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            658,
+            422,
+            855,
+            458
+          ]
+        ]
+      },
+      {
+        "kind": "passport",
+        "boxes": [
+          [
+            742,
+            497,
+            855,
+            533
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            748,
+            572,
+            855,
+            608
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "05.png",
+    "title": "Release agreement",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            297,
+            417,
+            526,
+            452
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "boxes": [
+          [
+            297,
+            507,
+            547,
+            542
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            297,
+            597,
+            435,
+            632
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "06.png",
+    "title": "Часткове повернення",
+    "targets": [
+      {
+        "kind": "card",
+        "boxes": [
+          [
+            453,
+            426,
+            667,
+            459
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            453,
+            508,
+            667,
+            541
+          ]
+        ]
+      },
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            503,
+            590,
+            617,
+            623
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "07.png",
+    "title": "Responder on duty",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            440,
+            413,
+            632,
+            450
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            440,
+            505,
+            582,
+            542
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "boxes": [
+          [
+            440,
+            597,
+            582,
+            634
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "08.png",
+    "title": "Оновлення профілю",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            488,
+            416,
+            919,
+            449
+          ]
+        ]
+      },
+      {
+        "kind": "identity",
+        "boxes": [
+          [
+            488,
+            499,
+            919,
+            532
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            488,
+            582,
+            919,
+            615
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "09.png",
+    "title": "Subtitle delivery",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            445,
+            374,
+            578,
+            411
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "boxes": [
+          [
+            445,
+            449,
+            671,
+            486
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            445,
+            524,
+            566,
+            561
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "10.png",
+    "title": "Новий аванс",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            508,
+            331,
+            649,
+            363
+          ]
+        ]
+      },
+      {
+        "kind": "tax",
+        "boxes": [
+          [
+            508,
+            429,
+            618,
+            461
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            508,
+            527,
+            618,
+            559
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "11.png",
+    "title": "Електронний квиток",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            330,
+            366,
+            545,
+            403
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "boxes": [
+          [
+            330,
+            458,
+            519,
+            495
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            330,
+            550,
+            481,
+            587
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "12.png",
+    "title": "Order support",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            280,
+            397,
+            484,
+            433
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "boxes": [
+          [
+            360,
+            504,
+            600,
+            540
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            280,
+            611,
+            407,
+            647
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "13.png",
+    "title": "Реєстр перепусток",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            99,
+            460,
+            246,
+            491
+          ]
+        ]
+      },
+      {
+        "kind": "passport",
+        "boxes": [
+          [
+            416,
+            460,
+            510,
+            491
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            733,
+            460,
+            827,
+            491
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "14.png",
+    "title": "Proof of identity",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            706,
+            422,
+            855,
+            458
+          ]
+        ]
+      },
+      {
+        "kind": "identity",
+        "boxes": [
+          [
+            726,
+            497,
+            855,
+            533
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            726,
+            572,
+            855,
+            608
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "15.png",
+    "title": "Авторська угода",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            297,
+            417,
+            560,
+            452
+          ]
+        ]
+      },
+      {
+        "kind": "tax",
+        "boxes": [
+          [
+            297,
+            507,
+            438,
+            542
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            297,
+            597,
+            438,
+            632
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "16.png",
+    "title": "Disputed charge",
+    "targets": [
+      {
+        "kind": "card",
+        "boxes": [
+          [
+            453,
+            426,
+            667,
+            459
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            453,
+            508,
+            667,
+            541
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "boxes": [
+          [
+            437,
+            590,
+            683,
+            623
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "17.png",
+    "title": "Координатор сектору",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            440,
+            413,
+            624,
+            450
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "boxes": [
+          [
+            440,
+            505,
+            589,
+            542
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            440,
+            597,
+            589,
+            634
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "18.png",
+    "title": "New member approval",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            488,
+            416,
+            919,
+            449
+          ]
+        ]
+      },
+      {
+        "kind": "tax",
+        "boxes": [
+          [
+            488,
+            499,
+            919,
+            532
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            488,
+            582,
+            919,
+            615
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "19.png",
+    "title": "Запис інтерв’ю",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            445,
+            374,
+            641,
+            411
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "boxes": [
+          [
+            445,
+            449,
+            634,
+            486
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            445,
+            524,
+            572,
+            561
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "20.png",
+    "title": "Bank verification",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            508,
+            331,
+            681,
+            363
+          ]
+        ]
+      },
+      {
+        "kind": "iban",
+        "boxes": [
+          [
+            508,
+            429,
+            791,
+            461
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            508,
+            527,
+            639,
+            559
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "21.png",
+    "title": "Посадковий талон",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            330,
+            377,
+            444,
+            409
+          ]
+        ]
+      },
+      {
+        "kind": "passport",
+        "boxes": [
+          [
+            330,
+            464,
+            419,
+            496
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            330,
+            551,
+            419,
+            583
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "22.png",
+    "title": "Потрібна заміна",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            280,
+            408,
+            447,
+            439
+          ]
+        ]
+      },
+      {
+        "kind": "phone",
+        "boxes": [
+          [
+            360,
+            510,
+            477,
+            541
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            280,
+            612,
+            397,
+            643
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "23.png",
+    "title": "Повернення експоната",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            99,
+            463,
+            230,
+            495
+          ]
+        ]
+      },
+      {
+        "kind": "email",
+        "boxes": [
+          [
+            416,
+            463,
+            608,
+            495
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            733,
+            463,
+            858,
+            495
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "24.png",
+    "title": "Заява на дозвіл",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            726,
+            433,
+            855,
+            464
+          ]
+        ]
+      },
+      {
+        "kind": "identity",
+        "boxes": [
+          [
+            760,
+            503,
+            855,
+            534
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            760,
+            573,
+            855,
+            604
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "25.png",
+    "title": "Акт виконаних робіт",
+    "targets": [
+      {
+        "kind": "name",
+        "boxes": [
+          [
+            297,
+            426,
+            393,
+            458
+          ]
+        ]
+      },
+      {
+        "kind": "tax",
+        "boxes": [
+          [
+            297,
+            512,
+            400,
+            544
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            297,
+            598,
+            400,
+            630
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "26.png",
+    "title": "End of day",
+    "targets": [
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            463,
+            431,
+            657,
+            463
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            508,
+            512,
+            612,
+            544
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            508,
+            593,
+            612,
+            625
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "27.png",
+    "title": "Стан обладнання",
+    "targets": [
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            440,
+            424,
+            569,
+            456
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            440,
+            511,
+            558,
+            543
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            440,
+            598,
+            535,
+            630
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "28.png",
+    "title": "Перевірка версії",
+    "targets": [
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            488,
+            422,
+            919,
+            454
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            488,
+            503,
+            919,
+            535
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            488,
+            584,
+            919,
+            616
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "29.png",
+    "title": "Каталог стрічок",
+    "targets": [
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            445,
+            385,
+            542,
+            417
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            445,
+            455,
+            550,
+            487
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            445,
+            525,
+            570,
+            557
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "30.png",
+    "title": "Звірка залишків",
+    "targets": [
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            508,
+            332,
+            643,
+            364
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            508,
+            429,
+            628,
+            461
+          ]
+        ]
+      },
+      {
+        "kind": "ignore",
+        "boxes": [
+          [
+            508,
+            526,
+            600,
+            558
+          ]
+        ]
+      }
+    ]
+  }
+]
+, scans={
+  "01.png": [
+    {
+      "bottom": 407,
+      "kind": "name",
+      "right": 531,
+      "tier": "high",
+      "x": 331,
+      "y": 369
+    },
+    {
+      "bottom": 487,
+      "kind": "passport",
+      "right": 436,
+      "tier": "high",
+      "x": 331,
+      "y": 466
+    },
+    {
+      "bottom": 579,
+      "kind": "phone",
+      "right": 458,
+      "tier": "medium",
+      "x": 328,
+      "y": 557
+    }
+  ],
+  "02.png": [
+    {
+      "bottom": 427,
+      "kind": "name",
+      "right": 505,
+      "tier": "low",
+      "x": 279,
+      "y": 404
+    },
+    {
+      "bottom": 533,
+      "kind": "phone",
+      "right": 507,
+      "tier": "high",
+      "x": 359,
+      "y": 509
+    },
+    {
+      "bottom": 639,
+      "kind": "phone",
+      "right": 426,
+      "tier": "high",
+      "x": 278,
+      "y": 617
+    }
+  ],
+  "03.png": [
+    {
+      "bottom": 485,
+      "kind": "phone",
+      "right": 542,
+      "tier": "medium",
+      "x": 414,
+      "y": 465
+    },
+    {
+      "bottom": 485,
+      "kind": "phone",
+      "right": 860,
+      "tier": "medium",
+      "x": 732,
+      "y": 465
+    },
+    {
+      "bottom": 486,
+      "kind": "name",
+      "right": 215,
+      "tier": "medium",
+      "x": 167,
+      "y": 466
+    }
+  ],
+  "04.png": [
+    {
+      "bottom": 302,
+      "kind": "name",
+      "right": 545,
+      "tier": "medium",
+      "x": 447,
+      "y": 278
+    },
+    {
+      "bottom": 458,
+      "kind": "name",
+      "right": 856,
+      "tier": "medium",
+      "x": 767,
+      "y": 427
+    },
+    {
+      "bottom": 525,
+      "kind": "passport",
+      "right": 856,
+      "tier": "high",
+      "x": 743,
+      "y": 504
+    }
+  ],
+  "05.png": [
+    {
+      "bottom": 454,
+      "kind": "name",
+      "right": 526,
+      "tier": "high",
+      "x": 297,
+      "y": 422
+    },
+    {
+      "bottom": 540,
+      "kind": "email",
+      "right": 549,
+      "tier": "high",
+      "x": 296,
+      "y": 512
+    },
+    {
+      "bottom": 629,
+      "kind": "phone",
+      "right": 436,
+      "tier": "low",
+      "x": 296,
+      "y": 607
+    }
+  ],
+  "06.png": [
+    {
+      "bottom": 452,
+      "kind": "card",
+      "right": 666,
+      "tier": "high",
+      "x": 453,
+      "y": 434
+    },
+    {
+      "bottom": 534,
+      "kind": "card",
+      "right": 666,
+      "tier": "high",
+      "x": 453,
+      "y": 516
+    },
+    {
+      "bottom": 622,
+      "kind": "name",
+      "right": 618,
+      "tier": "high",
+      "x": 503,
+      "y": 596
+    }
+  ],
+  "07.png": [
+    {
+      "bottom": 534,
+      "kind": "phone",
+      "right": 582,
+      "tier": "medium",
+      "x": 439,
+      "y": 512
+    },
+    {
+      "bottom": 626,
+      "kind": "phone",
+      "right": 582,
+      "tier": "high",
+      "x": 439,
+      "y": 604
+    }
+  ],
+  "08.png": [
+    {
+      "bottom": 450,
+      "kind": "name",
+      "right": 671,
+      "tier": "high",
+      "x": 488,
+      "y": 421
+    },
+    {
+      "bottom": 525,
+      "kind": "identity",
+      "right": 601,
+      "tier": "high",
+      "x": 487,
+      "y": 504
+    },
+    {
+      "bottom": 609,
+      "kind": "phone",
+      "right": 605,
+      "tier": "low",
+      "x": 486,
+      "y": 587
+    }
+  ],
+  "09.png": [
+    {
+      "bottom": 405,
+      "kind": "name",
+      "right": 577,
+      "tier": "high",
+      "x": 445,
+      "y": 382
+    },
+    {
+      "bottom": 485,
+      "kind": "email",
+      "right": 672,
+      "tier": "medium",
+      "x": 444,
+      "y": 453
+    }
+  ],
+  "10.png": [
+    {
+      "bottom": 364,
+      "kind": "name",
+      "right": 651,
+      "tier": "medium",
+      "x": 605,
+      "y": 335
+    },
+    {
+      "bottom": 359,
+      "kind": "name",
+      "right": 561,
+      "tier": "high",
+      "x": 507,
+      "y": 336
+    },
+    {
+      "bottom": 455,
+      "kind": "tax",
+      "right": 620,
+      "tier": "high",
+      "x": 506,
+      "y": 433
+    },
+    {
+      "bottom": 553,
+      "kind": "phone",
+      "right": 620,
+      "tier": "medium",
+      "x": 506,
+      "y": 531
+    }
+  ],
+  "11.png": [
+    {
+      "bottom": 302,
+      "kind": "name",
+      "right": 389,
+      "tier": "medium",
+      "x": 327,
+      "y": 282
+    },
+    {
+      "bottom": 402,
+      "kind": "name",
+      "right": 545,
+      "tier": "high",
+      "x": 329,
+      "y": 373
+    },
+    {
+      "bottom": 487,
+      "kind": "phone",
+      "right": 520,
+      "tier": "high",
+      "x": 328,
+      "y": 465
+    },
+    {
+      "bottom": 579,
+      "kind": "phone",
+      "right": 482,
+      "tier": "medium",
+      "x": 328,
+      "y": 557
+    }
+  ],
+  "12.png": [
+    {
+      "bottom": 235,
+      "kind": "name",
+      "right": 326,
+      "tier": "medium",
+      "x": 263,
+      "y": 212
+    },
+    {
+      "bottom": 428,
+      "kind": "name",
+      "right": 427,
+      "tier": "high",
+      "x": 280,
+      "y": 401
+    },
+    {
+      "bottom": 428,
+      "kind": "name",
+      "right": 483,
+      "tier": "medium",
+      "x": 427,
+      "y": 401
+    },
+    {
+      "bottom": 537,
+      "kind": "email",
+      "right": 601,
+      "tier": "high",
+      "x": 360,
+      "y": 509
+    },
+    {
+      "bottom": 639,
+      "kind": "phone",
+      "right": 408,
+      "tier": "medium",
+      "x": 278,
+      "y": 617
+    }
+  ],
+  "13.png": [
+    {
+      "bottom": 490,
+      "kind": "name",
+      "right": 246,
+      "tier": "high",
+      "x": 98,
+      "y": 466
+    },
+    {
+      "bottom": 484,
+      "kind": "passport",
+      "right": 508,
+      "tier": "high",
+      "x": 417,
+      "y": 466
+    }
+  ],
+  "14.png": [
+    {
+      "bottom": 291,
+      "kind": "name",
+      "right": 516,
+      "tier": "medium",
+      "x": 447,
+      "y": 269
+    },
+    {
+      "bottom": 452,
+      "kind": "name",
+      "right": 855,
+      "tier": "high",
+      "x": 706,
+      "y": 429
+    },
+    {
+      "bottom": 525,
+      "kind": "phone",
+      "right": 856,
+      "tier": "low",
+      "x": 725,
+      "y": 503
+    },
+    {
+      "bottom": 600,
+      "kind": "phone",
+      "right": 854,
+      "tier": "low",
+      "x": 725,
+      "y": 578
+    }
+  ],
+  "15.png": [
+    {
+      "bottom": 454,
+      "kind": "name",
+      "right": 560,
+      "tier": "high",
+      "x": 297,
+      "y": 422
+    },
+    {
+      "bottom": 539,
+      "kind": "tax",
+      "right": 440,
+      "tier": "high",
+      "x": 296,
+      "y": 513
+    }
+  ],
+  "16.png": [
+    {
+      "bottom": 452,
+      "kind": "card",
+      "right": 667,
+      "tier": "high",
+      "x": 454,
+      "y": 434
+    },
+    {
+      "bottom": 620,
+      "kind": "email",
+      "right": 684,
+      "tier": "high",
+      "x": 437,
+      "y": 596
+    }
+  ],
+  "17.png": [
+    {
+      "bottom": 450,
+      "kind": "name",
+      "right": 623,
+      "tier": "high",
+      "x": 440,
+      "y": 418
+    },
+    {
+      "bottom": 534,
+      "kind": "phone",
+      "right": 589,
+      "tier": "high",
+      "x": 439,
+      "y": 512
+    },
+    {
+      "bottom": 626,
+      "kind": "phone",
+      "right": 589,
+      "tier": "high",
+      "x": 439,
+      "y": 604
+    }
+  ],
+  "18.png": [
+    {
+      "bottom": 445,
+      "kind": "name",
+      "right": 715,
+      "tier": "high",
+      "x": 487,
+      "y": 422
+    },
+    {
+      "bottom": 525,
+      "kind": "phone",
+      "right": 605,
+      "tier": "medium",
+      "x": 487,
+      "y": 503
+    },
+    {
+      "bottom": 609,
+      "kind": "phone",
+      "right": 606,
+      "tier": "medium",
+      "x": 487,
+      "y": 587
+    }
+  ],
+  "19.png": [
+    {
+      "bottom": 410,
+      "kind": "name",
+      "right": 641,
+      "tier": "high",
+      "x": 443,
+      "y": 379
+    },
+    {
+      "bottom": 479,
+      "kind": "phone",
+      "right": 636,
+      "tier": "high",
+      "x": 444,
+      "y": 455
+    }
+  ],
+  "20.png": [
+    {
+      "bottom": 357,
+      "kind": "name",
+      "right": 682,
+      "tier": "medium",
+      "x": 629,
+      "y": 337
+    },
+    {
+      "bottom": 454,
+      "kind": "iban",
+      "right": 791,
+      "tier": "high",
+      "x": 508,
+      "y": 435
+    },
+    {
+      "bottom": 527,
+      "kind": "name",
+      "right": 548,
+      "tier": "medium",
+      "x": 506,
+      "y": 511
+    },
+    {
+      "bottom": 552,
+      "kind": "phone",
+      "right": 640,
+      "tier": "medium",
+      "x": 507,
+      "y": 532
+    }
+  ],
+  "21.png": [],
+  "22.png": [
+    {
+      "bottom": 437,
+      "kind": "name",
+      "right": 447,
+      "tier": "high",
+      "x": 279,
+      "y": 414
+    },
+    {
+      "bottom": 535,
+      "kind": "phone",
+      "right": 476,
+      "tier": "medium",
+      "x": 358,
+      "y": 515
+    },
+    {
+      "bottom": 637,
+      "kind": "phone",
+      "right": 396,
+      "tier": "medium",
+      "x": 278,
+      "y": 617
+    }
+  ],
+  "23.png": [
+    {
+      "bottom": 495,
+      "kind": "email",
+      "right": 610,
+      "tier": "high",
+      "x": 414,
+      "y": 465
+    },
+    {
+      "bottom": 489,
+      "kind": "phone",
+      "right": 860,
+      "tier": "medium",
+      "x": 732,
+      "y": 469
+    },
+    {
+      "bottom": 490,
+      "kind": "name",
+      "right": 229,
+      "tier": "high",
+      "x": 99,
+      "y": 470
+    }
+  ],
+  "24.png": [
+    {
+      "bottom": 473,
+      "kind": "name",
+      "right": 856,
+      "tier": "high",
+      "x": 727,
+      "y": 426
+    },
+    {
+      "bottom": 527,
+      "kind": "identity",
+      "right": 855,
+      "tier": "high",
+      "x": 761,
+      "y": 509
+    },
+    {
+      "bottom": 597,
+      "kind": "phone",
+      "right": 856,
+      "tier": "low",
+      "x": 760,
+      "y": 578
+    }
+  ],
+  "25.png": [
+    {
+      "bottom": 456,
+      "kind": "name",
+      "right": 394,
+      "tier": "high",
+      "x": 296,
+      "y": 434
+    },
+    {
+      "bottom": 541,
+      "kind": "tax",
+      "right": 401,
+      "tier": "high",
+      "x": 295,
+      "y": 519
+    },
+    {
+      "bottom": 627,
+      "kind": "phone",
+      "right": 401,
+      "tier": "medium",
+      "x": 295,
+      "y": 605
+    }
+  ],
+  "26.png": [
+    {
+      "bottom": 456,
+      "kind": "card",
+      "right": 656,
+      "tier": "high",
+      "x": 463,
+      "y": 440
+    },
+    {
+      "bottom": 537,
+      "kind": "phone",
+      "right": 613,
+      "tier": "medium",
+      "x": 508,
+      "y": 520
+    },
+    {
+      "bottom": 592,
+      "kind": "name",
+      "right": 558,
+      "tier": "medium",
+      "x": 513,
+      "y": 577
+    },
+    {
+      "bottom": 618,
+      "kind": "phone",
+      "right": 613,
+      "tier": "medium",
+      "x": 507,
+      "y": 601
+    }
+  ],
+  "27.png": [
+    {
+      "bottom": 537,
+      "kind": "phone",
+      "right": 560,
+      "tier": "high",
+      "x": 439,
+      "y": 517
+    }
+  ],
+  "28.png": [
+    {
+      "bottom": 447,
+      "kind": "phone",
+      "right": 609,
+      "tier": "low",
+      "x": 486,
+      "y": 427
+    },
+    {
+      "bottom": 529,
+      "kind": "phone",
+      "right": 594,
+      "tier": "medium",
+      "x": 486,
+      "y": 509
+    },
+    {
+      "bottom": 609,
+      "kind": "phone",
+      "right": 606,
+      "tier": "medium",
+      "x": 486,
+      "y": 589
+    }
+  ],
+  "29.png": [
+    {
+      "bottom": 412,
+      "kind": "name",
+      "right": 543,
+      "tier": "high",
+      "x": 443,
+      "y": 392
+    },
+    {
+      "bottom": 481,
+      "kind": "phone",
+      "right": 551,
+      "tier": "medium",
+      "x": 444,
+      "y": 461
+    },
+    {
+      "bottom": 551,
+      "kind": "phone",
+      "right": 571,
+      "tier": "medium",
+      "x": 443,
+      "y": 531
+    }
+  ],
+  "30.png": [
+    {
+      "bottom": 357,
+      "kind": "phone",
+      "right": 644,
+      "tier": "low",
+      "x": 506,
+      "y": 337
+    },
+    {
+      "bottom": 455,
+      "kind": "phone",
+      "right": 626,
+      "tier": "high",
+      "x": 506,
+      "y": 435
+    }
+  ]
+}
+const mode=document.querySelector('select'),guide=document.querySelector('input')
+for(const row of rows){
+ const a=document.createElement('article'),title=document.createElement('h3'),canvas=document.createElement('canvas'),im=new Image()
+ title.textContent=row.file+' · '+row.title
+ a.append(title,canvas);document.body.append(a)
+ const ctx=canvas.getContext('2d')
+ function draw(){
+  canvas.width=im.width;canvas.height=im.height;ctx.drawImage(im,0,0)
+  ctx.fillStyle='#111827'
+  if(mode.selectedIndex<2)for(const m of scans[row.file]){
+   if(!mode.selectedIndex&&m.tier==='low')continue
+   for(const b of [m,m.continuation])if(b)ctx.fillRect(b.x,b.y,b.right-b.x,b.bottom-b.y)
+  }
+  for(const t of row.targets){
+   const [x,y,r,d]=t.boxes[0]
+   if(mode.selectedIndex===3&&t.kind!=='ignore')ctx.fillRect(x,y,r-x,d-y)
+   if(guide.checked){ctx.strokeStyle=t.kind==='ignore'?'#ff8300':'#099eff';ctx.lineWidth=2;ctx.strokeRect(x-2,y-2,r-x+4,d-y+4)}
+  }
+ }
+ im.onload=draw;im.src=row.file
+ mode.addEventListener('change',draw);guide.addEventListener('change',draw)
+}
+</script>

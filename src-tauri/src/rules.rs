@@ -292,9 +292,51 @@ pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
         }
         let ocr = OcrLine::from_words(words);
         let line = ocr.text.as_str();
+        // A whole numeric field can be classified from its caption. Never
+        // discard a mixed line, a signed phone or an explicit personal field.
+        let numeric = line.bytes().filter(u8::is_ascii_digit).count() >= 9
+            && line
+                .chars()
+                .all(|c| c.is_ascii_digit() || c.is_whitespace() || c == '-');
+        let caption = numeric.then(|| context.caption(words)).flatten();
+        if matches!(caption, Some((_, true)))
+            && !matches!(
+                context.field(left, "", &words[0]),
+                Field::Identity | Field::Phone | Field::Tax | Field::Card | Field::Passport
+            )
+        {
+            continue;
+        }
         let emails = contacts::Emails::find(line);
         let mut phones = phone_text(line);
-        let field_at = |start: usize| context.field(left, &line[..start], &words[0]);
+        let field_at = |start: usize| {
+            let prefix = &line[..start];
+            let layout = context.field(left, prefix, &words[0]);
+            if layout != Field::Unknown {
+                return layout;
+            }
+            if !prefix.chars().any(char::is_alphanumeric) {
+                if let Some((
+                    role @ (Field::Identity
+                    | Field::Tax
+                    | Field::Phone
+                    | Field::Card
+                    | Field::Reference),
+                    _,
+                )) = caption
+                {
+                    return role;
+                }
+                return context.above_value(words);
+            }
+            // Extend short inline labels with prose and structured field
+            // roles, but never infer a role across an unrelated OCR row.
+            let begin = prefix.char_indices().rev().nth(127).map_or(0, |(i, _)| i);
+            match text_fields::classify(&prefix[begin..]) {
+                f @ (Field::Tax | Field::Identity | Field::Passport | Field::Reference) => f,
+                _ => Field::Unknown,
+            }
+        };
         // A copy panel may omit labels. Keep exact keys in this scan only.
         if !words.is_empty()
             && (context.in_copy_block(&words[0])
@@ -305,9 +347,20 @@ pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
         {
             copies.push(words.as_slice());
         }
-        for bank in banking::find(line, &emails, field_at) {
+        for mut bank in banking::find(line, &emails, field_at) {
+            if bank.kind == "card" {
+                let mut hit = contacts::Contact {
+                    span: bank.span.clone(),
+                    kind: bank.kind,
+                    tier: bank.tier,
+                };
+                text_numbers::review_ocr(line, &mut hit, field_at(bank.span.start));
+                bank.tier = hit.tier;
+            }
             let key = banking::document_key(&line[bank.span.clone()]);
-            documents.insert(key, (bank.kind, bank.display.clone()));
+            if bank.tier != "low" {
+                documents.insert(key, (bank.kind, bank.display.clone()));
+            }
             // Block the whole range before phone matching, preserving byte offsets.
             phones.replace_range(bank.span.clone(), &"#".repeat(bank.span.len()));
             let d = ocr.bank_mask(bank, width, height);
@@ -331,16 +384,20 @@ pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
             }
         }
         candidates.collect(&ocr, &phones, field_at, width, height);
-        let numbers = contacts::phones(line, &phones, &emails, field_at);
+        let numbers = contacts::phones(line, &phones, &emails, field_at).map(|mut hit| {
+            let field = field_at(hit.span.start);
+            text_numbers::review_ocr(line, &mut hit, field);
+            hit
+        });
         for contact in emails.matches().chain(numbers) {
             let mut d = ocr.contact_mask(&contact, width, height);
-            if d.kind == "tax" {
+            if matches!(d.kind, "tax" | "identity") {
                 let digits: String = phones[contact.span]
                     .chars()
                     .filter(char::is_ascii_digit)
                     .collect();
-                d.value = format!("•••• {}", &digits[6..]);
-                documents.insert(digits, ("tax", d.value.clone()));
+                d.value = format!("•••• {}", &digits[digits.len().saturating_sub(4)..]);
+                documents.insert(digits, (d.kind, d.value.clone()));
             }
             if d.x < d.right && d.y < d.bottom {
                 // Page and note OCR can both see the same printed line.
@@ -458,6 +515,38 @@ pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
     candidates.append(&mut found, &order_cells);
     found.sort_by_key(|d| (d.y, d.x));
     found
+}
+
+// Only grow masks that already contain the OCR word. Never move the
+// recognition boxes used for field matching, ordering or repeat detection.
+pub(crate) fn cover_ink(masks: &mut [Detection], edges: &[[u32; 8]], width: u32, height: u32) {
+    let grow = |x: &mut u32, y: &mut u32, right: &mut u32, bottom: &mut u32| {
+        let original = (*x, *y, *right, *bottom);
+        for &[l, t, r, b, il, it, ir, ib] in edges {
+            if l < original.0 || t < original.1 || r > original.2 || b > original.3 {
+                continue;
+            }
+            let pad = (b.saturating_sub(t) / 12).clamp(1, 3);
+            if il < *x {
+                *x = il.saturating_sub(pad);
+            }
+            if it < *y {
+                *y = it.saturating_sub(pad);
+            }
+            if ir > *right {
+                *right = ir.saturating_add(pad).min(width);
+            }
+            if ib > *bottom {
+                *bottom = ib.saturating_add(pad).min(height);
+            }
+        }
+    };
+    for mask in masks {
+        grow(&mut mask.x, &mut mask.y, &mut mask.right, &mut mask.bottom);
+        if let Some(part) = &mut mask.continuation {
+            grow(&mut part.x, &mut part.y, &mut part.right, &mut part.bottom);
+        }
+    }
 }
 
 #[cfg(test)]

@@ -1,0 +1,2 @@
+Map review · Sandy Lane is the name of the trail. Keep it on the English layer.
+На українському шарі підпис «Піщана Стежка» трохи зсуньте на південь. Межа тайлів проходить через точку 48.6182047, 25.9301582.

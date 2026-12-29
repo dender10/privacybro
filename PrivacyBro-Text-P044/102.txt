@@ -1,0 +1,3 @@
+Buoy log from Raven Sound
+First fix: 51.5074921, -0.1278824
+The antenna cut out shortly after that. For the tide plot, use the packets between Unix timestamps 1767312000 and 1767315600.

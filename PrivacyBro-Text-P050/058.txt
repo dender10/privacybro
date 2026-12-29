@@ -1,0 +1,1 @@
+Помилка надсилання на alerts+ua@example.org. Retry via alerts+en@example.org. Event ID 3025550199.

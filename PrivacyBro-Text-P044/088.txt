@@ -1,0 +1,3 @@
+09:45 — customer read out 4000 0000 0922 5949 for the refund.
+09:48 — corrected the shipping label to parcel 202-555-0137. No change to the callback number, 202-555-0137.
+09:51 — transferred to billing.

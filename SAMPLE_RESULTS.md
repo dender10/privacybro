@@ -370,3 +370,195 @@ P043 · [120 unfamiliar text examples](PrivacyBro-Text-P043/README.md) scored wi
 [Detailed comparison for all 300 documents](PrivacyBro-Text-P043/AFTER.md). Exact default matches rose from 634/747 to 680/747. Precision rose from 92.6% to 98.7% and recall from 84.9% to 91.0%. Extra default redactions fell from 36 to four. All 51 negative documents stayed clear by default. The earlier 180 cases preserved every previous exact match and gained three. The 120 P043 cases gained 43, with all 126 numeric targets matched exactly. Twenty P043 name occurrences remained partly or fully visible and one was masked too broadly.
 
 All suggestions raised exact matches from 667 to 712 and reduced extras from 130 to 89. Selecting everything still introduces unnecessary masks. No previously hidden target character became visible in either mode. The test is a regression check on known synthetic examples.
+
+## P044 · Unfamiliar names and numerical contexts · 2026-12-29
+
+[Review 120 new examples](PrivacyBro-Text-P044/README.md) · [Detailed scorecard](PrivacyBro-Text-P044/RESULTS.md). The unchanged P043 detector got 134 of 172 occurrences exactly right, with 64.1% precision and 77.9% recall. It fully hid 138, partially hid six and missed 28 entirely. All suggestions increased exact recall to 83.7% and reduced precision to 52.6%. These new cases deliberately contain lookalikes. The prior 300 results still reproduce.
+
+## P044 · Numerical context and name boundaries
+
+The [P044 comparison](PrivacyBro-Text-P044/AFTER.md) covers all 420 texts. Across the new 120, default precision went from 64.1% to 100.0% and recall from 77.9% to 96.5%. Unnecessary default masks fell from 65 to zero. Six name occurrences remain unchecked. Selecting all suggestions recovers all 172 targets and masks 101 harmless values. Earlier texts gained 32 exact matches with no loss of previous coverage. These are development results on known synthetic cases.
+
+## P045 · Screenshot confidence
+
+The [eight new tests](scripts/check_p045.mjs) compare the same synthetic screenshots through the local OCR worker with model inference enabled. Each has three labelled values rendered in 22 px Arial. This small set deliberately pairs personal data with similar operational values. All measurements use ink inside predefined value areas. A target counts as fully hidden only when masks of the expected kind cover all its ink.
+
+| Selection | Fully hidden | Partially hidden | Harmless fields untouched | Extra selected masks |
+|---|---:|---:|---:|---:|
+| Before, default | 11/12 | 1 | 2/12 | 10 |
+| After, default | 12/12 | 0 | 12/12 | 0 |
+| After, every suggestion checked | 12/12 | 0 | 2/12 | 10 |
+
+The ten extra masks were eight phone predictions and two card predictions. The update leaves them unchecked. The name in test 05 now includes the entire compound surname. The tests include an identical print reference and phone, payment and terminal-like references, Ukrainian document labels, timestamps, software versions and byte counts. On these tests, checking everything would obscure ten harmless fields. On the older suites some damaged contacts still need those optional masks.
+
+The original 85 screenshots matched all P036 fingerprints. Default coverage remained 672/717 occurrences across 65 complete images. Enabling the 45 optional masks on 20 images gave 717/717 and 85/85. All 245 controls stayed clear in both modes. No unmatched masks. Edge checked 65,753,759 default pixels including 2,065,674 masked pixels, plus 14,793,339 review pixels. The new eight tests also checked each optional box on and off individually. Preview, decoded PNG and intercepted Copy agreed. Native clipboard writes and Save dialogs were intercepted.
+
+### Reproduce on the prepared Windows checkout
+
+Run `npm.cmd test` and use the Rust test executable printed by Cargo in both commands.
+
+```powershell
+node scripts/test.mjs --p045-exports "<test executable>"
+node scripts/test.mjs --exports "<test executable>"
+```
+
+To compare builds with the same ignored Rust fixture reader, run `node scripts/check_p045.mjs "<before>" "<after>"`. It generates only fictional PNGs in the ignored test workspace. The before detector used the screenshot source from immediately before P045 with the test reader added. The older reference fingerprints and labels were kept unchanged. These synthetic cases were used during development. They do not measure accuracy on unfamiliar screens, difficult OCR or different fonts.
+
+## P046 · Screenshot baseline
+
+[30 unfamiliar screenshots](PrivacyBro-Scenes/RESULTS.md) scored against unchanged P045. Defaults covered 33/50 completely with 31 extra masks and 16/40 clear controls. All suggestions covered 34/50 with 38 extras. Seven of 11 partial matches had 1–12 exposed ink pixels. Four left hundreds uncovered.
+
+## P046 · Screenshot improvements
+
+[Side-by-side viewer](PrivacyBro-Scenes/COMPARE.html) · [Per-image results](PrivacyBro-Scenes/AFTER.md) · [Original baseline](PrivacyBro-Scenes/RESULTS.md)
+
+The same 30 fictional images and saved P045 predictions are used in both comparisons. Strict coverage means the correct type covers all measured foreground pixels. A control is an unrelated field that should stay visible.
+
+| Default selection | Before | After |
+|---|---:|---:|
+| Correctly covered fields in original rectangles | 33/50 | 41/50 |
+| Correctly covered fields using value-only ink | 40/50 | 50/50 |
+| Complete names using value-only ink | 17/24 | 24/24 |
+| Exposed value pixels across all types | 7,284 | 0 |
+| Controls left clear | 16/40 | 40/40 |
+| Extra automatic masks | 31 | 0 |
+| Screens passing all checks using value-only ink | 8/30 | 30/30 |
+
+The renderer reproduced each frozen PNG byte for byte. It then hid only the values and compared every pixel at the original contrast threshold. Nine sensitive boxes included 34 pixels from outside their values, and seven controls included 27 such pixels. No value pixels were added or fell outside the original boxes. This explains the nine remaining partials on the original test. On these 30 examples, selecting every optional suggestion would add 30 extra masks and cover 29 controls without improving coverage. Review them individually.
+
+Three examples to try in the viewer
+
+- **03 · Batch inspection** previously left part of the name visible. The new mask includes the initials and surname.
+- **21 · Boarding pass** previously missed both the name and passport. The sparse-form retry recovered both while the unrelated number stayed clear.
+- **26 · End of day** had four extra automatic masks. All three lookalike values now stay visible by default.
+
+An isolated experiment disabled only the final ink expansion. None of these 30 images needed it after the detection fixes. A separate controlled check used the same synthetic email at four Arial sizes from 24 to 48 pixels on light and dark backgrounds. Simulating a word box clipped by four to eight pixels left 1,178 pixels exposed with the ordinary padding. Measuring connected ink covered all of them without reaching the neighboring word. The tests exercise a known clipping error. They do not measure how often it occurs naturally.
+
+The editor check compared 31,584,000 preview and saved pixels across all 30 images, and a further 24,214,400 pixels across the 23 screens with optional suggestions. Copy and Save returned identical bytes. The browser intercepted both actions in memory.
+
+To reproduce the checks on the prepared Windows development machine with the locked GNU Rust dependencies, run the following from the project root. The value-layer check requires the same Edge and font rendering. The scanner and scorer verification commands read the frozen files without replacing them.
+
+```powershell
+npm.cmd test
+node scripts/scenes.mjs --value-ink
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/benchmark_screens.ps1
+.venv/Scripts/python.exe -B scripts/run_p046.py --after --verify
+.venv/Scripts/python.exe -B scripts/score_p046.py --after --verify
+node scripts/test.mjs --p046-exports
+node scripts/test.mjs --p045-exports "<test executable>"
+node scripts/test.mjs --exports "<test executable>"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/benchmark_text.ps1 -P044
+node scripts/check_p042.mjs --p044 --verify
+```
+
+The two commands with a test executable use the path printed by Cargo. To rebuild just the comparison viewer from stored coordinates, run `.venv/Scripts/python.exe -B scripts/compare_p046.py`. The data informed development. Unseen material, different scripts, lower contrast, touching letters and unusual layouts still require human review.
+
+### P046 regression checks
+
+All 85 earlier images matched their original P036 mask fingerprints, including order, category, tier, geometry and initial selection. Default coverage stayed at 672/717. The remaining 45 damaged copies were available for review. Including them covered 717/717 and left all 245 controls clear. The editor compared 65,753,759 pixels by default and 14,793,339 more on the 20 images with suggestions. The eight P045 probes retained 12/12 targets and 12/12 clear controls by default, with 10 successful individual opt-ins and reversals.
+
+All 420 text documents reproduced the existing P044 comparison, with 878/919 exact by default and all 613 controls clear. The Windows test command passed the frontend build, editor checks, 20 Python tests and 73 Rust tests. Four optional Rust tests were omitted in the normal run. Two of those were exercised separately by the screenshot checks.
+
+## P047 · Unseen screenshot baseline
+
+The unchanged P046 scanner covered 39/50 fields fully, 4 partly and missed 7. It left 23/40 controls clear and added 21 extra masks. Eight of 30 screens passed. Names accounted for ten of the eleven incomplete fields. Selecting all suggestions covered one ID under another category and left only four controls clear. See the [results](PrivacyBro-Frontier/RESULTS.md) and [viewer](PrivacyBro-Frontier/REVIEW.html). The ten new layout families each have three variations. These synthetic examples deliberately stress known risks and lack independent human review.
+
+## P048 · Numerical context and international names
+
+All 153 synthetic screenshots and 420 synthetic texts were rescanned locally on Windows. Before uses the saved P047 Frontier results, P046 Scenes value-only measurements, P045 probes, P036 fingerprints and P044 text predictions. The P044 predictions were also reproduced before the text change. The fixtures informed development and have no independent human validation.
+
+| Screenshot set | Default full before → after | Default controls clear | All full before → after | All controls clear |
+|---|---:|---:|---:|---:|
+| Earlier 85 | 672 → 672 / 717 | 245 → 245 / 245 | 717 → 717 / 717 | 245 → 245 / 245 |
+| Eight probes | 12 → 12 / 12 | 12 → 12 / 12 | 12 → 12 / 12 | 2 → 2 / 12 |
+| [30 Scenes](PrivacyBro-Scenes/P048.md) | 50 → 50 / 50 | 40 → 40 / 40 | 50 → 50 / 50 | 11 → 24 / 40 |
+| [30 Frontier](PrivacyBro-Frontier/P048.md) | 39 → 50 / 50 | 23 → 40 / 40 | 39 → 50 / 50 | 4 → 40 / 40 |
+| **153 total** | **773 → 784 / 829** | **320 → 337 / 337** | **818 → 829 / 829** | **262 → 311 / 337** |
+
+Full means complete coverage under the expected category using each suite's original ink annotations, including the separate value layers on Scenes and Frontier. Controls are harmless fields that should remain visible. All means every optional suggestion is enabled. The earlier 85 masks matched every stored fingerprint. Their 45 intentionally damaged copies still need review. All 26 controls affected by enabling every suggestion are in Scenes and the eight probes.
+
+Frontier passed 8 → 30 of 30 by default. Strict name coverage rose from 15 to 25 of 25. Identity coverage rose from two to three of three. Default extra masks fell from 21 to zero and measured sensitive ink left visible fell from 5,934 pixels to zero. Under all suggestions, extras fell from 41 to zero on Frontier and 30 to 17 on Scenes. A pass requires full coverage, no extra masks and no affected controls. Open the [Frontier viewer](PrivacyBro-Frontier/P048.html) or [Scenes viewer](PrivacyBro-Scenes/P048.html) locally with the PNGs alongside it.
+
+[Text comparison and individual documents](PrivacyBro-Text-P044/P048.md)
+
+| 420 documents | Exact before → after | Fully hidden | Controls clear | Extras | Exposed documents |
+|---|---:|---:|---:|---:|---:|
+| Default | 878 → 878 / 919 | 879 → 879 | 613 → 613 / 613 | 0 → 0 | 28 → 28 |
+| All suggestions | 903 → 903 / 919 | 904 → 904 | 431 → 436 / 613 | 186 → 181 | 9 → 9 |
+
+Exact requires matching category and boundaries. Hidden allows any covering type. Even with every suggestion, two fields remain partial and thirteen are missed. Review each suggestion and inspect the result before sharing.
+
+### Reproduction on the prepared Windows checkout
+
+Run from the repository root. The screenshot runner renders the eight synthetic probes, reads only the benchmark folders and verifies the stored reports. The text runner checks each target, with and without suggestions, and all 840 replacements.
+
+~~~powershell
+npm.cmd test
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/benchmark_screens.ps1
+.venv/Scripts/python.exe -B -X utf8 scripts/compare_p048.py
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/benchmark_text.ps1 -P044
+node scripts/check_p042.mjs --p048 --verify
+~~~
+
+The frontend build, both editor checks, 20 Python tests and 75 active Rust tests passed. Four Rust tests were ignored by the standard command. Separate runs exercised sample_boxes and p045_boxes. Edge loaded both comparison pages across all 60 images and all three modes. No clean install, packaging or independent accuracy study was performed.
+
+## P049 · Text suggestion review
+
+[Full comparison and remaining errors by document](PrivacyBro-Text-P044/P049.md)
+
+The P048 baseline contained 207 unchecked suggestions. Of these, 181 touched no sensitive field. The new run kept all 26 suggestions that touched sensitive text and removed 115 false suggestions. The remaining 66 extras occur in 57 documents. All default positions, categories and tiers were unchanged.
+
+| Across 420 fabricated documents | P048 | P049 |
+|---|---:|---:|
+| False name suggestions | 93 | 39 |
+| False phone suggestions | 77 | 25 |
+| False card suggestions | 11 | 2 |
+| Total unchecked suggestions | 207 | 92 |
+| Exact by default | 878/919 | 878/919 |
+| Exact including suggestions | 903/919 | 903/919 |
+| Precision including suggestions | 83.1% | 92.9% |
+| Harmless fields clear including suggestions | 436/613 | 549/613 |
+| Perfect documents including suggestions | 274/420 | 353/420 |
+
+Precision here includes default masks. Among unchecked suggestions alone, 25 of 92 now match an exact target and one overlaps a target. Enabling everything still leaves two fields partially visible and thirteen missed across nine documents. These known synthetic inputs were used for development. No independent human validation.
+
+Run on the prepared Windows checkout with the existing local model.
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/benchmark_text.ps1 -P044
+node scripts/check_p042.mjs --p049 --verify
+npm.cmd test
+~~~
+
+The P044 flag builds the harness and exercises the latest collection. The P049 comparison covers all five collections. Two full production runs agreed. The report checks all 840 replacements, exact matches, individual covered positions and preservation of every suggestion overlapping any labelled target. The editor checks, 20 Python tests and 78 active Rust tests passed. Four optional Rust tests were ignored. The screenshot corpus was outside this text-only comparison.
+
+## P050 · Fresh text challenge
+
+[Scorecard](PrivacyBro-Text-P050/RESULTS.md) · [Offline viewer](PrivacyBro-Text-P050/REVIEW.html) · [ZIP](PrivacyBro-Text-P050.zip)
+
+The unchanged P049 scanner returned 137/161 exact by default and 146/161 with all suggestions. Exposure affected 20/120 and 12/120 documents respectively. Nine extra defaults and 48 additional false suggestions were found. Names accounted for 39 of those 48. This is a separate challenge set. The original 420 texts were excluded. The frozen predictions reproduced, all 240 replacements and 240 offline viewer states matched, and Edge verified 120 previews, 96 intercepted default copies, 24 disabled copies and 49 individual opt-ins.
+
+Run these commands from the prepared checkout with the built UI and local model.
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/benchmark_text.ps1 -P050
+node scripts/test.mjs --text-exports --p050 --verify
+node scripts/review_p050.mjs
+~~~
+
+The last command rebuilds the viewer from the saved predictions. No detector tuning or independent human validation.
+
+## P051 · International names and text suggestions
+
+[Full results, per-set comparisons and remaining errors](PrivacyBro-Text-P050/P051.md). Rebuild and verify on the prepared Windows development machine with `& scripts/benchmark_text.ps1 -P051`.
+
+| All 540 texts | Before | After |
+| --- | ---: | ---: |
+| Exact default matches out of 1,080 | 1,015 | 1,039 |
+| Fully hidden by default | 1,018 | 1,040 |
+| Default extras | 9 | 0 |
+| False unchecked suggestions | 114 | 63 |
+| Exact with every suggestion | 1,049 | 1,064 |
+| Fully hidden with every suggestion | 1,053 | 1,065 |
+
+The 120 P050 texts went from 137 to 161 exact default matches out of 161. Earlier default results stayed at 878 of 919. The earlier texts still have 39 visible and one partly covered target by default, along with one category or boundary error on a fully hidden target. These synthetic examples informed development. They do not measure performance on unseen documents.

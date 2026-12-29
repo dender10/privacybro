@@ -1,0 +1,1 @@
+Passenger surname and given name separated by comma: KIM, Min Seo. Destination Ocean Terminal.

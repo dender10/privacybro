@@ -1,0 +1,4 @@
+The entry for Béla Szűcs came through without the first zero. Дані з паперової анкети нижче.
+ID-картка № 019260784
+Registration no. 019260748
+Please keep both as strings in the export.
