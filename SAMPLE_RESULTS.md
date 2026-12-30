@@ -562,3 +562,33 @@ The last command rebuilds the viewer from the saved predictions. No detector tun
 | Fully hidden with every suggestion | 1,053 | 1,065 |
 
 The 120 P050 texts went from 137 to 161 exact default matches out of 161. Earlier default results stayed at 878 of 919. The earlier texts still have 39 visible and one partly covered target by default, along with one category or boundary error on a fully hidden target. These synthetic examples informed development. They do not measure performance on unseen documents.
+
+## P052 · Performance baseline
+
+[P052 timings and reproduction steps](PrivacyBro-Performance-P052/P052.md). On one Windows 10 Core i5-8250U machine, the median warm scan took 0.67 ms for the 540 texts and 1,034.02 ms for the 153 screenshots. P95 was 60.34 ms and 2,569.48 ms respectively. The text model was needed on 211 texts. The first model-backed text took 3.57 seconds and first screenshot 6.90 seconds. Timings exclude clipboard, display and export. The proposed budgets are goals and the synthetic workload is not representative of every machine or document.
+
+## P053 · Paired optimization results
+
+[Timings, field counts and limitations](PrivacyBro-Performance-P053/P053.md). The same laptop ran all 540 texts and 153 screenshots before and after optimization. Warm total text time fell from 10.50 to 8.66 seconds and warm screenshot time from 198.72 to 162.70 seconds. Text median rose from 0.76 to 0.87 ms while P95 fell from 72.34 to 62.19 ms. Text worker CPU time increased from 22.8 to 35.5 seconds. Screenshot median fell from 1,121 to 872 ms. Just 26 screenshots finished under 500 ms.
+
+All text hits matched P051 and all screenshot masks matched the fresh baseline. Exact default text matches stayed at 1,039 of 1,080. Full default screenshot fields stayed at 784 of 829. Selecting all suggestions covered all 829 fields and added 27 extra masks. No default extras on either set. Verified 82 Rust tests with four ignored, 23 Python tests, both editor checks, and the production frontend build. This is a local scanner benchmark on synthetic examples.
+
+## P053.1 · Worker lifecycle verification
+
+The frontend and Windows development build passed. The suite passed 83 Rust tests with four ignored, 23 Python tests and both editor checks. Edge verified cancellation, mode changes, a failed save, Ukrainian labels and compact layout. WebView2 verified that the native dialog loaded Balanced and saved Memory Saver in an isolated settings file.
+
+The Rust lifecycle test asserted the 900-second production timeout and used a 500 ms test interval to exercise actual worker eviction, restart and scan protection. Masks for the same synthetic Frontier image matched before and after idle expiry, in Performance and in Memory Saver. The test reopened the saved mode. This is a functional check. It does not replace the P053 benchmark or measure new startup times.
+
+## P053.2 · Shared local model
+
+[Full comparison and reproduction steps](PrivacyBro-Performance-P053.2/P053.2.md)
+
+Windows desktop worker working sets after the sample screenshot were 476.8 → 262.2 MiB in Performance and 477.2 → 261.3 MiB in Balanced. Memory Saver peak worker usage dropped from 291.0 to 268.9 MiB for text and 343.0 to 316.9 MiB for the screenshot. Its idle worker usage stayed zero. Total app working set for the Memory Saver screenshot was 610.7 → 614.6 MiB. The desktop test checked each mode on two examples. The full corpus used a persistent scanner.
+
+All 540 text predictions and 153 screenshot mask sets matched. Default coverage stayed at 1,039/1,080 and 784/829 respectively with zero extras. Including suggestions gave 1,064/1,080 and 829/829 with 63 and 27 extras.
+
+Warm batch time for texts changed from 9.46 to 9.49 seconds and screenshots from 173.79 to 263.68 seconds in runs hours apart. Alternating separate and shared workers on the final code gave 9.89 → 10.13 seconds and 335.73 → 330.43 seconds. Both paired intervals include zero. Startup also varied substantially. Speed parity remains unverified.
+
+## P053.3 · Screenshot latency
+
+The preloaded scanner processed 153 synthetic screenshots in 230.34 seconds, down from 262.07 seconds (12.1%). Median time fell from 1,532 to 1,400 ms and P95 from 4,004 to 3,227 ms. 119 images were faster. Every mask matched P053.2. The same pixel scores apply, with 784/829 default targets, 829/829 with suggestions, zero default extras and 27 optional extras. [Matched timing report](PrivacyBro-Performance-P053.3/P053.3.md). These are warm scanner times. Startup, clipboard operations and rendering were excluded.

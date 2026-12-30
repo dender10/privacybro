@@ -1,4 +1,11 @@
 const en = {
+  engineSettings: 'Scanner settings', saveMode: 'Save', modeDefault: 'Default',
+  modeIntro: 'Choose when to load the local scanning engines. All modes use the same detection rules.',
+  performance: 'Performance', balanced: 'Balanced', memorySaver: 'Memory Saver',
+  performanceDetail: 'Load both engines at startup and keep them ready until you quit. Uses the most memory.',
+  balancedDetail: 'Load both engines at startup. Release them after 15 minutes without a scan, then reload as needed.',
+  memoryDetail: 'Load engines only when needed and release them after each scan. Scans may take longer.',
+  modeError: 'Could not save the setting. Your previous mode is still active.',
   reviewCopy: 'Review contains the original text. Copy from Preview.', editToPaste: 'Choose Edit to paste more text.',
   screenshot: 'Screenshot', plainText: 'Text', redactText: 'Redact text', edit: 'Edit', cancel: 'Cancel',
   clearText: 'Clear text', discardText: 'Discard this text and its redactions?',
@@ -36,6 +43,13 @@ const en = {
   replace: 'Close this screenshot and discard its masks?', hidden: 'Hidden in preview', visible: 'Visible in preview'
 }
 const uk: typeof en = {
+  engineSettings: 'Налаштування сканера', saveMode: 'Зберегти', modeDefault: 'Типово',
+  modeIntro: 'Виберіть, коли завантажувати локальні модулі сканування. Усі режими використовують однакові правила виявлення.',
+  performance: 'Продуктивність', balanced: 'Збалансований', memorySaver: 'Економія пам’яті',
+  performanceDetail: 'Завантажувати обидва модулі під час запуску й тримати їх у пам’яті до закриття програми. Потребує найбільше пам’яті.',
+  balancedDetail: 'Завантажувати обидва модулі під час запуску. Через 15 хвилин без сканувань вивантажувати їх і завантажувати знову за потреби.',
+  memoryDetail: 'Завантажувати модулі за потреби й вивантажувати після кожного сканування. Сканування може тривати довше.',
+  modeError: 'Не вдалося зберегти налаштування. Попередній режим залишається активним.',
   reviewCopy: 'Тут показано оригінал. Копіюйте результат із розділу «Перегляд».', editToPaste: 'Щоб вставити текст, виберіть «Змінити».',
   screenshot: 'Знімок', plainText: 'Текст', redactText: 'Приховати дані в тексті', edit: 'Змінити', cancel: 'Скасувати',
   clearText: 'Очистити текст', discardText: 'Видалити текст і всі його позначки?',

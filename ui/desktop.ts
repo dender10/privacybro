@@ -3,6 +3,10 @@ import { type Mask, decode, png, redactedPng } from './image'
 import type { ScanResult } from './screenshot'
 import type { Match } from './text'
 
+export type EngineMode = 'performance' | 'balanced' | 'memorySaver'
+export const engineMode = () => invoke<EngineMode>('engine_mode')
+export const setEngineMode = (mode: EngineMode) => invoke<void>('set_engine_mode', {mode})
+
 export const pasteText = () => invoke<string>('paste_text')
 export const scanText = (text: string) => invoke<Match[]>('scan_text',{text})
 export const copyText = (text: string) => invoke<void>('copy_text',{text})

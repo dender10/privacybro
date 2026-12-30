@@ -310,6 +310,81 @@ class OcrTests(unittest.TestCase):
                 retry_sparse_page(rows, gray, reader)
             reader.SetPageSegMode.assert_called_with(tess.PSM.AUTO)
 
+    def test_channel_range_matches_numpy_on_crops(self):
+        from ocr import channel_range
+        rgb = np.random.default_rng(53).integers(0, 256, (49, 81, 3), dtype=np.uint8)
+        for patch in (rgb, rgb[::3, ::3], rgb[:1, :1]):
+            spread, low = channel_range(patch)
+            np.testing.assert_array_equal(low, patch.min(axis=2))
+            np.testing.assert_array_equal(spread, np.ptp(patch, axis=2))
+
+    def test_utf16_candidate_keeps_adjacent_words_across_boundaries(self):
+        from text_people import WORD, relevant_words
+        text = "🎨 one two Sara Vega three four"
+        units = [0]
+        for char in text:
+            units.append(units[-1] + 1 + (ord(char) > 65535))
+        start = units[text.index("Sara")]
+        words = list(WORD.finditer(text))
+        self.assertEqual(relevant_words(words, units, [(start, start + 9)]), {2, 3, 4, 5})
+
+    def test_sparse_windows_keep_both_overlapping_observations(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from text_people import person_ranges
+        windows = [SimpleNamespace(ids=[0,1,2,3], word_ids=ids, attention_mask=[1]*4)
+                   for ids in ([0,1,2,3], [3,4,5,6], [6,7,8,9])]
+        windows[0].overflowing = windows[1:]
+        model = Mock(person=[1,2])
+        model.tokenizer.encode.return_value = windows[0]
+        model.session.run.return_value = [np.zeros((1,4,5))]
+        person_ranges(model, "a b c d e f g h i j", [(2,5)])
+        self.assertEqual(model.session.run.call_count, 2)
+
+    def test_name_reuse_requires_exact_context_and_respects_budget(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from people import People
+
+        model = People()
+        model.session = Mock()
+        model.person = [1, 2]
+        model.tokenizer = Mock()
+        model.tokenizer.encode.return_value = SimpleNamespace(
+            ids=[0, 1, 2, 3], attention_mask=[1]*4, word_ids=[None, 0, 1, None])
+        model.session.run.return_value = [np.zeros((1, 4, 3))]
+        cache = {}
+
+        def row(last):
+            return [{"text": "Ada"}, {"text": last}]
+
+        original = row("Hill")
+        self.assertEqual(model.score([original], cache)[0], "model")
+        final = [row("Hill"), row("Hall")]
+        self.assertEqual(model.score(final, cache)[0], "model")
+        self.assertEqual(final[0], original)
+        self.assertEqual(model.session.run.call_count, 2)
+        repeated = [row("Hill") for _ in range(513)]
+        self.assertEqual(model.score(repeated, cache)[0], "partial")
+        self.assertIn("person", repeated[511][0])
+        self.assertNotIn("person", repeated[512][0])
+        self.assertEqual(model.session.run.call_count, 2)
+
+    def test_screenshot_does_not_reuse_another_requests_names(self):
+        from ocr import ImageScanner
+        from unittest.mock import Mock
+
+        scanner = ImageScanner()
+        model = Mock(unavailable=False)
+        model.score.return_value = ("model", 0, 0)
+        for _ in range(2):
+            scanner.request(fixture(), model)
+        caches = [call.args[1] for call in model.score.call_args_list]
+        self.assertEqual(len(caches), 4)
+        self.assertIs(caches[0], caches[1])
+        self.assertIs(caches[2], caches[3])
+        self.assertIsNot(caches[1], caches[2])
+
     def test_empty(self):
         black = np.zeros((100, 100, 3), np.uint8)
         gray, ready = preprocess(black)

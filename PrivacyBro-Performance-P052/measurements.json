@@ -1,0 +1,6362 @@
+{
+  "seconds": 220.54756109998561,
+  "logical": 8,
+  "resources": {
+    "scanner": {
+      "peak": 29.828125,
+      "rss": 29.80859375,
+      "cpu": 1.921875
+    },
+    "text_people": {
+      "peak": 290.69140625,
+      "rss": 215.2578125,
+      "cpu": 19.546875
+    },
+    "ocr": {
+      "peak": 342.578125,
+      "rss": 283.5078125,
+      "cpu": 231.71875
+    }
+  },
+  "rows": [
+    {
+      "chars": 258,
+      "cold": true,
+      "id": "P039/01.txt",
+      "model_request": 0.0,
+      "ms": 163.5297,
+      "rules": 163.5028
+    },
+    {
+      "chars": 258,
+      "cold": false,
+      "id": "P039/01.txt",
+      "model_request": 0.0,
+      "ms": 1.2979999999999998,
+      "rules": 1.2968000000000002
+    },
+    {
+      "chars": 225,
+      "cold": false,
+      "id": "P039/02.txt",
+      "model_request": 0.0,
+      "ms": 0.6424,
+      "rules": 0.6416
+    },
+    {
+      "chars": 227,
+      "cold": false,
+      "id": "P039/03.txt",
+      "model_request": 0.0,
+      "ms": 0.1095,
+      "rules": 0.10900000000000001
+    },
+    {
+      "chars": 213,
+      "cold": false,
+      "id": "P039/04.txt",
+      "model_request": 0.0,
+      "ms": 0.4278,
+      "rules": 0.4274
+    },
+    {
+      "chars": 206,
+      "cold": false,
+      "id": "P039/05.txt",
+      "model_request": 0.0,
+      "ms": 0.3017,
+      "rules": 0.3012
+    },
+    {
+      "chars": 215,
+      "cold": false,
+      "id": "P039/06.txt",
+      "model_request": 0.0,
+      "ms": 0.0849,
+      "rules": 0.0844
+    },
+    {
+      "chars": 197,
+      "cold": false,
+      "id": "P039/07.txt",
+      "model_request": 0.0,
+      "ms": 0.3173,
+      "rules": 0.3169
+    },
+    {
+      "chars": 222,
+      "cold": false,
+      "id": "P039/08.txt",
+      "model_request": 0.0,
+      "ms": 0.1134,
+      "rules": 0.11299999999999999
+    },
+    {
+      "chars": 183,
+      "cold": false,
+      "id": "P039/09.txt",
+      "model_request": 0.0,
+      "ms": 0.36719999999999997,
+      "rules": 0.3667
+    },
+    {
+      "chars": 219,
+      "cold": false,
+      "id": "P039/10.txt",
+      "model_request": 0.0,
+      "ms": 0.3088,
+      "rules": 0.3083
+    },
+    {
+      "chars": 249,
+      "cold": false,
+      "id": "P039/11.txt",
+      "model_request": 0.0,
+      "ms": 0.1034,
+      "rules": 0.1031
+    },
+    {
+      "chars": 233,
+      "cold": false,
+      "id": "P039/12.txt",
+      "model_request": 0.0,
+      "ms": 0.5307000000000001,
+      "rules": 0.5303
+    },
+    {
+      "chars": 207,
+      "cold": false,
+      "id": "P039/13.txt",
+      "model_request": 0.0,
+      "ms": 0.07629999999999999,
+      "rules": 0.0759
+    },
+    {
+      "chars": 217,
+      "cold": false,
+      "id": "P039/14.txt",
+      "model_request": 0.0,
+      "ms": 0.3688,
+      "rules": 0.3681
+    },
+    {
+      "chars": 178,
+      "cold": false,
+      "id": "P039/15.txt",
+      "model_request": 0.0,
+      "ms": 0.3185,
+      "rules": 0.318
+    },
+    {
+      "chars": 182,
+      "cold": false,
+      "id": "P039/16.txt",
+      "model_request": 0.0,
+      "ms": 0.0924,
+      "rules": 0.0919
+    },
+    {
+      "chars": 182,
+      "cold": false,
+      "id": "P039/17.txt",
+      "model_request": 0.0,
+      "ms": 0.414,
+      "rules": 0.41340000000000005
+    },
+    {
+      "chars": 210,
+      "cold": false,
+      "id": "P039/18.txt",
+      "model_request": 0.0,
+      "ms": 0.1118,
+      "rules": 0.1114
+    },
+    {
+      "chars": 192,
+      "cold": false,
+      "id": "P039/19.txt",
+      "model_request": 0.0,
+      "ms": 0.8962,
+      "rules": 0.8949
+    },
+    {
+      "chars": 179,
+      "cold": false,
+      "id": "P039/20.txt",
+      "model_request": 0.0,
+      "ms": 0.5171,
+      "rules": 0.5163
+    },
+    {
+      "chars": 172,
+      "cold": false,
+      "id": "P039/21.txt",
+      "model_request": 0.0,
+      "ms": 0.5862,
+      "rules": 0.5852999999999999
+    },
+    {
+      "chars": 188,
+      "cold": false,
+      "id": "P039/22.txt",
+      "model_request": 0.0,
+      "ms": 0.5105,
+      "rules": 0.5096
+    },
+    {
+      "chars": 189,
+      "cold": false,
+      "id": "P039/23.txt",
+      "model_request": 0.0,
+      "ms": 0.42260000000000003,
+      "rules": 0.4214
+    },
+    {
+      "chars": 188,
+      "cold": false,
+      "id": "P039/24.txt",
+      "model_request": 0.0,
+      "ms": 0.5438,
+      "rules": 0.5423
+    },
+    {
+      "chars": 226,
+      "cold": false,
+      "id": "P039/25.txt",
+      "model_request": 0.0,
+      "ms": 0.6728,
+      "rules": 0.6717
+    },
+    {
+      "chars": 214,
+      "cold": false,
+      "id": "P039/26.txt",
+      "model_request": 0.0,
+      "ms": 0.1153,
+      "rules": 0.1147
+    },
+    {
+      "chars": 180,
+      "cold": false,
+      "id": "P039/27.txt",
+      "model_request": 0.0,
+      "ms": 0.4996,
+      "rules": 0.499
+    },
+    {
+      "chars": 173,
+      "cold": false,
+      "id": "P039/28.txt",
+      "model_request": 0.0,
+      "ms": 0.0948,
+      "rules": 0.0943
+    },
+    {
+      "chars": 158,
+      "cold": false,
+      "id": "P039/29.txt",
+      "model_request": 0.0,
+      "ms": 0.43839999999999996,
+      "rules": 0.4378
+    },
+    {
+      "chars": 164,
+      "cold": false,
+      "id": "P039/30.txt",
+      "model_request": 0.0,
+      "ms": 0.30210000000000004,
+      "rules": 0.3014
+    },
+    {
+      "chars": 213,
+      "cold": false,
+      "id": "P040/01.txt",
+      "model_request": 0.0,
+      "ms": 0.31829999999999997,
+      "rules": 0.31760000000000005
+    },
+    {
+      "chars": 197,
+      "cold": false,
+      "id": "P040/02.txt",
+      "model_request": 0.0,
+      "ms": 0.9052,
+      "rules": 0.9045000000000001
+    },
+    {
+      "chars": 197,
+      "cold": false,
+      "id": "P040/03.txt",
+      "model_request": 0.0,
+      "ms": 0.5185,
+      "rules": 0.5178
+    },
+    {
+      "chars": 147,
+      "cold": false,
+      "id": "P040/04.txt",
+      "model_request": 0.0,
+      "ms": 0.7491000000000001,
+      "rules": 0.7482
+    },
+    {
+      "chars": 183,
+      "cold": false,
+      "id": "P040/05.txt",
+      "model_request": 0.0,
+      "ms": 0.7846,
+      "rules": 0.7831
+    },
+    {
+      "chars": 183,
+      "cold": false,
+      "id": "P040/06.txt",
+      "model_request": 0.0,
+      "ms": 0.14579999999999999,
+      "rules": 0.1449
+    },
+    {
+      "chars": 210,
+      "cold": false,
+      "id": "P040/07.txt",
+      "model_request": 0.0,
+      "ms": 0.4622,
+      "rules": 0.4614
+    },
+    {
+      "chars": 178,
+      "cold": false,
+      "id": "P040/08.txt",
+      "model_request": 0.0,
+      "ms": 0.1115,
+      "rules": 0.11069999999999999
+    },
+    {
+      "chars": 196,
+      "cold": false,
+      "id": "P040/09.txt",
+      "model_request": 0.0,
+      "ms": 0.7771,
+      "rules": 0.776
+    },
+    {
+      "chars": 188,
+      "cold": false,
+      "id": "P040/10.txt",
+      "model_request": 0.0,
+      "ms": 0.1036,
+      "rules": 0.1027
+    },
+    {
+      "chars": 197,
+      "cold": false,
+      "id": "P040/11.txt",
+      "model_request": 0.0,
+      "ms": 0.7125,
+      "rules": 0.7114
+    },
+    {
+      "chars": 177,
+      "cold": false,
+      "id": "P040/12.txt",
+      "model_request": 0.0,
+      "ms": 0.2452,
+      "rules": 0.24420000000000003
+    },
+    {
+      "chars": 140,
+      "cold": false,
+      "id": "P040/13.txt",
+      "model_request": 0.0,
+      "ms": 0.35750000000000004,
+      "rules": 0.3565
+    },
+    {
+      "chars": 154,
+      "cold": false,
+      "id": "P040/14.txt",
+      "model_request": 0.0,
+      "ms": 0.6332,
+      "rules": 0.6322
+    },
+    {
+      "chars": 238,
+      "cold": false,
+      "id": "P040/15.txt",
+      "model_request": 0.0,
+      "ms": 0.1421,
+      "rules": 0.14100000000000001
+    },
+    {
+      "chars": 190,
+      "cold": false,
+      "id": "P040/16.txt",
+      "model_request": 0.0,
+      "ms": 0.7086,
+      "rules": 0.7073
+    },
+    {
+      "chars": 184,
+      "cold": false,
+      "id": "P040/17.txt",
+      "model_request": 0.0,
+      "ms": 0.46299999999999997,
+      "rules": 0.46190000000000003
+    },
+    {
+      "chars": 139,
+      "cold": false,
+      "id": "P040/18.txt",
+      "model_request": 0.0,
+      "ms": 0.6209,
+      "rules": 0.62
+    },
+    {
+      "chars": 165,
+      "cold": false,
+      "id": "P040/19.txt",
+      "model_request": 0.0,
+      "ms": 0.5519000000000001,
+      "rules": 0.5508000000000001
+    },
+    {
+      "chars": 166,
+      "cold": false,
+      "id": "P040/20.txt",
+      "model_request": 0.0,
+      "ms": 0.12840000000000001,
+      "rules": 0.1275
+    },
+    {
+      "chars": 170,
+      "cold": false,
+      "id": "P040/21.txt",
+      "model_request": 0.0,
+      "ms": 0.5952000000000001,
+      "rules": 0.5939
+    },
+    {
+      "chars": 206,
+      "cold": false,
+      "id": "P040/22.txt",
+      "model_request": 0.0,
+      "ms": 0.4086,
+      "rules": 0.4075
+    },
+    {
+      "chars": 191,
+      "cold": false,
+      "id": "P040/23.txt",
+      "model_request": 0.0,
+      "ms": 0.8162,
+      "rules": 0.8151999999999999
+    },
+    {
+      "chars": 187,
+      "cold": false,
+      "id": "P040/24.txt",
+      "model_request": 0.0,
+      "ms": 0.5781000000000001,
+      "rules": 0.5770000000000001
+    },
+    {
+      "chars": 152,
+      "cold": false,
+      "id": "P040/25.txt",
+      "model_request": 0.0,
+      "ms": 0.31179999999999997,
+      "rules": 0.3109
+    },
+    {
+      "chars": 150,
+      "cold": false,
+      "id": "P040/26.txt",
+      "model_request": 0.0,
+      "ms": 0.5015,
+      "rules": 0.5006999999999999
+    },
+    {
+      "chars": 111,
+      "cold": false,
+      "id": "P040/27.txt",
+      "model_request": 0.0,
+      "ms": 0.2475,
+      "rules": 0.24630000000000002
+    },
+    {
+      "chars": 135,
+      "cold": false,
+      "id": "P040/28.txt",
+      "model_request": 0.0,
+      "ms": 0.3379,
+      "rules": 0.3368
+    },
+    {
+      "chars": 157,
+      "cold": false,
+      "id": "P040/29.txt",
+      "model_request": 0.0,
+      "ms": 0.584,
+      "rules": 0.5831000000000001
+    },
+    {
+      "chars": 147,
+      "cold": false,
+      "id": "P040/30.txt",
+      "model_request": 0.0,
+      "ms": 0.4342,
+      "rules": 0.4328
+    },
+    {
+      "chars": 244,
+      "cold": true,
+      "id": "P041/001.txt",
+      "model_request": 3565.9587,
+      "ms": 3566.1895,
+      "rules": 0.2285
+    },
+    {
+      "chars": 244,
+      "cold": false,
+      "id": "P041/001.txt",
+      "model_request": 65.7667,
+      "ms": 66.07879999999999,
+      "rules": 0.3096
+    },
+    {
+      "chars": 191,
+      "cold": false,
+      "id": "P041/002.txt",
+      "model_request": 51.5972,
+      "ms": 52.5321,
+      "rules": 0.9327
+    },
+    {
+      "chars": 143,
+      "cold": false,
+      "id": "P041/003.txt",
+      "model_request": 33.5986,
+      "ms": 40.073299999999996,
+      "rules": 0.3216
+    },
+    {
+      "chars": 158,
+      "cold": false,
+      "id": "P041/004.txt",
+      "model_request": 0.0,
+      "ms": 0.2581,
+      "rules": 0.25730000000000003
+    },
+    {
+      "chars": 167,
+      "cold": false,
+      "id": "P041/005.txt",
+      "model_request": 0.0,
+      "ms": 0.7866000000000001,
+      "rules": 0.7858
+    },
+    {
+      "chars": 166,
+      "cold": false,
+      "id": "P041/006.txt",
+      "model_request": 28.452,
+      "ms": 28.7009,
+      "rules": 0.2271
+    },
+    {
+      "chars": 166,
+      "cold": false,
+      "id": "P041/007.txt",
+      "model_request": 0.0,
+      "ms": 0.49490000000000006,
+      "rules": 0.4942
+    },
+    {
+      "chars": 155,
+      "cold": false,
+      "id": "P041/008.txt",
+      "model_request": 0.0,
+      "ms": 0.4214,
+      "rules": 0.421
+    },
+    {
+      "chars": 158,
+      "cold": false,
+      "id": "P041/009.txt",
+      "model_request": 36.18770000000001,
+      "ms": 36.5604,
+      "rules": 0.2364
+    },
+    {
+      "chars": 142,
+      "cold": false,
+      "id": "P041/010.txt",
+      "model_request": 38.4225,
+      "ms": 38.9257,
+      "rules": 0.4169
+    },
+    {
+      "chars": 230,
+      "cold": false,
+      "id": "P041/011.txt",
+      "model_request": 52.786699999999996,
+      "ms": 53.1552,
+      "rules": 0.2695
+    },
+    {
+      "chars": 139,
+      "cold": false,
+      "id": "P041/012.txt",
+      "model_request": 0.0,
+      "ms": 0.4875,
+      "rules": 0.4869
+    },
+    {
+      "chars": 160,
+      "cold": false,
+      "id": "P041/013.txt",
+      "model_request": 38.6356,
+      "ms": 39.059400000000004,
+      "rules": 0.2535
+    },
+    {
+      "chars": 141,
+      "cold": false,
+      "id": "P041/014.txt",
+      "model_request": 0.0,
+      "ms": 0.6424,
+      "rules": 0.6417
+    },
+    {
+      "chars": 138,
+      "cold": false,
+      "id": "P041/015.txt",
+      "model_request": 36.0446,
+      "ms": 36.4192,
+      "rules": 0.3726
+    },
+    {
+      "chars": 156,
+      "cold": false,
+      "id": "P041/016.txt",
+      "model_request": 35.2739,
+      "ms": 35.5627,
+      "rules": 0.2868
+    },
+    {
+      "chars": 172,
+      "cold": false,
+      "id": "P041/017.txt",
+      "model_request": 48.0834,
+      "ms": 48.684400000000004,
+      "rules": 0.4685
+    },
+    {
+      "chars": 155,
+      "cold": false,
+      "id": "P041/018.txt",
+      "model_request": 0.0,
+      "ms": 0.7052999999999999,
+      "rules": 0.7047000000000001
+    },
+    {
+      "chars": 163,
+      "cold": false,
+      "id": "P041/019.txt",
+      "model_request": 38.076899999999995,
+      "ms": 38.6724,
+      "rules": 0.294
+    },
+    {
+      "chars": 179,
+      "cold": false,
+      "id": "P041/020.txt",
+      "model_request": 47.6392,
+      "ms": 48.4961,
+      "rules": 0.7069
+    },
+    {
+      "chars": 189,
+      "cold": false,
+      "id": "P041/021.txt",
+      "model_request": 0.0,
+      "ms": 7.3084,
+      "rules": 7.3074
+    },
+    {
+      "chars": 137,
+      "cold": false,
+      "id": "P041/022.txt",
+      "model_request": 38.8074,
+      "ms": 39.194199999999995,
+      "rules": 0.3848
+    },
+    {
+      "chars": 171,
+      "cold": false,
+      "id": "P041/023.txt",
+      "model_request": 0.0,
+      "ms": 0.34299999999999997,
+      "rules": 0.3424
+    },
+    {
+      "chars": 183,
+      "cold": false,
+      "id": "P041/024.txt",
+      "model_request": 0.0,
+      "ms": 0.16440000000000002,
+      "rules": 0.1638
+    },
+    {
+      "chars": 129,
+      "cold": false,
+      "id": "P041/025.txt",
+      "model_request": 0.0,
+      "ms": 0.325,
+      "rules": 0.3246
+    },
+    {
+      "chars": 150,
+      "cold": false,
+      "id": "P041/026.txt",
+      "model_request": 0.0,
+      "ms": 0.1414,
+      "rules": 0.14100000000000001
+    },
+    {
+      "chars": 144,
+      "cold": false,
+      "id": "P041/027.txt",
+      "model_request": 42.740300000000005,
+      "ms": 43.3461,
+      "rules": 0.4325
+    },
+    {
+      "chars": 163,
+      "cold": false,
+      "id": "P041/028.txt",
+      "model_request": 51.2224,
+      "ms": 51.5106,
+      "rules": 0.2857
+    },
+    {
+      "chars": 161,
+      "cold": false,
+      "id": "P041/029.txt",
+      "model_request": 51.007799999999996,
+      "ms": 51.2385,
+      "rules": 0.2283
+    },
+    {
+      "chars": 135,
+      "cold": false,
+      "id": "P041/030.txt",
+      "model_request": 50.0944,
+      "ms": 50.782599999999995,
+      "rules": 0.6775
+    },
+    {
+      "chars": 186,
+      "cold": false,
+      "id": "P041/031.txt",
+      "model_request": 34.475899999999996,
+      "ms": 34.669,
+      "rules": 0.1907
+    },
+    {
+      "chars": 137,
+      "cold": false,
+      "id": "P041/032.txt",
+      "model_request": 0.0,
+      "ms": 0.3934,
+      "rules": 0.3929
+    },
+    {
+      "chars": 153,
+      "cold": false,
+      "id": "P041/033.txt",
+      "model_request": 0.0,
+      "ms": 0.2689,
+      "rules": 0.2684
+    },
+    {
+      "chars": 162,
+      "cold": false,
+      "id": "P041/034.txt",
+      "model_request": 0.0,
+      "ms": 0.29760000000000003,
+      "rules": 0.2966
+    },
+    {
+      "chars": 123,
+      "cold": false,
+      "id": "P041/035.txt",
+      "model_request": 45.8001,
+      "ms": 46.173100000000005,
+      "rules": 0.2964
+    },
+    {
+      "chars": 173,
+      "cold": false,
+      "id": "P041/036.txt",
+      "model_request": 0.0,
+      "ms": 0.25589999999999996,
+      "rules": 0.25520000000000004
+    },
+    {
+      "chars": 146,
+      "cold": false,
+      "id": "P041/037.txt",
+      "model_request": 0.0,
+      "ms": 0.4169,
+      "rules": 0.41619999999999996
+    },
+    {
+      "chars": 146,
+      "cold": false,
+      "id": "P041/038.txt",
+      "model_request": 48.2093,
+      "ms": 48.6559,
+      "rules": 0.4354
+    },
+    {
+      "chars": 178,
+      "cold": false,
+      "id": "P041/039.txt",
+      "model_request": 52.261799999999994,
+      "ms": 52.9484,
+      "rules": 0.6837
+    },
+    {
+      "chars": 129,
+      "cold": false,
+      "id": "P041/040.txt",
+      "model_request": 0.0,
+      "ms": 0.475,
+      "rules": 0.47419999999999995
+    },
+    {
+      "chars": 209,
+      "cold": false,
+      "id": "P041/041.txt",
+      "model_request": 0.0,
+      "ms": 0.32739999999999997,
+      "rules": 0.3268
+    },
+    {
+      "chars": 161,
+      "cold": false,
+      "id": "P041/042.txt",
+      "model_request": 0.0,
+      "ms": 0.4407,
+      "rules": 0.44020000000000004
+    },
+    {
+      "chars": 171,
+      "cold": false,
+      "id": "P041/043.txt",
+      "model_request": 0.0,
+      "ms": 2.1504,
+      "rules": 2.1499
+    },
+    {
+      "chars": 159,
+      "cold": false,
+      "id": "P041/044.txt",
+      "model_request": 36.2595,
+      "ms": 36.6472,
+      "rules": 0.3629
+    },
+    {
+      "chars": 168,
+      "cold": false,
+      "id": "P041/045.txt",
+      "model_request": 0.0,
+      "ms": 0.4436,
+      "rules": 0.4431
+    },
+    {
+      "chars": 201,
+      "cold": false,
+      "id": "P041/046.txt",
+      "model_request": 0.0,
+      "ms": 0.22599999999999998,
+      "rules": 0.2256
+    },
+    {
+      "chars": 152,
+      "cold": false,
+      "id": "P041/047.txt",
+      "model_request": 34.2851,
+      "ms": 34.708200000000005,
+      "rules": 0.4213
+    },
+    {
+      "chars": 170,
+      "cold": false,
+      "id": "P041/048.txt",
+      "model_request": 0.0,
+      "ms": 0.27,
+      "rules": 0.2694
+    },
+    {
+      "chars": 175,
+      "cold": false,
+      "id": "P041/049.txt",
+      "model_request": 0.0,
+      "ms": 0.2894,
+      "rules": 0.289
+    },
+    {
+      "chars": 156,
+      "cold": false,
+      "id": "P041/050.txt",
+      "model_request": 0.0,
+      "ms": 0.1682,
+      "rules": 0.16770000000000002
+    },
+    {
+      "chars": 158,
+      "cold": false,
+      "id": "P041/051.txt",
+      "model_request": 45.7687,
+      "ms": 46.118399999999994,
+      "rules": 0.3478
+    },
+    {
+      "chars": 182,
+      "cold": false,
+      "id": "P041/052.txt",
+      "model_request": 0.0,
+      "ms": 0.36729999999999996,
+      "rules": 0.3667
+    },
+    {
+      "chars": 176,
+      "cold": false,
+      "id": "P041/053.txt",
+      "model_request": 0.0,
+      "ms": 0.5117999999999999,
+      "rules": 0.5114
+    },
+    {
+      "chars": 173,
+      "cold": false,
+      "id": "P041/054.txt",
+      "model_request": 44.4142,
+      "ms": 44.7679,
+      "rules": 0.3436
+    },
+    {
+      "chars": 187,
+      "cold": false,
+      "id": "P041/055.txt",
+      "model_request": 0.0,
+      "ms": 0.8928999999999999,
+      "rules": 0.8924
+    },
+    {
+      "chars": 188,
+      "cold": false,
+      "id": "P041/056.txt",
+      "model_request": 0.0,
+      "ms": 0.5735,
+      "rules": 0.5730999999999999
+    },
+    {
+      "chars": 201,
+      "cold": false,
+      "id": "P041/057.txt",
+      "model_request": 0.0,
+      "ms": 0.11739999999999999,
+      "rules": 0.11699999999999999
+    },
+    {
+      "chars": 168,
+      "cold": false,
+      "id": "P041/058.txt",
+      "model_request": 0.0,
+      "ms": 0.2919,
+      "rules": 0.2915
+    },
+    {
+      "chars": 154,
+      "cold": false,
+      "id": "P041/059.txt",
+      "model_request": 40.658100000000005,
+      "ms": 41.0526,
+      "rules": 0.392
+    },
+    {
+      "chars": 213,
+      "cold": false,
+      "id": "P041/060.txt",
+      "model_request": 0.0,
+      "ms": 0.391,
+      "rules": 0.38989999999999997
+    },
+    {
+      "chars": 201,
+      "cold": false,
+      "id": "P041/061.txt",
+      "model_request": 0.0,
+      "ms": 1.1106,
+      "rules": 1.1096000000000001
+    },
+    {
+      "chars": 198,
+      "cold": false,
+      "id": "P041/062.txt",
+      "model_request": 55.448499999999996,
+      "ms": 57.6595,
+      "rules": 2.2072
+    },
+    {
+      "chars": 158,
+      "cold": false,
+      "id": "P041/063.txt",
+      "model_request": 0.0,
+      "ms": 0.4973,
+      "rules": 0.4967
+    },
+    {
+      "chars": 129,
+      "cold": false,
+      "id": "P041/064.txt",
+      "model_request": 49.8758,
+      "ms": 50.1529,
+      "rules": 0.2745
+    },
+    {
+      "chars": 198,
+      "cold": false,
+      "id": "P041/065.txt",
+      "model_request": 0.0,
+      "ms": 0.3196,
+      "rules": 0.3189
+    },
+    {
+      "chars": 167,
+      "cold": false,
+      "id": "P041/066.txt",
+      "model_request": 0.0,
+      "ms": 0.4557,
+      "rules": 0.4552
+    },
+    {
+      "chars": 207,
+      "cold": false,
+      "id": "P041/067.txt",
+      "model_request": 66.41579999999999,
+      "ms": 66.7273,
+      "rules": 0.2741
+    },
+    {
+      "chars": 192,
+      "cold": false,
+      "id": "P041/068.txt",
+      "model_request": 0.0,
+      "ms": 0.6364,
+      "rules": 0.6356
+    },
+    {
+      "chars": 111,
+      "cold": false,
+      "id": "P041/069.txt",
+      "model_request": 0.0,
+      "ms": 0.45489999999999997,
+      "rules": 0.4542
+    },
+    {
+      "chars": 196,
+      "cold": false,
+      "id": "P041/070.txt",
+      "model_request": 58.6744,
+      "ms": 59.038599999999995,
+      "rules": 0.3623
+    },
+    {
+      "chars": 138,
+      "cold": false,
+      "id": "P041/071.txt",
+      "model_request": 0.0,
+      "ms": 0.2938,
+      "rules": 0.2932
+    },
+    {
+      "chars": 193,
+      "cold": false,
+      "id": "P041/072.txt",
+      "model_request": 0.0,
+      "ms": 0.3753,
+      "rules": 0.3748
+    },
+    {
+      "chars": 184,
+      "cold": false,
+      "id": "P041/073.txt",
+      "model_request": 0.0,
+      "ms": 2.0067000000000004,
+      "rules": 2.0063
+    },
+    {
+      "chars": 181,
+      "cold": false,
+      "id": "P041/074.txt",
+      "model_request": 0.0,
+      "ms": 0.38699999999999996,
+      "rules": 0.3865
+    },
+    {
+      "chars": 148,
+      "cold": false,
+      "id": "P041/075.txt",
+      "model_request": 31.8067,
+      "ms": 32.1176,
+      "rules": 0.2511
+    },
+    {
+      "chars": 169,
+      "cold": false,
+      "id": "P041/076.txt",
+      "model_request": 0.0,
+      "ms": 0.30860000000000004,
+      "rules": 0.308
+    },
+    {
+      "chars": 180,
+      "cold": false,
+      "id": "P041/077.txt",
+      "model_request": 0.0,
+      "ms": 0.3774,
+      "rules": 0.3769
+    },
+    {
+      "chars": 178,
+      "cold": false,
+      "id": "P041/078.txt",
+      "model_request": 0.0,
+      "ms": 1.1045,
+      "rules": 1.1039
+    },
+    {
+      "chars": 146,
+      "cold": false,
+      "id": "P041/079.txt",
+      "model_request": 0.0,
+      "ms": 0.5241,
+      "rules": 0.5236999999999999
+    },
+    {
+      "chars": 140,
+      "cold": false,
+      "id": "P041/080.txt",
+      "model_request": 0.0,
+      "ms": 0.22870000000000001,
+      "rules": 0.2283
+    },
+    {
+      "chars": 188,
+      "cold": false,
+      "id": "P041/081.txt",
+      "model_request": 35.5333,
+      "ms": 35.8558,
+      "rules": 0.3199
+    },
+    {
+      "chars": 321,
+      "cold": false,
+      "id": "P041/082.txt",
+      "model_request": 0.0,
+      "ms": 1.8415000000000001,
+      "rules": 1.8397999999999999
+    },
+    {
+      "chars": 423,
+      "cold": false,
+      "id": "P041/083.txt",
+      "model_request": 80.3262,
+      "ms": 81.3663,
+      "rules": 0.9978
+    },
+    {
+      "chars": 314,
+      "cold": false,
+      "id": "P041/084.txt",
+      "model_request": 69.2265,
+      "ms": 70.2922,
+      "rules": 1.0637
+    },
+    {
+      "chars": 308,
+      "cold": false,
+      "id": "P041/085.txt",
+      "model_request": 0.0,
+      "ms": 1.178,
+      "rules": 1.1775
+    },
+    {
+      "chars": 328,
+      "cold": false,
+      "id": "P041/086.txt",
+      "model_request": 0.0,
+      "ms": 0.2273,
+      "rules": 0.22699999999999998
+    },
+    {
+      "chars": 298,
+      "cold": false,
+      "id": "P041/087.txt",
+      "model_request": 0.0,
+      "ms": 0.7695,
+      "rules": 0.769
+    },
+    {
+      "chars": 377,
+      "cold": false,
+      "id": "P041/088.txt",
+      "model_request": 0.0,
+      "ms": 0.6335,
+      "rules": 0.6329
+    },
+    {
+      "chars": 362,
+      "cold": false,
+      "id": "P041/089.txt",
+      "model_request": 79.4228,
+      "ms": 80.5155,
+      "rules": 1.0897000000000001
+    },
+    {
+      "chars": 314,
+      "cold": false,
+      "id": "P041/090.txt",
+      "model_request": 72.7054,
+      "ms": 74.0648,
+      "rules": 1.3576000000000001
+    },
+    {
+      "chars": 364,
+      "cold": false,
+      "id": "P041/091.txt",
+      "model_request": 107.8309,
+      "ms": 110.2476,
+      "rules": 1.7979
+    },
+    {
+      "chars": 261,
+      "cold": false,
+      "id": "P041/092.txt",
+      "model_request": 0.0,
+      "ms": 2.2531,
+      "rules": 2.2517
+    },
+    {
+      "chars": 383,
+      "cold": false,
+      "id": "P041/093.txt",
+      "model_request": 149.7327,
+      "ms": 161.8191,
+      "rules": 12.0824
+    },
+    {
+      "chars": 309,
+      "cold": false,
+      "id": "P041/094.txt",
+      "model_request": 0.0,
+      "ms": 0.9974000000000001,
+      "rules": 0.9966
+    },
+    {
+      "chars": 310,
+      "cold": false,
+      "id": "P041/095.txt",
+      "model_request": 120.46600000000001,
+      "ms": 121.5396,
+      "rules": 1.0713000000000001
+    },
+    {
+      "chars": 353,
+      "cold": false,
+      "id": "P041/096.txt",
+      "model_request": 96.3673,
+      "ms": 96.9903,
+      "rules": 0.5315
+    },
+    {
+      "chars": 310,
+      "cold": false,
+      "id": "P041/097.txt",
+      "model_request": 0.0,
+      "ms": 0.8496,
+      "rules": 0.8484
+    },
+    {
+      "chars": 312,
+      "cold": false,
+      "id": "P041/098.txt",
+      "model_request": 0.0,
+      "ms": 1.4151,
+      "rules": 1.4143999999999999
+    },
+    {
+      "chars": 374,
+      "cold": false,
+      "id": "P041/099.txt",
+      "model_request": 0.0,
+      "ms": 0.8878,
+      "rules": 0.8869
+    },
+    {
+      "chars": 311,
+      "cold": false,
+      "id": "P041/100.txt",
+      "model_request": 78.93650000000001,
+      "ms": 79.9264,
+      "rules": 0.9873
+    },
+    {
+      "chars": 176,
+      "cold": false,
+      "id": "P041/101.txt",
+      "model_request": 27.9805,
+      "ms": 28.3222,
+      "rules": 0.13999999999999999
+    },
+    {
+      "chars": 125,
+      "cold": false,
+      "id": "P041/102.txt",
+      "model_request": 32.86879999999999,
+      "ms": 33.2724,
+      "rules": 0.30889999999999995
+    },
+    {
+      "chars": 148,
+      "cold": false,
+      "id": "P041/103.txt",
+      "model_request": 28.6433,
+      "ms": 28.8537,
+      "rules": 0.09050000000000001
+    },
+    {
+      "chars": 124,
+      "cold": false,
+      "id": "P041/104.txt",
+      "model_request": 42.110099999999996,
+      "ms": 42.4488,
+      "rules": 0.3024
+    },
+    {
+      "chars": 119,
+      "cold": false,
+      "id": "P041/105.txt",
+      "model_request": 0.0,
+      "ms": 0.3584,
+      "rules": 0.3578
+    },
+    {
+      "chars": 124,
+      "cold": false,
+      "id": "P041/106.txt",
+      "model_request": 35.2908,
+      "ms": 35.585300000000004,
+      "rules": 0.1574
+    },
+    {
+      "chars": 135,
+      "cold": false,
+      "id": "P041/107.txt",
+      "model_request": 40.6936,
+      "ms": 41.4182,
+      "rules": 0.5897
+    },
+    {
+      "chars": 150,
+      "cold": false,
+      "id": "P041/108.txt",
+      "model_request": 40.6553,
+      "ms": 41.2671,
+      "rules": 0.3268
+    },
+    {
+      "chars": 129,
+      "cold": false,
+      "id": "P041/109.txt",
+      "model_request": 0.0,
+      "ms": 0.5478,
+      "rules": 0.5466
+    },
+    {
+      "chars": 132,
+      "cold": false,
+      "id": "P041/110.txt",
+      "model_request": 0.0,
+      "ms": 0.9325,
+      "rules": 0.9312
+    },
+    {
+      "chars": 164,
+      "cold": false,
+      "id": "P041/111.txt",
+      "model_request": 0.0,
+      "ms": 0.2395,
+      "rules": 0.23809999999999998
+    },
+    {
+      "chars": 111,
+      "cold": false,
+      "id": "P041/112.txt",
+      "model_request": 45.6835,
+      "ms": 46.278,
+      "rules": 0.3782
+    },
+    {
+      "chars": 143,
+      "cold": false,
+      "id": "P041/113.txt",
+      "model_request": 0.0,
+      "ms": 0.24640000000000004,
+      "rules": 0.2454
+    },
+    {
+      "chars": 132,
+      "cold": false,
+      "id": "P041/114.txt",
+      "model_request": 34.3177,
+      "ms": 34.8452,
+      "rules": 0.5096999999999999
+    },
+    {
+      "chars": 121,
+      "cold": false,
+      "id": "P041/115.txt",
+      "model_request": 37.670700000000004,
+      "ms": 38.283699999999996,
+      "rules": 0.5864
+    },
+    {
+      "chars": 160,
+      "cold": false,
+      "id": "P041/116.txt",
+      "model_request": 34.2898,
+      "ms": 34.592699999999994,
+      "rules": 0.1608
+    },
+    {
+      "chars": 125,
+      "cold": false,
+      "id": "P041/117.txt",
+      "model_request": 0.0,
+      "ms": 0.3936,
+      "rules": 0.393
+    },
+    {
+      "chars": 138,
+      "cold": false,
+      "id": "P041/118.txt",
+      "model_request": 29.568,
+      "ms": 29.884500000000003,
+      "rules": 0.2027
+    },
+    {
+      "chars": 175,
+      "cold": false,
+      "id": "P041/119.txt",
+      "model_request": 0.0,
+      "ms": 0.264,
+      "rules": 0.2631
+    },
+    {
+      "chars": 144,
+      "cold": false,
+      "id": "P041/120.txt",
+      "model_request": 36.4576,
+      "ms": 36.7467,
+      "rules": 0.1841
+    },
+    {
+      "chars": 156,
+      "cold": false,
+      "id": "P043/001.txt",
+      "model_request": 43.7833,
+      "ms": 43.9675,
+      "rules": 0.18159999999999998
+    },
+    {
+      "chars": 108,
+      "cold": false,
+      "id": "P043/002.txt",
+      "model_request": 38.0339,
+      "ms": 38.658199999999994,
+      "rules": 0.4703
+    },
+    {
+      "chars": 128,
+      "cold": false,
+      "id": "P043/003.txt",
+      "model_request": 36.7969,
+      "ms": 37.3393,
+      "rules": 0.38230000000000003
+    },
+    {
+      "chars": 130,
+      "cold": false,
+      "id": "P043/004.txt",
+      "model_request": 0.0,
+      "ms": 0.2958,
+      "rules": 0.2948
+    },
+    {
+      "chars": 125,
+      "cold": false,
+      "id": "P043/005.txt",
+      "model_request": 0.0,
+      "ms": 0.4979,
+      "rules": 0.4973
+    },
+    {
+      "chars": 125,
+      "cold": false,
+      "id": "P043/006.txt",
+      "model_request": 0.0,
+      "ms": 0.3642,
+      "rules": 0.3639
+    },
+    {
+      "chars": 115,
+      "cold": false,
+      "id": "P043/007.txt",
+      "model_request": 32.459,
+      "ms": 32.910799999999995,
+      "rules": 0.2834
+    },
+    {
+      "chars": 131,
+      "cold": false,
+      "id": "P043/008.txt",
+      "model_request": 0.0,
+      "ms": 0.3557,
+      "rules": 0.3551
+    },
+    {
+      "chars": 124,
+      "cold": false,
+      "id": "P043/009.txt",
+      "model_request": 0.0,
+      "ms": 0.1033,
+      "rules": 0.1028
+    },
+    {
+      "chars": 100,
+      "cold": false,
+      "id": "P043/010.txt",
+      "model_request": 53.5602,
+      "ms": 53.9349,
+      "rules": 0.37110000000000004
+    },
+    {
+      "chars": 130,
+      "cold": false,
+      "id": "P043/011.txt",
+      "model_request": 0.0,
+      "ms": 1.6054000000000002,
+      "rules": 1.6036
+    },
+    {
+      "chars": 90,
+      "cold": false,
+      "id": "P043/012.txt",
+      "model_request": 73.3385,
+      "ms": 74.7948,
+      "rules": 0.9208999999999999
+    },
+    {
+      "chars": 145,
+      "cold": false,
+      "id": "P043/013.txt",
+      "model_request": 55.8393,
+      "ms": 56.9251,
+      "rules": 0.8457
+    },
+    {
+      "chars": 134,
+      "cold": false,
+      "id": "P043/014.txt",
+      "model_request": 32.198499999999996,
+      "ms": 32.6507,
+      "rules": 0.4168
+    },
+    {
+      "chars": 113,
+      "cold": false,
+      "id": "P043/015.txt",
+      "model_request": 30.5639,
+      "ms": 31.180300000000003,
+      "rules": 0.614
+    },
+    {
+      "chars": 125,
+      "cold": false,
+      "id": "P043/016.txt",
+      "model_request": 27.009700000000002,
+      "ms": 28.7711,
+      "rules": 1.6720000000000002
+    },
+    {
+      "chars": 123,
+      "cold": false,
+      "id": "P043/017.txt",
+      "model_request": 34.9771,
+      "ms": 35.5197,
+      "rules": 0.3651
+    },
+    {
+      "chars": 126,
+      "cold": false,
+      "id": "P043/018.txt",
+      "model_request": 0.0,
+      "ms": 0.1396,
+      "rules": 0.13899999999999998
+    },
+    {
+      "chars": 106,
+      "cold": false,
+      "id": "P043/019.txt",
+      "model_request": 27.3438,
+      "ms": 27.8187,
+      "rules": 0.3793
+    },
+    {
+      "chars": 120,
+      "cold": false,
+      "id": "P043/020.txt",
+      "model_request": 35.5574,
+      "ms": 36.051100000000005,
+      "rules": 0.49169999999999997
+    },
+    {
+      "chars": 147,
+      "cold": false,
+      "id": "P043/021.txt",
+      "model_request": 25.5534,
+      "ms": 25.815,
+      "rules": 0.175
+    },
+    {
+      "chars": 135,
+      "cold": false,
+      "id": "P043/022.txt",
+      "model_request": 0.0,
+      "ms": 0.8786,
+      "rules": 0.8775999999999999
+    },
+    {
+      "chars": 135,
+      "cold": false,
+      "id": "P043/023.txt",
+      "model_request": 0.0,
+      "ms": 0.15410000000000001,
+      "rules": 0.1536
+    },
+    {
+      "chars": 119,
+      "cold": false,
+      "id": "P043/024.txt",
+      "model_request": 0.0,
+      "ms": 0.38470000000000004,
+      "rules": 0.384
+    },
+    {
+      "chars": 117,
+      "cold": false,
+      "id": "P043/025.txt",
+      "model_request": 29.7073,
+      "ms": 30.195,
+      "rules": 0.4856
+    },
+    {
+      "chars": 128,
+      "cold": false,
+      "id": "P043/026.txt",
+      "model_request": 0.0,
+      "ms": 0.1849,
+      "rules": 0.1842
+    },
+    {
+      "chars": 124,
+      "cold": false,
+      "id": "P043/027.txt",
+      "model_request": 38.579,
+      "ms": 39.473099999999995,
+      "rules": 0.892
+    },
+    {
+      "chars": 114,
+      "cold": false,
+      "id": "P043/028.txt",
+      "model_request": 0.0,
+      "ms": 0.3546,
+      "rules": 0.354
+    },
+    {
+      "chars": 133,
+      "cold": false,
+      "id": "P043/029.txt",
+      "model_request": 0.0,
+      "ms": 0.2389,
+      "rules": 0.2385
+    },
+    {
+      "chars": 120,
+      "cold": false,
+      "id": "P043/030.txt",
+      "model_request": 33.943099999999994,
+      "ms": 34.2215,
+      "rules": 0.2764
+    },
+    {
+      "chars": 136,
+      "cold": false,
+      "id": "P043/031.txt",
+      "model_request": 0.0,
+      "ms": 0.22619999999999998,
+      "rules": 0.2255
+    },
+    {
+      "chars": 105,
+      "cold": false,
+      "id": "P043/032.txt",
+      "model_request": 26.822499999999998,
+      "ms": 27.2628,
+      "rules": 0.37829999999999997
+    },
+    {
+      "chars": 118,
+      "cold": false,
+      "id": "P043/033.txt",
+      "model_request": 0.0,
+      "ms": 0.5096,
+      "rules": 0.5088
+    },
+    {
+      "chars": 166,
+      "cold": false,
+      "id": "P043/034.txt",
+      "model_request": 0.0,
+      "ms": 0.3856,
+      "rules": 0.38470000000000004
+    },
+    {
+      "chars": 141,
+      "cold": false,
+      "id": "P043/035.txt",
+      "model_request": 35.40539999999999,
+      "ms": 36.0279,
+      "rules": 0.5276000000000001
+    },
+    {
+      "chars": 143,
+      "cold": false,
+      "id": "P043/036.txt",
+      "model_request": 36.96,
+      "ms": 37.232099999999996,
+      "rules": 0.2139
+    },
+    {
+      "chars": 130,
+      "cold": false,
+      "id": "P043/037.txt",
+      "model_request": 0.0,
+      "ms": 0.5126,
+      "rules": 0.512
+    },
+    {
+      "chars": 120,
+      "cold": false,
+      "id": "P043/038.txt",
+      "model_request": 0.0,
+      "ms": 0.3375,
+      "rules": 0.3369
+    },
+    {
+      "chars": 145,
+      "cold": false,
+      "id": "P043/039.txt",
+      "model_request": 0.0,
+      "ms": 0.1914,
+      "rules": 0.1908
+    },
+    {
+      "chars": 114,
+      "cold": false,
+      "id": "P043/040.txt",
+      "model_request": 0.0,
+      "ms": 0.29119999999999996,
+      "rules": 0.2908
+    },
+    {
+      "chars": 133,
+      "cold": false,
+      "id": "P043/041.txt",
+      "model_request": 0.0,
+      "ms": 0.1517,
+      "rules": 0.1513
+    },
+    {
+      "chars": 126,
+      "cold": false,
+      "id": "P043/042.txt",
+      "model_request": 0.0,
+      "ms": 0.277,
+      "rules": 0.2766
+    },
+    {
+      "chars": 134,
+      "cold": false,
+      "id": "P043/043.txt",
+      "model_request": 0.0,
+      "ms": 0.3612,
+      "rules": 0.36069999999999997
+    },
+    {
+      "chars": 140,
+      "cold": false,
+      "id": "P043/044.txt",
+      "model_request": 32.3672,
+      "ms": 32.5736,
+      "rules": 0.1961
+    },
+    {
+      "chars": 123,
+      "cold": false,
+      "id": "P043/045.txt",
+      "model_request": 30.0166,
+      "ms": 31.0823,
+      "rules": 1.0635
+    },
+    {
+      "chars": 134,
+      "cold": false,
+      "id": "P043/046.txt",
+      "model_request": 0.0,
+      "ms": 0.2142,
+      "rules": 0.2137
+    },
+    {
+      "chars": 131,
+      "cold": false,
+      "id": "P043/047.txt",
+      "model_request": 0.0,
+      "ms": 0.5469,
+      "rules": 0.5464000000000001
+    },
+    {
+      "chars": 113,
+      "cold": false,
+      "id": "P043/048.txt",
+      "model_request": 32.4326,
+      "ms": 32.7103,
+      "rules": 0.2757
+    },
+    {
+      "chars": 150,
+      "cold": false,
+      "id": "P043/049.txt",
+      "model_request": 0.0,
+      "ms": 4.7101,
+      "rules": 4.7091
+    },
+    {
+      "chars": 113,
+      "cold": false,
+      "id": "P043/050.txt",
+      "model_request": 0.0,
+      "ms": 0.4366,
+      "rules": 0.43600000000000005
+    },
+    {
+      "chars": 151,
+      "cold": false,
+      "id": "P043/051.txt",
+      "model_request": 0.0,
+      "ms": 0.1969,
+      "rules": 0.1965
+    },
+    {
+      "chars": 135,
+      "cold": false,
+      "id": "P043/052.txt",
+      "model_request": 0.0,
+      "ms": 0.3352,
+      "rules": 0.3347
+    },
+    {
+      "chars": 139,
+      "cold": false,
+      "id": "P043/053.txt",
+      "model_request": 35.488,
+      "ms": 35.8035,
+      "rules": 0.2676
+    },
+    {
+      "chars": 149,
+      "cold": false,
+      "id": "P043/054.txt",
+      "model_request": 0.0,
+      "ms": 1.7971000000000001,
+      "rules": 1.7962
+    },
+    {
+      "chars": 129,
+      "cold": false,
+      "id": "P043/055.txt",
+      "model_request": 0.0,
+      "ms": 0.5801,
+      "rules": 0.5796
+    },
+    {
+      "chars": 149,
+      "cold": false,
+      "id": "P043/056.txt",
+      "model_request": 0.0,
+      "ms": 0.09380000000000001,
+      "rules": 0.0934
+    },
+    {
+      "chars": 153,
+      "cold": false,
+      "id": "P043/057.txt",
+      "model_request": 44.5236,
+      "ms": 44.9901,
+      "rules": 0.45489999999999997
+    },
+    {
+      "chars": 124,
+      "cold": false,
+      "id": "P043/058.txt",
+      "model_request": 0.0,
+      "ms": 0.28800000000000003,
+      "rules": 0.2874
+    },
+    {
+      "chars": 158,
+      "cold": false,
+      "id": "P043/059.txt",
+      "model_request": 0.0,
+      "ms": 0.2921,
+      "rules": 0.2917
+    },
+    {
+      "chars": 129,
+      "cold": false,
+      "id": "P043/060.txt",
+      "model_request": 0.0,
+      "ms": 0.3493,
+      "rules": 0.3488
+    },
+    {
+      "chars": 166,
+      "cold": false,
+      "id": "P043/061.txt",
+      "model_request": 0.0,
+      "ms": 0.6689,
+      "rules": 0.6684
+    },
+    {
+      "chars": 130,
+      "cold": false,
+      "id": "P043/062.txt",
+      "model_request": 0.0,
+      "ms": 0.34600000000000003,
+      "rules": 0.3454
+    },
+    {
+      "chars": 130,
+      "cold": false,
+      "id": "P043/063.txt",
+      "model_request": 0.0,
+      "ms": 0.2852,
+      "rules": 0.2847
+    },
+    {
+      "chars": 147,
+      "cold": false,
+      "id": "P043/064.txt",
+      "model_request": 0.0,
+      "ms": 0.0869,
+      "rules": 0.08650000000000001
+    },
+    {
+      "chars": 144,
+      "cold": false,
+      "id": "P043/065.txt",
+      "model_request": 0.0,
+      "ms": 0.3309,
+      "rules": 0.3303
+    },
+    {
+      "chars": 162,
+      "cold": false,
+      "id": "P043/066.txt",
+      "model_request": 32.8638,
+      "ms": 32.9751,
+      "rules": 0.10959999999999999
+    },
+    {
+      "chars": 114,
+      "cold": false,
+      "id": "P043/067.txt",
+      "model_request": 36.080099999999995,
+      "ms": 36.6524,
+      "rules": 0.3768
+    },
+    {
+      "chars": 162,
+      "cold": false,
+      "id": "P043/068.txt",
+      "model_request": 0.0,
+      "ms": 0.507,
+      "rules": 0.5063
+    },
+    {
+      "chars": 165,
+      "cold": false,
+      "id": "P043/069.txt",
+      "model_request": 0.0,
+      "ms": 2.2239999999999998,
+      "rules": 2.2206
+    },
+    {
+      "chars": 146,
+      "cold": false,
+      "id": "P043/070.txt",
+      "model_request": 42.1447,
+      "ms": 42.7305,
+      "rules": 0.5705
+    },
+    {
+      "chars": 154,
+      "cold": false,
+      "id": "P043/071.txt",
+      "model_request": 0.0,
+      "ms": 0.15009999999999998,
+      "rules": 0.1496
+    },
+    {
+      "chars": 138,
+      "cold": false,
+      "id": "P043/072.txt",
+      "model_request": 0.0,
+      "ms": 0.4188,
+      "rules": 0.41829999999999995
+    },
+    {
+      "chars": 121,
+      "cold": false,
+      "id": "P043/073.txt",
+      "model_request": 32.4739,
+      "ms": 32.7234,
+      "rules": 0.2477
+    },
+    {
+      "chars": 181,
+      "cold": false,
+      "id": "P043/074.txt",
+      "model_request": 0.0,
+      "ms": 0.23,
+      "rules": 0.2294
+    },
+    {
+      "chars": 123,
+      "cold": false,
+      "id": "P043/075.txt",
+      "model_request": 0.0,
+      "ms": 0.3939,
+      "rules": 0.39330000000000004
+    },
+    {
+      "chars": 130,
+      "cold": false,
+      "id": "P043/076.txt",
+      "model_request": 0.0,
+      "ms": 0.145,
+      "rules": 0.1445
+    },
+    {
+      "chars": 128,
+      "cold": false,
+      "id": "P043/077.txt",
+      "model_request": 0.0,
+      "ms": 0.2898,
+      "rules": 0.2893
+    },
+    {
+      "chars": 140,
+      "cold": false,
+      "id": "P043/078.txt",
+      "model_request": 0.0,
+      "ms": 0.3013,
+      "rules": 0.3008
+    },
+    {
+      "chars": 152,
+      "cold": false,
+      "id": "P043/079.txt",
+      "model_request": 0.0,
+      "ms": 0.1716,
+      "rules": 0.171
+    },
+    {
+      "chars": 147,
+      "cold": false,
+      "id": "P043/080.txt",
+      "model_request": 0.0,
+      "ms": 0.5197999999999999,
+      "rules": 0.5191
+    },
+    {
+      "chars": 317,
+      "cold": false,
+      "id": "P043/081.txt",
+      "model_request": 0.0,
+      "ms": 0.6023,
+      "rules": 0.6012
+    },
+    {
+      "chars": 234,
+      "cold": false,
+      "id": "P043/082.txt",
+      "model_request": 55.495400000000004,
+      "ms": 56.638099999999994,
+      "rules": 1.0364
+    },
+    {
+      "chars": 275,
+      "cold": false,
+      "id": "P043/083.txt",
+      "model_request": 62.4999,
+      "ms": 63.098,
+      "rules": 0.5952999999999999
+    },
+    {
+      "chars": 271,
+      "cold": false,
+      "id": "P043/084.txt",
+      "model_request": 0.0,
+      "ms": 0.2294,
+      "rules": 0.22890000000000002
+    },
+    {
+      "chars": 226,
+      "cold": false,
+      "id": "P043/085.txt",
+      "model_request": 64.5134,
+      "ms": 65.2211,
+      "rules": 0.7054
+    },
+    {
+      "chars": 276,
+      "cold": false,
+      "id": "P043/086.txt",
+      "model_request": 54.1109,
+      "ms": 54.424800000000005,
+      "rules": 0.31139999999999995
+    },
+    {
+      "chars": 319,
+      "cold": false,
+      "id": "P043/087.txt",
+      "model_request": 77.5787,
+      "ms": 78.48610000000001,
+      "rules": 0.9053000000000001
+    },
+    {
+      "chars": 214,
+      "cold": false,
+      "id": "P043/088.txt",
+      "model_request": 53.5668,
+      "ms": 54.2024,
+      "rules": 0.4591
+    },
+    {
+      "chars": 294,
+      "cold": false,
+      "id": "P043/089.txt",
+      "model_request": 0.0,
+      "ms": 0.328,
+      "rules": 0.3275
+    },
+    {
+      "chars": 253,
+      "cold": false,
+      "id": "P043/090.txt",
+      "model_request": 61.5339,
+      "ms": 62.481700000000004,
+      "rules": 0.832
+    },
+    {
+      "chars": 268,
+      "cold": false,
+      "id": "P043/091.txt",
+      "model_request": 0.0,
+      "ms": 0.2576,
+      "rules": 0.2571
+    },
+    {
+      "chars": 219,
+      "cold": false,
+      "id": "P043/092.txt",
+      "model_request": 58.074099999999994,
+      "ms": 58.8156,
+      "rules": 0.7039000000000001
+    },
+    {
+      "chars": 243,
+      "cold": false,
+      "id": "P043/093.txt",
+      "model_request": 0.0,
+      "ms": 1.2593,
+      "rules": 1.2572
+    },
+    {
+      "chars": 241,
+      "cold": false,
+      "id": "P043/094.txt",
+      "model_request": 104.0672,
+      "ms": 105.3928,
+      "rules": 1.3231
+    },
+    {
+      "chars": 212,
+      "cold": false,
+      "id": "P043/095.txt",
+      "model_request": 65.07820000000001,
+      "ms": 65.73389999999999,
+      "rules": 0.653
+    },
+    {
+      "chars": 286,
+      "cold": false,
+      "id": "P043/096.txt",
+      "model_request": 60.1943,
+      "ms": 60.6018,
+      "rules": 0.4042
+    },
+    {
+      "chars": 216,
+      "cold": false,
+      "id": "P043/097.txt",
+      "model_request": 0.0,
+      "ms": 0.6129,
+      "rules": 0.612
+    },
+    {
+      "chars": 239,
+      "cold": false,
+      "id": "P043/098.txt",
+      "model_request": 0.0,
+      "ms": 0.6657,
+      "rules": 0.665
+    },
+    {
+      "chars": 270,
+      "cold": false,
+      "id": "P043/099.txt",
+      "model_request": 0.0,
+      "ms": 0.2789,
+      "rules": 0.2782
+    },
+    {
+      "chars": 287,
+      "cold": false,
+      "id": "P043/100.txt",
+      "model_request": 90.03460000000001,
+      "ms": 91.28450000000001,
+      "rules": 1.2477
+    },
+    {
+      "chars": 138,
+      "cold": false,
+      "id": "P043/101.txt",
+      "model_request": 32.2127,
+      "ms": 32.457699999999996,
+      "rules": 0.1763
+    },
+    {
+      "chars": 112,
+      "cold": false,
+      "id": "P043/102.txt",
+      "model_request": 0.0,
+      "ms": 0.4169,
+      "rules": 0.4163
+    },
+    {
+      "chars": 122,
+      "cold": false,
+      "id": "P043/103.txt",
+      "model_request": 42.155100000000004,
+      "ms": 42.6962,
+      "rules": 0.49589999999999995
+    },
+    {
+      "chars": 152,
+      "cold": false,
+      "id": "P043/104.txt",
+      "model_request": 0.0,
+      "ms": 0.176,
+      "rules": 0.1752
+    },
+    {
+      "chars": 115,
+      "cold": false,
+      "id": "P043/105.txt",
+      "model_request": 31.433000000000003,
+      "ms": 31.941499999999998,
+      "rules": 0.3862
+    },
+    {
+      "chars": 126,
+      "cold": false,
+      "id": "P043/106.txt",
+      "model_request": 28.1876,
+      "ms": 28.4113,
+      "rules": 0.0846
+    },
+    {
+      "chars": 103,
+      "cold": false,
+      "id": "P043/107.txt",
+      "model_request": 35.2288,
+      "ms": 35.625499999999995,
+      "rules": 0.3264
+    },
+    {
+      "chars": 122,
+      "cold": false,
+      "id": "P043/108.txt",
+      "model_request": 38.7024,
+      "ms": 38.973,
+      "rules": 0.2363
+    },
+    {
+      "chars": 127,
+      "cold": false,
+      "id": "P043/109.txt",
+      "model_request": 22.9339,
+      "ms": 23.3219,
+      "rules": 0.2102
+    },
+    {
+      "chars": 99,
+      "cold": false,
+      "id": "P043/110.txt",
+      "model_request": 30.051499999999997,
+      "ms": 30.467100000000002,
+      "rules": 0.3059
+    },
+    {
+      "chars": 113,
+      "cold": false,
+      "id": "P043/111.txt",
+      "model_request": 0.0,
+      "ms": 0.13210000000000002,
+      "rules": 0.1316
+    },
+    {
+      "chars": 121,
+      "cold": false,
+      "id": "P043/112.txt",
+      "model_request": 31.1172,
+      "ms": 32.0507,
+      "rules": 0.7199
+    },
+    {
+      "chars": 111,
+      "cold": false,
+      "id": "P043/113.txt",
+      "model_request": 0.0,
+      "ms": 0.3265,
+      "rules": 0.326
+    },
+    {
+      "chars": 121,
+      "cold": false,
+      "id": "P043/114.txt",
+      "model_request": 20.585099999999997,
+      "ms": 20.8821,
+      "rules": 0.13540000000000002
+    },
+    {
+      "chars": 98,
+      "cold": false,
+      "id": "P043/115.txt",
+      "model_request": 31.4267,
+      "ms": 32.2102,
+      "rules": 0.6191
+    },
+    {
+      "chars": 135,
+      "cold": false,
+      "id": "P043/116.txt",
+      "model_request": 0.0,
+      "ms": 0.2904,
+      "rules": 0.2897
+    },
+    {
+      "chars": 110,
+      "cold": false,
+      "id": "P043/117.txt",
+      "model_request": 0.0,
+      "ms": 0.3325,
+      "rules": 0.332
+    },
+    {
+      "chars": 107,
+      "cold": false,
+      "id": "P043/118.txt",
+      "model_request": 27.4317,
+      "ms": 27.7028,
+      "rules": 0.2245
+    },
+    {
+      "chars": 116,
+      "cold": false,
+      "id": "P043/119.txt",
+      "model_request": 0.0,
+      "ms": 0.2041,
+      "rules": 0.2029
+    },
+    {
+      "chars": 130,
+      "cold": false,
+      "id": "P043/120.txt",
+      "model_request": 33.522999999999996,
+      "ms": 34.228,
+      "rules": 0.609
+    },
+    {
+      "chars": 189,
+      "cold": false,
+      "id": "P044/001.txt",
+      "model_request": 0.0,
+      "ms": 2.7089000000000003,
+      "rules": 2.7081000000000004
+    },
+    {
+      "chars": 302,
+      "cold": false,
+      "id": "P044/002.txt",
+      "model_request": 0.0,
+      "ms": 0.4967,
+      "rules": 0.4961
+    },
+    {
+      "chars": 158,
+      "cold": false,
+      "id": "P044/003.txt",
+      "model_request": 0.0,
+      "ms": 0.3033,
+      "rules": 0.3029
+    },
+    {
+      "chars": 168,
+      "cold": false,
+      "id": "P044/004.txt",
+      "model_request": 0.0,
+      "ms": 3.0726999999999998,
+      "rules": 3.072
+    },
+    {
+      "chars": 161,
+      "cold": false,
+      "id": "P044/005.txt",
+      "model_request": 34.274699999999996,
+      "ms": 34.4686,
+      "rules": 0.19190000000000002
+    },
+    {
+      "chars": 226,
+      "cold": false,
+      "id": "P044/006.txt",
+      "model_request": 0.0,
+      "ms": 2.8663,
+      "rules": 2.8654
+    },
+    {
+      "chars": 143,
+      "cold": false,
+      "id": "P044/007.txt",
+      "model_request": 32.538900000000005,
+      "ms": 32.751000000000005,
+      "rules": 0.2097
+    },
+    {
+      "chars": 221,
+      "cold": false,
+      "id": "P044/008.txt",
+      "model_request": 0.0,
+      "ms": 0.4292,
+      "rules": 0.42860000000000004
+    },
+    {
+      "chars": 171,
+      "cold": false,
+      "id": "P044/009.txt",
+      "model_request": 0.0,
+      "ms": 0.30219999999999997,
+      "rules": 0.3018
+    },
+    {
+      "chars": 187,
+      "cold": false,
+      "id": "P044/010.txt",
+      "model_request": 0.0,
+      "ms": 0.2525,
+      "rules": 0.2521
+    },
+    {
+      "chars": 165,
+      "cold": false,
+      "id": "P044/011.txt",
+      "model_request": 0.0,
+      "ms": 0.465,
+      "rules": 0.4643
+    },
+    {
+      "chars": 216,
+      "cold": false,
+      "id": "P044/012.txt",
+      "model_request": 43.8852,
+      "ms": 48.3274,
+      "rules": 4.4397
+    },
+    {
+      "chars": 193,
+      "cold": false,
+      "id": "P044/013.txt",
+      "model_request": 31.167199999999998,
+      "ms": 31.7469,
+      "rules": 0.5776
+    },
+    {
+      "chars": 186,
+      "cold": false,
+      "id": "P044/014.txt",
+      "model_request": 0.0,
+      "ms": 5.207800000000001,
+      "rules": 5.2066
+    },
+    {
+      "chars": 242,
+      "cold": false,
+      "id": "P044/015.txt",
+      "model_request": 0.0,
+      "ms": 0.3323,
+      "rules": 0.33149999999999996
+    },
+    {
+      "chars": 238,
+      "cold": false,
+      "id": "P044/016.txt",
+      "model_request": 41.4234,
+      "ms": 43.1374,
+      "rules": 1.7119
+    },
+    {
+      "chars": 148,
+      "cold": false,
+      "id": "P044/017.txt",
+      "model_request": 0.0,
+      "ms": 0.5014000000000001,
+      "rules": 0.5005
+    },
+    {
+      "chars": 197,
+      "cold": false,
+      "id": "P044/018.txt",
+      "model_request": 0.0,
+      "ms": 0.5616,
+      "rules": 0.5612
+    },
+    {
+      "chars": 147,
+      "cold": false,
+      "id": "P044/019.txt",
+      "model_request": 39.104600000000005,
+      "ms": 39.706199999999995,
+      "rules": 0.5996
+    },
+    {
+      "chars": 283,
+      "cold": false,
+      "id": "P044/020.txt",
+      "model_request": 79.3506,
+      "ms": 80.95620000000001,
+      "rules": 1.6033
+    },
+    {
+      "chars": 185,
+      "cold": false,
+      "id": "P044/021.txt",
+      "model_request": 51.4318,
+      "ms": 51.9716,
+      "rules": 0.5378
+    },
+    {
+      "chars": 176,
+      "cold": false,
+      "id": "P044/022.txt",
+      "model_request": 48.6237,
+      "ms": 49.2356,
+      "rules": 0.61
+    },
+    {
+      "chars": 127,
+      "cold": false,
+      "id": "P044/023.txt",
+      "model_request": 33.6548,
+      "ms": 34.0613,
+      "rules": 0.4047
+    },
+    {
+      "chars": 156,
+      "cold": false,
+      "id": "P044/024.txt",
+      "model_request": 0.0,
+      "ms": 0.4198,
+      "rules": 0.4192
+    },
+    {
+      "chars": 119,
+      "cold": false,
+      "id": "P044/025.txt",
+      "model_request": 32.668099999999995,
+      "ms": 33.0762,
+      "rules": 0.40440000000000004
+    },
+    {
+      "chars": 159,
+      "cold": false,
+      "id": "P044/026.txt",
+      "model_request": 0.0,
+      "ms": 0.5363,
+      "rules": 0.5358
+    },
+    {
+      "chars": 146,
+      "cold": false,
+      "id": "P044/027.txt",
+      "model_request": 37.3726,
+      "ms": 37.7318,
+      "rules": 0.35750000000000004
+    },
+    {
+      "chars": 203,
+      "cold": false,
+      "id": "P044/028.txt",
+      "model_request": 51.174699999999994,
+      "ms": 51.921299999999995,
+      "rules": 0.5021
+    },
+    {
+      "chars": 140,
+      "cold": false,
+      "id": "P044/029.txt",
+      "model_request": 38.2809,
+      "ms": 39.2106,
+      "rules": 0.7642
+    },
+    {
+      "chars": 195,
+      "cold": false,
+      "id": "P044/030.txt",
+      "model_request": 0.0,
+      "ms": 0.7262,
+      "rules": 0.7255999999999999
+    },
+    {
+      "chars": 149,
+      "cold": false,
+      "id": "P044/031.txt",
+      "model_request": 36.6343,
+      "ms": 37.2428,
+      "rules": 0.5878
+    },
+    {
+      "chars": 188,
+      "cold": false,
+      "id": "P044/032.txt",
+      "model_request": 0.0,
+      "ms": 0.6112,
+      "rules": 0.6105
+    },
+    {
+      "chars": 250,
+      "cold": false,
+      "id": "P044/033.txt",
+      "model_request": 55.2393,
+      "ms": 55.8013,
+      "rules": 0.4703
+    },
+    {
+      "chars": 189,
+      "cold": false,
+      "id": "P044/034.txt",
+      "model_request": 49.6681,
+      "ms": 50.0604,
+      "rules": 0.39
+    },
+    {
+      "chars": 175,
+      "cold": false,
+      "id": "P044/035.txt",
+      "model_request": 37.680400000000006,
+      "ms": 38.047900000000006,
+      "rules": 0.3651
+    },
+    {
+      "chars": 181,
+      "cold": false,
+      "id": "P044/036.txt",
+      "model_request": 0.0,
+      "ms": 0.5388,
+      "rules": 0.5382
+    },
+    {
+      "chars": 184,
+      "cold": false,
+      "id": "P044/037.txt",
+      "model_request": 44.748599999999996,
+      "ms": 46.7421,
+      "rules": 1.9913
+    },
+    {
+      "chars": 191,
+      "cold": false,
+      "id": "P044/038.txt",
+      "model_request": 44.794599999999996,
+      "ms": 45.328399999999995,
+      "rules": 0.5314
+    },
+    {
+      "chars": 170,
+      "cold": false,
+      "id": "P044/039.txt",
+      "model_request": 0.0,
+      "ms": 0.5774,
+      "rules": 0.5765
+    },
+    {
+      "chars": 225,
+      "cold": false,
+      "id": "P044/040.txt",
+      "model_request": 52.983200000000004,
+      "ms": 53.4187,
+      "rules": 0.4333
+    },
+    {
+      "chars": 186,
+      "cold": false,
+      "id": "P044/041.txt",
+      "model_request": 0.0,
+      "ms": 1.6463,
+      "rules": 1.6456000000000002
+    },
+    {
+      "chars": 207,
+      "cold": false,
+      "id": "P044/042.txt",
+      "model_request": 0.0,
+      "ms": 0.299,
+      "rules": 0.2985
+    },
+    {
+      "chars": 215,
+      "cold": false,
+      "id": "P044/043.txt",
+      "model_request": 0.0,
+      "ms": 0.3833,
+      "rules": 0.3828
+    },
+    {
+      "chars": 196,
+      "cold": false,
+      "id": "P044/044.txt",
+      "model_request": 0.0,
+      "ms": 0.3208,
+      "rules": 0.3202
+    },
+    {
+      "chars": 181,
+      "cold": false,
+      "id": "P044/045.txt",
+      "model_request": 0.0,
+      "ms": 0.4124,
+      "rules": 0.412
+    },
+    {
+      "chars": 182,
+      "cold": false,
+      "id": "P044/046.txt",
+      "model_request": 0.0,
+      "ms": 0.3502,
+      "rules": 0.3497
+    },
+    {
+      "chars": 190,
+      "cold": false,
+      "id": "P044/047.txt",
+      "model_request": 0.0,
+      "ms": 0.4105,
+      "rules": 0.4097
+    },
+    {
+      "chars": 192,
+      "cold": false,
+      "id": "P044/048.txt",
+      "model_request": 0.0,
+      "ms": 2.6178,
+      "rules": 2.6167
+    },
+    {
+      "chars": 195,
+      "cold": false,
+      "id": "P044/049.txt",
+      "model_request": 0.0,
+      "ms": 6.420999999999999,
+      "rules": 6.4197999999999995
+    },
+    {
+      "chars": 166,
+      "cold": false,
+      "id": "P044/050.txt",
+      "model_request": 0.0,
+      "ms": 0.18159999999999998,
+      "rules": 0.1811
+    },
+    {
+      "chars": 193,
+      "cold": false,
+      "id": "P044/051.txt",
+      "model_request": 49.4399,
+      "ms": 56.1519,
+      "rules": 6.7093
+    },
+    {
+      "chars": 199,
+      "cold": false,
+      "id": "P044/052.txt",
+      "model_request": 0.0,
+      "ms": 0.3839,
+      "rules": 0.38289999999999996
+    },
+    {
+      "chars": 170,
+      "cold": false,
+      "id": "P044/053.txt",
+      "model_request": 0.0,
+      "ms": 0.2429,
+      "rules": 0.2424
+    },
+    {
+      "chars": 190,
+      "cold": false,
+      "id": "P044/054.txt",
+      "model_request": 0.0,
+      "ms": 0.4931,
+      "rules": 0.49240000000000006
+    },
+    {
+      "chars": 177,
+      "cold": false,
+      "id": "P044/055.txt",
+      "model_request": 0.0,
+      "ms": 2.2875,
+      "rules": 2.2862999999999998
+    },
+    {
+      "chars": 207,
+      "cold": false,
+      "id": "P044/056.txt",
+      "model_request": 0.0,
+      "ms": 0.4042,
+      "rules": 0.4037
+    },
+    {
+      "chars": 173,
+      "cold": false,
+      "id": "P044/057.txt",
+      "model_request": 40.603899999999996,
+      "ms": 41.3111,
+      "rules": 0.7054
+    },
+    {
+      "chars": 161,
+      "cold": false,
+      "id": "P044/058.txt",
+      "model_request": 0.0,
+      "ms": 0.6131,
+      "rules": 0.6123
+    },
+    {
+      "chars": 278,
+      "cold": false,
+      "id": "P044/059.txt",
+      "model_request": 0.0,
+      "ms": 0.8004,
+      "rules": 0.7998999999999999
+    },
+    {
+      "chars": 158,
+      "cold": false,
+      "id": "P044/060.txt",
+      "model_request": 0.0,
+      "ms": 0.4209,
+      "rules": 0.4203
+    },
+    {
+      "chars": 156,
+      "cold": false,
+      "id": "P044/061.txt",
+      "model_request": 0.0,
+      "ms": 0.4536,
+      "rules": 0.4531
+    },
+    {
+      "chars": 176,
+      "cold": false,
+      "id": "P044/062.txt",
+      "model_request": 44.8746,
+      "ms": 45.174,
+      "rules": 0.29760000000000003
+    },
+    {
+      "chars": 164,
+      "cold": false,
+      "id": "P044/063.txt",
+      "model_request": 0.0,
+      "ms": 0.3991,
+      "rules": 0.39849999999999997
+    },
+    {
+      "chars": 204,
+      "cold": false,
+      "id": "P044/064.txt",
+      "model_request": 42.6748,
+      "ms": 43.2266,
+      "rules": 0.5498999999999999
+    },
+    {
+      "chars": 196,
+      "cold": false,
+      "id": "P044/065.txt",
+      "model_request": 0.0,
+      "ms": 0.5567000000000001,
+      "rules": 0.5561
+    },
+    {
+      "chars": 153,
+      "cold": false,
+      "id": "P044/066.txt",
+      "model_request": 39.9478,
+      "ms": 40.3412,
+      "rules": 0.39130000000000004
+    },
+    {
+      "chars": 154,
+      "cold": false,
+      "id": "P044/067.txt",
+      "model_request": 0.0,
+      "ms": 0.6653,
+      "rules": 0.6647
+    },
+    {
+      "chars": 182,
+      "cold": false,
+      "id": "P044/068.txt",
+      "model_request": 0.0,
+      "ms": 0.28400000000000003,
+      "rules": 0.2836
+    },
+    {
+      "chars": 176,
+      "cold": false,
+      "id": "P044/069.txt",
+      "model_request": 0.0,
+      "ms": 0.5551,
+      "rules": 0.5547
+    },
+    {
+      "chars": 197,
+      "cold": false,
+      "id": "P044/070.txt",
+      "model_request": 0.0,
+      "ms": 0.7358,
+      "rules": 0.735
+    },
+    {
+      "chars": 183,
+      "cold": false,
+      "id": "P044/071.txt",
+      "model_request": 46.9243,
+      "ms": 47.5413,
+      "rules": 0.615
+    },
+    {
+      "chars": 199,
+      "cold": false,
+      "id": "P044/072.txt",
+      "model_request": 55.2594,
+      "ms": 55.900800000000004,
+      "rules": 0.639
+    },
+    {
+      "chars": 160,
+      "cold": false,
+      "id": "P044/073.txt",
+      "model_request": 0.0,
+      "ms": 0.4507,
+      "rules": 0.44989999999999997
+    },
+    {
+      "chars": 175,
+      "cold": false,
+      "id": "P044/074.txt",
+      "model_request": 0.0,
+      "ms": 0.3352,
+      "rules": 0.3346
+    },
+    {
+      "chars": 182,
+      "cold": false,
+      "id": "P044/075.txt",
+      "model_request": 0.0,
+      "ms": 0.347,
+      "rules": 0.34650000000000003
+    },
+    {
+      "chars": 169,
+      "cold": false,
+      "id": "P044/076.txt",
+      "model_request": 37.025299999999994,
+      "ms": 37.3545,
+      "rules": 0.3275
+    },
+    {
+      "chars": 161,
+      "cold": false,
+      "id": "P044/077.txt",
+      "model_request": 0.0,
+      "ms": 0.3643,
+      "rules": 0.3636
+    },
+    {
+      "chars": 193,
+      "cold": false,
+      "id": "P044/078.txt",
+      "model_request": 0.0,
+      "ms": 0.44270000000000004,
+      "rules": 0.4421
+    },
+    {
+      "chars": 188,
+      "cold": false,
+      "id": "P044/079.txt",
+      "model_request": 0.0,
+      "ms": 2.145,
+      "rules": 2.1446
+    },
+    {
+      "chars": 184,
+      "cold": false,
+      "id": "P044/080.txt",
+      "model_request": 0.0,
+      "ms": 0.3062,
+      "rules": 0.3059
+    },
+    {
+      "chars": 224,
+      "cold": false,
+      "id": "P044/081.txt",
+      "model_request": 0.0,
+      "ms": 0.3173,
+      "rules": 0.3168
+    },
+    {
+      "chars": 149,
+      "cold": false,
+      "id": "P044/082.txt",
+      "model_request": 40.826,
+      "ms": 41.0238,
+      "rules": 0.1955
+    },
+    {
+      "chars": 147,
+      "cold": false,
+      "id": "P044/083.txt",
+      "model_request": 0.0,
+      "ms": 6.4459,
+      "rules": 6.4452
+    },
+    {
+      "chars": 198,
+      "cold": false,
+      "id": "P044/084.txt",
+      "model_request": 0.0,
+      "ms": 2.8698,
+      "rules": 2.8687
+    },
+    {
+      "chars": 169,
+      "cold": false,
+      "id": "P044/085.txt",
+      "model_request": 0.0,
+      "ms": 3.6706999999999996,
+      "rules": 3.6693
+    },
+    {
+      "chars": 210,
+      "cold": false,
+      "id": "P044/086.txt",
+      "model_request": 0.0,
+      "ms": 0.44989999999999997,
+      "rules": 0.44939999999999997
+    },
+    {
+      "chars": 196,
+      "cold": false,
+      "id": "P044/087.txt",
+      "model_request": 0.0,
+      "ms": 0.1716,
+      "rules": 0.1711
+    },
+    {
+      "chars": 202,
+      "cold": false,
+      "id": "P044/088.txt",
+      "model_request": 0.0,
+      "ms": 0.3613,
+      "rules": 0.36069999999999997
+    },
+    {
+      "chars": 157,
+      "cold": false,
+      "id": "P044/089.txt",
+      "model_request": 50.1935,
+      "ms": 50.623799999999996,
+      "rules": 0.42860000000000004
+    },
+    {
+      "chars": 156,
+      "cold": false,
+      "id": "P044/090.txt",
+      "model_request": 0.0,
+      "ms": 0.5358999999999999,
+      "rules": 0.5352
+    },
+    {
+      "chars": 178,
+      "cold": false,
+      "id": "P044/091.txt",
+      "model_request": 0.0,
+      "ms": 0.5788,
+      "rules": 0.5781999999999999
+    },
+    {
+      "chars": 187,
+      "cold": false,
+      "id": "P044/092.txt",
+      "model_request": 56.377700000000004,
+      "ms": 56.8185,
+      "rules": 0.4389
+    },
+    {
+      "chars": 153,
+      "cold": false,
+      "id": "P044/093.txt",
+      "model_request": 0.0,
+      "ms": 1.0621,
+      "rules": 1.0606
+    },
+    {
+      "chars": 179,
+      "cold": false,
+      "id": "P044/094.txt",
+      "model_request": 0.0,
+      "ms": 0.7065,
+      "rules": 0.7055
+    },
+    {
+      "chars": 160,
+      "cold": false,
+      "id": "P044/095.txt",
+      "model_request": 0.0,
+      "ms": 0.4489,
+      "rules": 0.4483
+    },
+    {
+      "chars": 178,
+      "cold": false,
+      "id": "P044/096.txt",
+      "model_request": 42.0007,
+      "ms": 42.708200000000005,
+      "rules": 0.5844999999999999
+    },
+    {
+      "chars": 184,
+      "cold": false,
+      "id": "P044/097.txt",
+      "model_request": 0.0,
+      "ms": 0.3195,
+      "rules": 0.3189
+    },
+    {
+      "chars": 179,
+      "cold": false,
+      "id": "P044/098.txt",
+      "model_request": 0.0,
+      "ms": 0.2778,
+      "rules": 0.2773
+    },
+    {
+      "chars": 164,
+      "cold": false,
+      "id": "P044/099.txt",
+      "model_request": 0.0,
+      "ms": 0.44710000000000005,
+      "rules": 0.4465
+    },
+    {
+      "chars": 227,
+      "cold": false,
+      "id": "P044/100.txt",
+      "model_request": 0.0,
+      "ms": 4.5307,
+      "rules": 4.5291999999999994
+    },
+    {
+      "chars": 217,
+      "cold": false,
+      "id": "P044/101.txt",
+      "model_request": 43.0596,
+      "ms": 43.3654,
+      "rules": 0.24640000000000004
+    },
+    {
+      "chars": 185,
+      "cold": false,
+      "id": "P044/102.txt",
+      "model_request": 0.0,
+      "ms": 5.614400000000001,
+      "rules": 5.6131
+    },
+    {
+      "chars": 236,
+      "cold": false,
+      "id": "P044/103.txt",
+      "model_request": 48.199400000000004,
+      "ms": 48.4442,
+      "rules": 0.1783
+    },
+    {
+      "chars": 223,
+      "cold": false,
+      "id": "P044/104.txt",
+      "model_request": 46.822500000000005,
+      "ms": 47.097500000000004,
+      "rules": 0.2185
+    },
+    {
+      "chars": 237,
+      "cold": false,
+      "id": "P044/105.txt",
+      "model_request": 50.5583,
+      "ms": 51.1335,
+      "rules": 0.5268999999999999
+    },
+    {
+      "chars": 198,
+      "cold": false,
+      "id": "P044/106.txt",
+      "model_request": 46.947500000000005,
+      "ms": 56.8023,
+      "rules": 9.7935
+    },
+    {
+      "chars": 226,
+      "cold": false,
+      "id": "P044/107.txt",
+      "model_request": 40.3996,
+      "ms": 42.2564,
+      "rules": 1.7923
+    },
+    {
+      "chars": 195,
+      "cold": false,
+      "id": "P044/108.txt",
+      "model_request": 0.0,
+      "ms": 0.3943,
+      "rules": 0.3938
+    },
+    {
+      "chars": 186,
+      "cold": false,
+      "id": "P044/109.txt",
+      "model_request": 52.631299999999996,
+      "ms": 53.4843,
+      "rules": 0.7125
+    },
+    {
+      "chars": 198,
+      "cold": false,
+      "id": "P044/110.txt",
+      "model_request": 82.73780000000001,
+      "ms": 83.3943,
+      "rules": 0.4967
+    },
+    {
+      "chars": 202,
+      "cold": false,
+      "id": "P044/111.txt",
+      "model_request": 65.253,
+      "ms": 66.5084,
+      "rules": 1.1222
+    },
+    {
+      "chars": 152,
+      "cold": false,
+      "id": "P044/112.txt",
+      "model_request": 0.0,
+      "ms": 0.5842,
+      "rules": 0.5836
+    },
+    {
+      "chars": 217,
+      "cold": false,
+      "id": "P044/113.txt",
+      "model_request": 65.38090000000001,
+      "ms": 66.2926,
+      "rules": 0.7578
+    },
+    {
+      "chars": 191,
+      "cold": false,
+      "id": "P044/114.txt",
+      "model_request": 54.3069,
+      "ms": 55.2638,
+      "rules": 0.7674
+    },
+    {
+      "chars": 219,
+      "cold": false,
+      "id": "P044/115.txt",
+      "model_request": 53.1549,
+      "ms": 54.455000000000005,
+      "rules": 1.2109
+    },
+    {
+      "chars": 189,
+      "cold": false,
+      "id": "P044/116.txt",
+      "model_request": 69.0364,
+      "ms": 69.73440000000001,
+      "rules": 0.5974
+    },
+    {
+      "chars": 224,
+      "cold": false,
+      "id": "P044/117.txt",
+      "model_request": 59.867999999999995,
+      "ms": 60.3427,
+      "rules": 0.41829999999999995
+    },
+    {
+      "chars": 207,
+      "cold": false,
+      "id": "P044/118.txt",
+      "model_request": 59.1881,
+      "ms": 60.267599999999995,
+      "rules": 0.8585
+    },
+    {
+      "chars": 217,
+      "cold": false,
+      "id": "P044/119.txt",
+      "model_request": 76.81880000000001,
+      "ms": 77.30489999999999,
+      "rules": 0.4586
+    },
+    {
+      "chars": 241,
+      "cold": false,
+      "id": "P044/120.txt",
+      "model_request": 80.0423,
+      "ms": 80.7295,
+      "rules": 0.6315999999999999
+    },
+    {
+      "chars": 95,
+      "cold": false,
+      "id": "P050/001.txt",
+      "model_request": 29.2837,
+      "ms": 29.839100000000002,
+      "rules": 0.24600000000000002
+    },
+    {
+      "chars": 77,
+      "cold": false,
+      "id": "P050/002.txt",
+      "model_request": 22.7453,
+      "ms": 22.9855,
+      "rules": 0.2
+    },
+    {
+      "chars": 88,
+      "cold": false,
+      "id": "P050/003.txt",
+      "model_request": 19.5584,
+      "ms": 19.7596,
+      "rules": 0.15259999999999999
+    },
+    {
+      "chars": 87,
+      "cold": false,
+      "id": "P050/004.txt",
+      "model_request": 16.3917,
+      "ms": 16.5682,
+      "rules": 0.17459999999999998
+    },
+    {
+      "chars": 92,
+      "cold": false,
+      "id": "P050/005.txt",
+      "model_request": 19.4706,
+      "ms": 19.6868,
+      "rules": 0.13990000000000002
+    },
+    {
+      "chars": 96,
+      "cold": false,
+      "id": "P050/006.txt",
+      "model_request": 23.206899999999997,
+      "ms": 23.352899999999998,
+      "rules": 0.101
+    },
+    {
+      "chars": 68,
+      "cold": false,
+      "id": "P050/007.txt",
+      "model_request": 17.277,
+      "ms": 17.5067,
+      "rules": 0.2276
+    },
+    {
+      "chars": 93,
+      "cold": false,
+      "id": "P050/008.txt",
+      "model_request": 18.7354,
+      "ms": 18.8734,
+      "rules": 0.1038
+    },
+    {
+      "chars": 74,
+      "cold": false,
+      "id": "P050/009.txt",
+      "model_request": 31.313,
+      "ms": 31.6283,
+      "rules": 0.2429
+    },
+    {
+      "chars": 63,
+      "cold": false,
+      "id": "P050/010.txt",
+      "model_request": 27.3567,
+      "ms": 27.6263,
+      "rules": 0.1786
+    },
+    {
+      "chars": 50,
+      "cold": false,
+      "id": "P050/011.txt",
+      "model_request": 20.6814,
+      "ms": 20.9576,
+      "rules": 0.1675
+    },
+    {
+      "chars": 79,
+      "cold": false,
+      "id": "P050/012.txt",
+      "model_request": 33.035599999999995,
+      "ms": 33.3809,
+      "rules": 0.2745
+    },
+    {
+      "chars": 96,
+      "cold": false,
+      "id": "P050/013.txt",
+      "model_request": 28.217200000000002,
+      "ms": 28.5853,
+      "rules": 0.25379999999999997
+    },
+    {
+      "chars": 68,
+      "cold": false,
+      "id": "P050/014.txt",
+      "model_request": 26.8112,
+      "ms": 27.187800000000003,
+      "rules": 0.2984
+    },
+    {
+      "chars": 78,
+      "cold": false,
+      "id": "P050/015.txt",
+      "model_request": 33.3206,
+      "ms": 33.6128,
+      "rules": 0.2893
+    },
+    {
+      "chars": 58,
+      "cold": false,
+      "id": "P050/016.txt",
+      "model_request": 23.5683,
+      "ms": 23.9391,
+      "rules": 0.26899999999999996
+    },
+    {
+      "chars": 66,
+      "cold": false,
+      "id": "P050/017.txt",
+      "model_request": 21.383599999999998,
+      "ms": 21.6621,
+      "rules": 0.1959
+    },
+    {
+      "chars": 49,
+      "cold": false,
+      "id": "P050/018.txt",
+      "model_request": 18.4977,
+      "ms": 18.6978,
+      "rules": 0.1482
+    },
+    {
+      "chars": 78,
+      "cold": false,
+      "id": "P050/019.txt",
+      "model_request": 0.0,
+      "ms": 0.30870000000000003,
+      "rules": 0.3077
+    },
+    {
+      "chars": 82,
+      "cold": false,
+      "id": "P050/020.txt",
+      "model_request": 24.110400000000002,
+      "ms": 24.4944,
+      "rules": 0.3234
+    },
+    {
+      "chars": 92,
+      "cold": false,
+      "id": "P050/021.txt",
+      "model_request": 0.0,
+      "ms": 0.1324,
+      "rules": 0.1318
+    },
+    {
+      "chars": 75,
+      "cold": false,
+      "id": "P050/022.txt",
+      "model_request": 17.238300000000002,
+      "ms": 17.4928,
+      "rules": 0.14479999999999998
+    },
+    {
+      "chars": 83,
+      "cold": false,
+      "id": "P050/023.txt",
+      "model_request": 20.0248,
+      "ms": 20.2769,
+      "rules": 0.201
+    },
+    {
+      "chars": 94,
+      "cold": false,
+      "id": "P050/024.txt",
+      "model_request": 20.474,
+      "ms": 21.411099999999998,
+      "rules": 0.8548
+    },
+    {
+      "chars": 69,
+      "cold": false,
+      "id": "P050/025.txt",
+      "model_request": 19.455199999999998,
+      "ms": 19.5905,
+      "rules": 0.1334
+    },
+    {
+      "chars": 87,
+      "cold": false,
+      "id": "P050/026.txt",
+      "model_request": 19.970200000000002,
+      "ms": 20.1727,
+      "rules": 0.2009
+    },
+    {
+      "chars": 118,
+      "cold": false,
+      "id": "P050/027.txt",
+      "model_request": 24.7085,
+      "ms": 24.913600000000002,
+      "rules": 0.1752
+    },
+    {
+      "chars": 84,
+      "cold": false,
+      "id": "P050/028.txt",
+      "model_request": 18.1513,
+      "ms": 18.3147,
+      "rules": 0.16110000000000002
+    },
+    {
+      "chars": 64,
+      "cold": false,
+      "id": "P050/029.txt",
+      "model_request": 20.494,
+      "ms": 20.8797,
+      "rules": 0.3161
+    },
+    {
+      "chars": 62,
+      "cold": false,
+      "id": "P050/030.txt",
+      "model_request": 18.7063,
+      "ms": 18.9332,
+      "rules": 0.1431
+    },
+    {
+      "chars": 75,
+      "cold": false,
+      "id": "P050/031.txt",
+      "model_request": 0.0,
+      "ms": 0.1936,
+      "rules": 0.1931
+    },
+    {
+      "chars": 84,
+      "cold": false,
+      "id": "P050/032.txt",
+      "model_request": 24.7869,
+      "ms": 24.9611,
+      "rules": 0.17229999999999998
+    },
+    {
+      "chars": 69,
+      "cold": false,
+      "id": "P050/033.txt",
+      "model_request": 0.0,
+      "ms": 0.2405,
+      "rules": 0.2398
+    },
+    {
+      "chars": 72,
+      "cold": false,
+      "id": "P050/034.txt",
+      "model_request": 21.7928,
+      "ms": 22.1055,
+      "rules": 0.164
+    },
+    {
+      "chars": 70,
+      "cold": false,
+      "id": "P050/035.txt",
+      "model_request": 22.1476,
+      "ms": 22.3523,
+      "rules": 0.20120000000000002
+    },
+    {
+      "chars": 81,
+      "cold": false,
+      "id": "P050/036.txt",
+      "model_request": 21.7018,
+      "ms": 22.1987,
+      "rules": 0.3861
+    },
+    {
+      "chars": 77,
+      "cold": false,
+      "id": "P050/037.txt",
+      "model_request": 19.9262,
+      "ms": 20.1646,
+      "rules": 0.1772
+    },
+    {
+      "chars": 63,
+      "cold": false,
+      "id": "P050/038.txt",
+      "model_request": 18.2031,
+      "ms": 18.414,
+      "rules": 0.1626
+    },
+    {
+      "chars": 72,
+      "cold": false,
+      "id": "P050/039.txt",
+      "model_request": 0.0,
+      "ms": 0.16119999999999998,
+      "rules": 0.1604
+    },
+    {
+      "chars": 68,
+      "cold": false,
+      "id": "P050/040.txt",
+      "model_request": 17.060200000000002,
+      "ms": 17.355800000000002,
+      "rules": 0.155
+    },
+    {
+      "chars": 97,
+      "cold": false,
+      "id": "P050/041.txt",
+      "model_request": 0.0,
+      "ms": 0.2039,
+      "rules": 0.20320000000000002
+    },
+    {
+      "chars": 97,
+      "cold": false,
+      "id": "P050/042.txt",
+      "model_request": 0.0,
+      "ms": 0.23450000000000001,
+      "rules": 0.23399999999999999
+    },
+    {
+      "chars": 80,
+      "cold": false,
+      "id": "P050/043.txt",
+      "model_request": 0.0,
+      "ms": 0.1449,
+      "rules": 0.1445
+    },
+    {
+      "chars": 80,
+      "cold": false,
+      "id": "P050/044.txt",
+      "model_request": 0.0,
+      "ms": 0.0916,
+      "rules": 0.09129999999999999
+    },
+    {
+      "chars": 93,
+      "cold": false,
+      "id": "P050/045.txt",
+      "model_request": 0.0,
+      "ms": 0.1081,
+      "rules": 0.1077
+    },
+    {
+      "chars": 92,
+      "cold": false,
+      "id": "P050/046.txt",
+      "model_request": 0.0,
+      "ms": 0.8122999999999999,
+      "rules": 0.8114
+    },
+    {
+      "chars": 105,
+      "cold": false,
+      "id": "P050/047.txt",
+      "model_request": 24.1882,
+      "ms": 24.5513,
+      "rules": 0.36069999999999997
+    },
+    {
+      "chars": 109,
+      "cold": false,
+      "id": "P050/048.txt",
+      "model_request": 0.0,
+      "ms": 1.2408000000000001,
+      "rules": 1.2403
+    },
+    {
+      "chars": 83,
+      "cold": false,
+      "id": "P050/049.txt",
+      "model_request": 0.0,
+      "ms": 0.29550000000000004,
+      "rules": 0.2903
+    },
+    {
+      "chars": 70,
+      "cold": false,
+      "id": "P050/050.txt",
+      "model_request": 0.0,
+      "ms": 0.24350000000000002,
+      "rules": 0.2432
+    },
+    {
+      "chars": 74,
+      "cold": false,
+      "id": "P050/051.txt",
+      "model_request": 0.0,
+      "ms": 0.22240000000000001,
+      "rules": 0.2219
+    },
+    {
+      "chars": 75,
+      "cold": false,
+      "id": "P050/052.txt",
+      "model_request": 0.0,
+      "ms": 0.2679,
+      "rules": 0.2675
+    },
+    {
+      "chars": 77,
+      "cold": false,
+      "id": "P050/053.txt",
+      "model_request": 0.0,
+      "ms": 0.1125,
+      "rules": 0.1121
+    },
+    {
+      "chars": 85,
+      "cold": false,
+      "id": "P050/054.txt",
+      "model_request": 0.0,
+      "ms": 0.1931,
+      "rules": 0.1928
+    },
+    {
+      "chars": 98,
+      "cold": false,
+      "id": "P050/055.txt",
+      "model_request": 0.0,
+      "ms": 0.2993,
+      "rules": 0.2988
+    },
+    {
+      "chars": 86,
+      "cold": false,
+      "id": "P050/056.txt",
+      "model_request": 0.0,
+      "ms": 0.32670000000000005,
+      "rules": 0.3264
+    },
+    {
+      "chars": 64,
+      "cold": false,
+      "id": "P050/057.txt",
+      "model_request": 0.0,
+      "ms": 0.1493,
+      "rules": 0.14880000000000002
+    },
+    {
+      "chars": 98,
+      "cold": false,
+      "id": "P050/058.txt",
+      "model_request": 0.0,
+      "ms": 0.2102,
+      "rules": 0.2099
+    },
+    {
+      "chars": 62,
+      "cold": false,
+      "id": "P050/059.txt",
+      "model_request": 0.0,
+      "ms": 0.20650000000000002,
+      "rules": 0.2061
+    },
+    {
+      "chars": 70,
+      "cold": false,
+      "id": "P050/060.txt",
+      "model_request": 0.0,
+      "ms": 0.2415,
+      "rules": 0.2411
+    },
+    {
+      "chars": 75,
+      "cold": false,
+      "id": "P050/061.txt",
+      "model_request": 17.9591,
+      "ms": 18.034399999999998,
+      "rules": 0.0727
+    },
+    {
+      "chars": 69,
+      "cold": false,
+      "id": "P050/062.txt",
+      "model_request": 0.0,
+      "ms": 3.0681,
+      "rules": 3.0672
+    },
+    {
+      "chars": 93,
+      "cold": false,
+      "id": "P050/063.txt",
+      "model_request": 0.0,
+      "ms": 0.22110000000000002,
+      "rules": 0.2205
+    },
+    {
+      "chars": 78,
+      "cold": false,
+      "id": "P050/064.txt",
+      "model_request": 0.0,
+      "ms": 0.10679999999999999,
+      "rules": 0.1064
+    },
+    {
+      "chars": 80,
+      "cold": false,
+      "id": "P050/065.txt",
+      "model_request": 0.0,
+      "ms": 1.5304,
+      "rules": 1.5299
+    },
+    {
+      "chars": 73,
+      "cold": false,
+      "id": "P050/066.txt",
+      "model_request": 0.0,
+      "ms": 0.0606,
+      "rules": 0.0602
+    },
+    {
+      "chars": 71,
+      "cold": false,
+      "id": "P050/067.txt",
+      "model_request": 0.0,
+      "ms": 0.0527,
+      "rules": 0.0522
+    },
+    {
+      "chars": 85,
+      "cold": false,
+      "id": "P050/068.txt",
+      "model_request": 22.624200000000002,
+      "ms": 22.7954,
+      "rules": 0.1691
+    },
+    {
+      "chars": 62,
+      "cold": false,
+      "id": "P050/069.txt",
+      "model_request": 0.0,
+      "ms": 0.2546,
+      "rules": 0.254
+    },
+    {
+      "chars": 70,
+      "cold": false,
+      "id": "P050/070.txt",
+      "model_request": 0.0,
+      "ms": 0.263,
+      "rules": 0.2625
+    },
+    {
+      "chars": 89,
+      "cold": false,
+      "id": "P050/071.txt",
+      "model_request": 0.0,
+      "ms": 0.2983,
+      "rules": 0.29779999999999995
+    },
+    {
+      "chars": 81,
+      "cold": false,
+      "id": "P050/072.txt",
+      "model_request": 0.0,
+      "ms": 0.2471,
+      "rules": 0.2468
+    },
+    {
+      "chars": 91,
+      "cold": false,
+      "id": "P050/073.txt",
+      "model_request": 0.0,
+      "ms": 0.23809999999999998,
+      "rules": 0.2376
+    },
+    {
+      "chars": 71,
+      "cold": false,
+      "id": "P050/074.txt",
+      "model_request": 0.0,
+      "ms": 0.4802,
+      "rules": 0.4794
+    },
+    {
+      "chars": 78,
+      "cold": false,
+      "id": "P050/075.txt",
+      "model_request": 0.0,
+      "ms": 0.4542,
+      "rules": 0.4536
+    },
+    {
+      "chars": 87,
+      "cold": false,
+      "id": "P050/076.txt",
+      "model_request": 0.0,
+      "ms": 0.3499,
+      "rules": 0.34909999999999997
+    },
+    {
+      "chars": 69,
+      "cold": false,
+      "id": "P050/077.txt",
+      "model_request": 0.0,
+      "ms": 0.4131,
+      "rules": 0.4123
+    },
+    {
+      "chars": 75,
+      "cold": false,
+      "id": "P050/078.txt",
+      "model_request": 19.722,
+      "ms": 19.994,
+      "rules": 0.27
+    },
+    {
+      "chars": 83,
+      "cold": false,
+      "id": "P050/079.txt",
+      "model_request": 0.0,
+      "ms": 0.4485,
+      "rules": 0.44789999999999996
+    },
+    {
+      "chars": 72,
+      "cold": false,
+      "id": "P050/080.txt",
+      "model_request": 0.0,
+      "ms": 0.35750000000000004,
+      "rules": 0.3568
+    },
+    {
+      "chars": 108,
+      "cold": false,
+      "id": "P050/081.txt",
+      "model_request": 0.0,
+      "ms": 0.1589,
+      "rules": 0.1583
+    },
+    {
+      "chars": 83,
+      "cold": false,
+      "id": "P050/082.txt",
+      "model_request": 0.0,
+      "ms": 0.09280000000000001,
+      "rules": 0.0923
+    },
+    {
+      "chars": 85,
+      "cold": false,
+      "id": "P050/083.txt",
+      "model_request": 0.0,
+      "ms": 0.1385,
+      "rules": 0.1381
+    },
+    {
+      "chars": 70,
+      "cold": false,
+      "id": "P050/084.txt",
+      "model_request": 0.0,
+      "ms": 0.07160000000000001,
+      "rules": 0.0711
+    },
+    {
+      "chars": 106,
+      "cold": false,
+      "id": "P050/085.txt",
+      "model_request": 0.0,
+      "ms": 0.0697,
+      "rules": 0.0693
+    },
+    {
+      "chars": 108,
+      "cold": false,
+      "id": "P050/086.txt",
+      "model_request": 0.0,
+      "ms": 2.2526,
+      "rules": 2.2520000000000002
+    },
+    {
+      "chars": 86,
+      "cold": false,
+      "id": "P050/087.txt",
+      "model_request": 0.0,
+      "ms": 0.0528,
+      "rules": 0.0523
+    },
+    {
+      "chars": 76,
+      "cold": false,
+      "id": "P050/088.txt",
+      "model_request": 0.0,
+      "ms": 0.0404,
+      "rules": 0.0401
+    },
+    {
+      "chars": 72,
+      "cold": false,
+      "id": "P050/089.txt",
+      "model_request": 0.0,
+      "ms": 0.2647,
+      "rules": 0.26420000000000005
+    },
+    {
+      "chars": 88,
+      "cold": false,
+      "id": "P050/090.txt",
+      "model_request": 0.0,
+      "ms": 0.2118,
+      "rules": 0.21139999999999998
+    },
+    {
+      "chars": 110,
+      "cold": false,
+      "id": "P050/091.txt",
+      "model_request": 0.0,
+      "ms": 0.2824,
+      "rules": 0.28200000000000003
+    },
+    {
+      "chars": 85,
+      "cold": false,
+      "id": "P050/092.txt",
+      "model_request": 0.0,
+      "ms": 0.20550000000000002,
+      "rules": 0.205
+    },
+    {
+      "chars": 77,
+      "cold": false,
+      "id": "P050/093.txt",
+      "model_request": 0.0,
+      "ms": 0.14889999999999998,
+      "rules": 0.1486
+    },
+    {
+      "chars": 104,
+      "cold": false,
+      "id": "P050/094.txt",
+      "model_request": 0.0,
+      "ms": 0.26580000000000004,
+      "rules": 0.2655
+    },
+    {
+      "chars": 78,
+      "cold": false,
+      "id": "P050/095.txt",
+      "model_request": 0.0,
+      "ms": 0.2024,
+      "rules": 0.202
+    },
+    {
+      "chars": 101,
+      "cold": false,
+      "id": "P050/096.txt",
+      "model_request": 0.0,
+      "ms": 0.3268,
+      "rules": 0.32630000000000003
+    },
+    {
+      "chars": 57,
+      "cold": false,
+      "id": "P050/097.txt",
+      "model_request": 0.0,
+      "ms": 0.08610000000000001,
+      "rules": 0.0856
+    },
+    {
+      "chars": 65,
+      "cold": false,
+      "id": "P050/098.txt",
+      "model_request": 23.4645,
+      "ms": 23.9565,
+      "rules": 0.4174
+    },
+    {
+      "chars": 85,
+      "cold": false,
+      "id": "P050/099.txt",
+      "model_request": 0.0,
+      "ms": 0.4255,
+      "rules": 0.4247
+    },
+    {
+      "chars": 97,
+      "cold": false,
+      "id": "P050/100.txt",
+      "model_request": 0.0,
+      "ms": 0.262,
+      "rules": 0.2615
+    },
+    {
+      "chars": 69,
+      "cold": false,
+      "id": "P050/101.txt",
+      "model_request": 17.891399999999997,
+      "ms": 18.241600000000002,
+      "rules": 0.1996
+    },
+    {
+      "chars": 73,
+      "cold": false,
+      "id": "P050/102.txt",
+      "model_request": 0.0,
+      "ms": 0.2374,
+      "rules": 0.2368
+    },
+    {
+      "chars": 101,
+      "cold": false,
+      "id": "P050/103.txt",
+      "model_request": 24.625999999999998,
+      "ms": 24.9853,
+      "rules": 0.16019999999999998
+    },
+    {
+      "chars": 62,
+      "cold": false,
+      "id": "P050/104.txt",
+      "model_request": 0.0,
+      "ms": 0.1384,
+      "rules": 0.1374
+    },
+    {
+      "chars": 64,
+      "cold": false,
+      "id": "P050/105.txt",
+      "model_request": 15.824600000000002,
+      "ms": 16.1889,
+      "rules": 0.1518
+    },
+    {
+      "chars": 85,
+      "cold": false,
+      "id": "P050/106.txt",
+      "model_request": 25.180899999999998,
+      "ms": 25.441,
+      "rules": 0.1751
+    },
+    {
+      "chars": 95,
+      "cold": false,
+      "id": "P050/107.txt",
+      "model_request": 0.0,
+      "ms": 0.2757,
+      "rules": 0.275
+    },
+    {
+      "chars": 87,
+      "cold": false,
+      "id": "P050/108.txt",
+      "model_request": 19.9184,
+      "ms": 21.4248,
+      "rules": 1.3263
+    },
+    {
+      "chars": 78,
+      "cold": false,
+      "id": "P050/109.txt",
+      "model_request": 26.349999999999998,
+      "ms": 26.9187,
+      "rules": 0.3483
+    },
+    {
+      "chars": 88,
+      "cold": false,
+      "id": "P050/110.txt",
+      "model_request": 0.0,
+      "ms": 0.40890000000000004,
+      "rules": 0.4083
+    },
+    {
+      "chars": 78,
+      "cold": false,
+      "id": "P050/111.txt",
+      "model_request": 27.1062,
+      "ms": 27.6003,
+      "rules": 0.3371
+    },
+    {
+      "chars": 89,
+      "cold": false,
+      "id": "P050/112.txt",
+      "model_request": 28.8596,
+      "ms": 29.2404,
+      "rules": 0.2157
+    },
+    {
+      "chars": 77,
+      "cold": false,
+      "id": "P050/113.txt",
+      "model_request": 0.0,
+      "ms": 0.32830000000000004,
+      "rules": 0.3276
+    },
+    {
+      "chars": 75,
+      "cold": false,
+      "id": "P050/114.txt",
+      "model_request": 0.0,
+      "ms": 0.2725,
+      "rules": 0.272
+    },
+    {
+      "chars": 75,
+      "cold": false,
+      "id": "P050/115.txt",
+      "model_request": 22.8125,
+      "ms": 23.162599999999998,
+      "rules": 0.18080000000000002
+    },
+    {
+      "chars": 74,
+      "cold": false,
+      "id": "P050/116.txt",
+      "model_request": 0.0,
+      "ms": 0.3657,
+      "rules": 0.3651
+    },
+    {
+      "chars": 70,
+      "cold": false,
+      "id": "P050/117.txt",
+      "model_request": 21.7702,
+      "ms": 22.2922,
+      "rules": 0.28800000000000003
+    },
+    {
+      "chars": 79,
+      "cold": false,
+      "id": "P050/118.txt",
+      "model_request": 0.0,
+      "ms": 0.36279999999999996,
+      "rules": 0.36160000000000003
+    },
+    {
+      "chars": 64,
+      "cold": false,
+      "id": "P050/119.txt",
+      "model_request": 18.9959,
+      "ms": 19.5001,
+      "rules": 0.30229999999999996
+    },
+    {
+      "chars": 81,
+      "cold": false,
+      "id": "P050/120.txt",
+      "model_request": 23.2888,
+      "ms": 23.694300000000002,
+      "rules": 0.31839999999999996
+    },
+    {
+      "cold": true,
+      "extra": 645.4395999899134,
+      "id": "PrivacyBro-Frontier/01.png",
+      "ms": 6897.8231000000005,
+      "ner": 117,
+      "ner_setup": 1470,
+      "ocr": 2969,
+      "page": 1880.0954999169337,
+      "prep": 440.88930008001626,
+      "rules": 5.7555000000000005,
+      "setup": 402
+    },
+    {
+      "cold": false,
+      "extra": 184.12740004714576,
+      "id": "PrivacyBro-Frontier/01.png",
+      "ms": 1057.6029,
+      "ner": 58,
+      "ner_setup": 0,
+      "ocr": 997,
+      "page": 693.6778000090271,
+      "prep": 118.67439991328864,
+      "rules": 1.0493,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 355.07239995058626,
+      "id": "PrivacyBro-Frontier/02.png",
+      "ms": 1065.9327999999998,
+      "ner": 59,
+      "ner_setup": 0,
+      "ocr": 1005,
+      "page": 520.8336000796407,
+      "prep": 128.19009996019304,
+      "rules": 1.6186,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 218.0574999656528,
+      "id": "PrivacyBro-Frontier/03.png",
+      "ms": 691.09,
+      "ner": 48,
+      "ner_setup": 0,
+      "ocr": 642,
+      "page": 296.2391000473872,
+      "prep": 126.2972999829799,
+      "rules": 0.8429000000000001,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 299.67190010938793,
+      "id": "PrivacyBro-Frontier/04.png",
+      "ms": 1031.1686,
+      "ner": 79,
+      "ner_setup": 0,
+      "ocr": 950,
+      "page": 479.1475998936221,
+      "prep": 169.60050002671778,
+      "rules": 1.3335000000000001,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 151.40159998554736,
+      "id": "PrivacyBro-Frontier/05.png",
+      "ms": 805.5129,
+      "ner": 78,
+      "ner_setup": 0,
+      "ocr": 726,
+      "page": 434.7748999716714,
+      "prep": 137.950100004673,
+      "rules": 0.6356,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 282.85860002506524,
+      "id": "PrivacyBro-Frontier/06.png",
+      "ms": 744.3754,
+      "ner": 61,
+      "ner_setup": 0,
+      "ocr": 682,
+      "page": 297.52070002723485,
+      "prep": 99.87539995927364,
+      "rules": 0.8882,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 468.10209995601326,
+      "id": "PrivacyBro-Frontier/07.png",
+      "ms": 1034.0244,
+      "ner": 76,
+      "ner_setup": 0,
+      "ocr": 956,
+      "page": 374.70390007365495,
+      "prep": 110.81839993130416,
+      "rules": 1.0969,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 487.6290999818593,
+      "id": "PrivacyBro-Frontier/08.png",
+      "ms": 1258.5108,
+      "ner": 114,
+      "ner_setup": 0,
+      "ocr": 1142,
+      "page": 500.4332000389695,
+      "prep": 152.67490001861006,
+      "rules": 1.4715,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 431.9001999683678,
+      "id": "PrivacyBro-Frontier/09.png",
+      "ms": 1244.5831,
+      "ner": 131,
+      "ner_setup": 0,
+      "ocr": 1110,
+      "page": 551.4772000024095,
+      "prep": 125.93980005476624,
+      "rules": 2.8005999999999998,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 170.8411000436172,
+      "id": "PrivacyBro-Frontier/10.png",
+      "ms": 854.398,
+      "ner": 53,
+      "ner_setup": 0,
+      "ocr": 799,
+      "page": 503.6185999633744,
+      "prep": 123.69040003977716,
+      "rules": 2.0093,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 111.63670010864736,
+      "id": "PrivacyBro-Frontier/11.png",
+      "ms": 855.4294,
+      "ner": 61,
+      "ner_setup": 0,
+      "ocr": 792,
+      "page": 505.228399997577,
+      "prep": 174.86489994917065,
+      "rules": 1.289,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 111.9133000029251,
+      "id": "PrivacyBro-Frontier/12.png",
+      "ms": 612.6233,
+      "ner": 66,
+      "ner_setup": 0,
+      "ocr": 545,
+      "page": 333.0390000483021,
+      "prep": 99.4333999697119,
+      "rules": 1.0523,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 236.484199995175,
+      "id": "PrivacyBro-Frontier/13.png",
+      "ms": 805.9627,
+      "ner": 46,
+      "ner_setup": 0,
+      "ocr": 758,
+      "page": 393.9445000141859,
+      "prep": 126.69559998903424,
+      "rules": 1.4216,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 299.67640002723783,
+      "id": "PrivacyBro-Frontier/14.png",
+      "ms": 872.0712000000001,
+      "ner": 87,
+      "ner_setup": 0,
+      "ocr": 782,
+      "page": 372.6726999739185,
+      "prep": 108.90310001559556,
+      "rules": 1.8771,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 234.97740004677323,
+      "id": "PrivacyBro-Frontier/15.png",
+      "ms": 765.4427000000001,
+      "ner": 73,
+      "ner_setup": 0,
+      "ocr": 691,
+      "page": 312.1044000145048,
+      "prep": 142.97269994858652,
+      "rules": 0.9174,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 237.7876000246033,
+      "id": "PrivacyBro-Frontier/16.png",
+      "ms": 807.5514000000001,
+      "ner": 62,
+      "ner_setup": 0,
+      "ocr": 743,
+      "page": 392.3858000198379,
+      "prep": 112.15770000126211,
+      "rules": 1.0625,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 245.23890006821603,
+      "id": "PrivacyBro-Frontier/17.png",
+      "ms": 765.6775,
+      "ner": 63,
+      "ner_setup": 0,
+      "ocr": 701,
+      "page": 362.7800999674946,
+      "prep": 91.89899999182671,
+      "rules": 1.1581,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 236.7240999592468,
+      "id": "PrivacyBro-Frontier/18.png",
+      "ms": 768.3419,
+      "ner": 57,
+      "ner_setup": 0,
+      "ocr": 710,
+      "page": 359.39440003130585,
+      "prep": 113.24470001272856,
+      "rules": 0.8212,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 208.81830004509536,
+      "id": "PrivacyBro-Frontier/19.png",
+      "ms": 645.7924,
+      "ner": 32,
+      "ner_setup": 0,
+      "ocr": 612,
+      "page": 312.855799915269,
+      "prep": 89.1655000159517,
+      "rules": 0.8417,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 150.1447999617085,
+      "id": "PrivacyBro-Frontier/20.png",
+      "ms": 595.3918,
+      "ner": 31,
+      "ner_setup": 0,
+      "ocr": 562,
+      "page": 273.669800022617,
+      "prep": 137.6325999153778,
+      "rules": 0.9534,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 120.92130002565682,
+      "id": "PrivacyBro-Frontier/21.png",
+      "ms": 567.2507,
+      "ner": 55,
+      "ner_setup": 0,
+      "ocr": 510,
+      "page": 281.22550004627556,
+      "prep": 107.18019993510096,
+      "rules": 0.8058,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 171.9565000385046,
+      "id": "PrivacyBro-Frontier/22.png",
+      "ms": 744.662,
+      "ner": 57,
+      "ner_setup": 0,
+      "ocr": 686,
+      "page": 378.6703000077978,
+      "prep": 135.100599960424,
+      "rules": 0.8022,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 134.06190008390695,
+      "id": "PrivacyBro-Frontier/23.png",
+      "ms": 714.2555000000001,
+      "ner": 70,
+      "ner_setup": 0,
+      "ocr": 643,
+      "page": 408.30399992410094,
+      "prep": 99.10890005994588,
+      "rules": 0.7377,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 282.8363000880927,
+      "id": "PrivacyBro-Frontier/24.png",
+      "ms": 941.5677000000001,
+      "ner": 100,
+      "ner_setup": 0,
+      "ocr": 838,
+      "page": 423.98309998679906,
+      "prep": 130.5838000262156,
+      "rules": 1.5238,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 202.1966999163851,
+      "id": "PrivacyBro-Frontier/25.png",
+      "ms": 973.7377,
+      "ner": 76,
+      "ner_setup": 0,
+      "ocr": 894,
+      "page": 572.8799999924377,
+      "prep": 118.7779000028968,
+      "rules": 0.7631,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 173.25170000549406,
+      "id": "PrivacyBro-Frontier/26.png",
+      "ms": 652.0488,
+      "ner": 61,
+      "ner_setup": 0,
+      "ocr": 589,
+      "page": 317.52549996599555,
+      "prep": 98.05679996497928,
+      "rules": 1.3581999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 235.42219994124025,
+      "id": "PrivacyBro-Frontier/27.png",
+      "ms": 782.3436,
+      "ner": 88,
+      "ner_setup": 0,
+      "ocr": 691,
+      "page": 333.32710003014654,
+      "prep": 120.54289993830024,
+      "rules": 1.7606,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 168.78000006545335,
+      "id": "PrivacyBro-Frontier/28.png",
+      "ms": 602.4833000000001,
+      "ner": 56,
+      "ner_setup": 0,
+      "ocr": 544,
+      "page": 263.50879995152354,
+      "prep": 111.48389999289066,
+      "rules": 0.8331999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 265.31369995791465,
+      "id": "PrivacyBro-Frontier/29.png",
+      "ms": 1016.3318999999999,
+      "ner": 157,
+      "ner_setup": 0,
+      "ocr": 857,
+      "page": 468.4050999348983,
+      "prep": 121.99270003475247,
+      "rules": 0.9420999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 288.0699000088498,
+      "id": "PrivacyBro-Frontier/30.png",
+      "ms": 911.6951,
+      "ner": 45,
+      "ner_setup": 0,
+      "ocr": 865,
+      "page": 432.2574000107125,
+      "prep": 144.1288999048993,
+      "rules": 0.9629000000000001,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 341.0930000245571,
+      "id": "PrivacyBro-Scenes/01.png",
+      "ms": 1086.8800999999999,
+      "ner": 74,
+      "ner_setup": 0,
+      "ocr": 1011,
+      "page": 460.0729999365285,
+      "prep": 208.51330005098137,
+      "rules": 1.5652000000000001,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 263.74540000688285,
+      "id": "PrivacyBro-Scenes/02.png",
+      "ms": 840.3578,
+      "ner": 70,
+      "ner_setup": 0,
+      "ocr": 768,
+      "page": 365.5471999663859,
+      "prep": 137.610400095582,
+      "rules": 1.3408,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 338.1997999968007,
+      "id": "PrivacyBro-Scenes/03.png",
+      "ms": 896.4521,
+      "ner": 43,
+      "ner_setup": 0,
+      "ocr": 852,
+      "page": 335.1894000079483,
+      "prep": 177.62799991760403,
+      "rules": 0.6069,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 232.28180001024157,
+      "id": "PrivacyBro-Scenes/04.png",
+      "ms": 1046.6960000000001,
+      "ner": 98,
+      "ner_setup": 0,
+      "ocr": 945,
+      "page": 661.98750003241,
+      "prep": 49.911399953998625,
+      "rules": 2.0688999999999997,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 373.6945999553427,
+      "id": "PrivacyBro-Scenes/05.png",
+      "ms": 761.5185,
+      "ner": 68,
+      "ner_setup": 0,
+      "ocr": 692,
+      "page": 269.5419000228867,
+      "prep": 48.01460006274283,
+      "rules": 0.8141999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 328.80300004035234,
+      "id": "PrivacyBro-Scenes/06.png",
+      "ms": 775.4567999999999,
+      "ner": 66,
+      "ner_setup": 0,
+      "ocr": 708,
+      "page": 333.6386999581009,
+      "prep": 44.61440001614392,
+      "rules": 0.9925999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 254.90780000109223,
+      "id": "PrivacyBro-Scenes/07.png",
+      "ms": 635.4912,
+      "ner": 68,
+      "ner_setup": 0,
+      "ocr": 566,
+      "page": 275.1564000500366,
+      "prep": 35.06410005502403,
+      "rules": 0.5904,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 310.1669999305159,
+      "id": "PrivacyBro-Scenes/08.png",
+      "ms": 960.9921,
+      "ner": 72,
+      "ner_setup": 0,
+      "ocr": 886,
+      "page": 430.4498001001775,
+      "prep": 144.494199892506,
+      "rules": 2.1172999999999997,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 327.0057999761775,
+      "id": "PrivacyBro-Scenes/09.png",
+      "ms": 1168.3536000000001,
+      "ner": 64,
+      "ner_setup": 0,
+      "ocr": 1102,
+      "page": 586.960699991323,
+      "prep": 187.08970001898703,
+      "rules": 0.9273,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 281.1488000443205,
+      "id": "PrivacyBro-Scenes/10.png",
+      "ms": 898.3537,
+      "ner": 70,
+      "ner_setup": 0,
+      "ocr": 826,
+      "page": 344.32899998500943,
+      "prep": 199.9968000454828,
+      "rules": 1.1099,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 243.79450001288205,
+      "id": "PrivacyBro-Scenes/11.png",
+      "ms": 946.1142,
+      "ner": 74,
+      "ner_setup": 0,
+      "ocr": 870,
+      "page": 438.9641999732703,
+      "prep": 186.24010006897151,
+      "rules": 1.1846,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 325.921899988316,
+      "id": "PrivacyBro-Scenes/12.png",
+      "ms": 1007.5700999999999,
+      "ner": 76,
+      "ner_setup": 0,
+      "ocr": 929,
+      "page": 380.1350999856368,
+      "prep": 222.35419997014105,
+      "rules": 1.4947000000000001,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 233.75709995161745,
+      "id": "PrivacyBro-Scenes/13.png",
+      "ms": 722.1881,
+      "ner": 73,
+      "ner_setup": 0,
+      "ocr": 648,
+      "page": 335.3089999873191,
+      "prep": 77.8135999571532,
+      "rules": 0.8919,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 233.27409999910745,
+      "id": "PrivacyBro-Scenes/14.png",
+      "ms": 678.1128,
+      "ner": 70,
+      "ner_setup": 0,
+      "ocr": 605,
+      "page": 337.4018999747932,
+      "prep": 34.03959993738681,
+      "rules": 1.5352000000000001,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 266.8200000189245,
+      "id": "PrivacyBro-Scenes/15.png",
+      "ms": 683.4897,
+      "ner": 61,
+      "ner_setup": 0,
+      "ocr": 621,
+      "page": 284.1418000170961,
+      "prep": 69.1011999733746,
+      "rules": 1.0692,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 380.2961999317631,
+      "id": "PrivacyBro-Scenes/16.png",
+      "ms": 1002.8657000000001,
+      "ner": 73,
+      "ner_setup": 0,
+      "ocr": 927,
+      "page": 507.37880007363856,
+      "prep": 37.94389998074621,
+      "rules": 1.343,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 454.0885000023991,
+      "id": "PrivacyBro-Scenes/17.png",
+      "ms": 939.4082999999999,
+      "ner": 74,
+      "ner_setup": 0,
+      "ocr": 862,
+      "page": 358.3490999881178,
+      "prep": 49.215200007893145,
+      "rules": 2.038,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 293.3441000059247,
+      "id": "PrivacyBro-Scenes/18.png",
+      "ms": 1072.471,
+      "ner": 56,
+      "ner_setup": 0,
+      "ocr": 1015,
+      "page": 560.8320999890566,
+      "prep": 159.7282000584528,
+      "rules": 0.5913,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 410.04180000163615,
+      "id": "PrivacyBro-Scenes/19.png",
+      "ms": 1130.3274000000001,
+      "ner": 152,
+      "ner_setup": 0,
+      "ocr": 976,
+      "page": 423.03679999895394,
+      "prep": 140.81070001702756,
+      "rules": 1.591,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 253.73150000814348,
+      "id": "PrivacyBro-Scenes/20.png",
+      "ms": 590.0697,
+      "ner": 41,
+      "ner_setup": 0,
+      "ocr": 547,
+      "page": 234.7707999870181,
+      "prep": 58.34730004426092,
+      "rules": 0.7714,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 514.656399958767,
+      "id": "PrivacyBro-Scenes/21.png",
+      "ms": 912.5753,
+      "ner": 42,
+      "ner_setup": 0,
+      "ocr": 869,
+      "page": 189.33369999285787,
+      "prep": 164.15750002488494,
+      "rules": 0.47590000000000005,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 284.6065000630915,
+      "id": "PrivacyBro-Scenes/22.png",
+      "ms": 873.7909999999999,
+      "ner": 65,
+      "ner_setup": 0,
+      "ocr": 807,
+      "page": 376.15719996392727,
+      "prep": 145.56760003324598,
+      "rules": 0.9495,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 277.4195000529289,
+      "id": "PrivacyBro-Scenes/23.png",
+      "ms": 1134.3661,
+      "ner": 62,
+      "ner_setup": 0,
+      "ocr": 1071,
+      "page": 551.8821999430656,
+      "prep": 240.55330001283437,
+      "rules": 1.214,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 234.91569992620495,
+      "id": "PrivacyBro-Scenes/24.png",
+      "ms": 737.3775,
+      "ner": 67,
+      "ner_setup": 0,
+      "ocr": 667,
+      "page": 398.10460002627224,
+      "prep": 33.513200003653765,
+      "rules": 1.7853,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 226.4793999493122,
+      "id": "PrivacyBro-Scenes/25.png",
+      "ms": 558.0690000000001,
+      "ner": 64,
+      "ner_setup": 0,
+      "ocr": 493,
+      "page": 222.25029999390244,
+      "prep": 43.33810007665306,
+      "rules": 0.8214,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 270.6798000726849,
+      "id": "PrivacyBro-Scenes/26.png",
+      "ms": 779.0319999999999,
+      "ner": 43,
+      "ner_setup": 0,
+      "ocr": 734,
+      "page": 372.50629998743534,
+      "prep": 90.09149996563792,
+      "rules": 0.9663,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 288.7996999779716,
+      "id": "PrivacyBro-Scenes/27.png",
+      "ms": 903.8661999999999,
+      "ner": 64,
+      "ner_setup": 0,
+      "ocr": 838,
+      "page": 495.46609993558377,
+      "prep": 52.8344000922516,
+      "rules": 1.4569999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 267.8393000969663,
+      "id": "PrivacyBro-Scenes/28.png",
+      "ms": 846.5309,
+      "ner": 57,
+      "ner_setup": 0,
+      "ocr": 787,
+      "page": 348.2437999919057,
+      "prep": 170.13729992322624,
+      "rules": 1.2701,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 337.6842000288889,
+      "id": "PrivacyBro-Scenes/29.png",
+      "ms": 1078.5618,
+      "ner": 67,
+      "ner_setup": 0,
+      "ocr": 1010,
+      "page": 541.9827000005171,
+      "prep": 129.01259993668646,
+      "rules": 0.7804,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 381.16950006224215,
+      "id": "PrivacyBro-Scenes/30.png",
+      "ms": 1000.7696,
+      "ner": 74,
+      "ner_setup": 0,
+      "ocr": 924,
+      "page": 399.8007000191137,
+      "prep": 142.2056999290362,
+      "rules": 1.3655,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 40.506500052288175,
+      "id": ".checks/p045/01.png",
+      "ms": 156.4916,
+      "ner": 36,
+      "ner_setup": 0,
+      "ocr": 119,
+      "page": 70.66029997076839,
+      "prep": 8.149200002662838,
+      "rules": 0.2273,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 74.52280004508793,
+      "id": ".checks/p045/02.png",
+      "ms": 243.5967,
+      "ner": 24,
+      "ner_setup": 0,
+      "ocr": 218,
+      "page": 132.94679997488856,
+      "prep": 10.613600024953485,
+      "rules": 0.38680000000000003,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 177.18370002694428,
+      "id": ".checks/p045/03.png",
+      "ms": 322.9425,
+      "ner": 67,
+      "ner_setup": 0,
+      "ocr": 254,
+      "page": 71.61759992595762,
+      "prep": 5.280000041238964,
+      "rules": 0.35359999999999997,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 80.9932000702247,
+      "id": ".checks/p045/04.png",
+      "ms": 268.5279,
+      "ner": 34,
+      "ner_setup": 0,
+      "ocr": 233,
+      "page": 144.77169991005212,
+      "prep": 7.544000050984323,
+      "rules": 0.19560000000000002,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 85.77250002417713,
+      "id": ".checks/p045/05.png",
+      "ms": 270.00509999999997,
+      "ner": 50,
+      "ner_setup": 0,
+      "ocr": 219,
+      "page": 124.53080003615467,
+      "prep": 8.431199938058853,
+      "rules": 0.255,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 77.88040000014007,
+      "id": ".checks/p045/06.png",
+      "ms": 340.1659,
+      "ner": 105,
+      "ner_setup": 0,
+      "ocr": 234,
+      "page": 149.22629995271564,
+      "prep": 6.529300007969141,
+      "rules": 0.7205,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 52.95429995749146,
+      "id": ".checks/p045/07.png",
+      "ms": 253.247,
+      "ner": 73,
+      "ner_setup": 0,
+      "ocr": 171,
+      "page": 100.89300002437083,
+      "prep": 17.358200042508543,
+      "rules": 7.5252,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 64.53650002367795,
+      "id": ".checks/p045/08.png",
+      "ms": 261.82309999999995,
+      "ner": 27,
+      "ner_setup": 0,
+      "ocr": 233,
+      "page": 156.3726000022143,
+      "prep": 12.561899959109724,
+      "rules": 0.26439999999999997,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 752.3092000046745,
+      "id": "PrivacyBro-Samples/01-english-mail.png",
+      "ms": 2569.483,
+      "ner": 353,
+      "ner_setup": 0,
+      "ocr": 2212,
+      "page": 1326.630700030364,
+      "prep": 132.0926999906078,
+      "rules": 3.1323000000000003,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 655.7767000049353,
+      "id": "PrivacyBro-Samples/02-ukrainian-chat.png",
+      "ms": 2439.4399,
+      "ner": 139,
+      "ner_setup": 0,
+      "ocr": 2297,
+      "page": 1390.7036000164226,
+      "prep": 249.43609989713875,
+      "rules": 2.2367,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 2085.002899984829,
+      "id": "PrivacyBro-Samples/03-bilingual-roster.png",
+      "ms": 4438.8605,
+      "ner": 347,
+      "ner_setup": 0,
+      "ocr": 4080,
+      "page": 1943.967800005339,
+      "prep": 50.40880001615733,
+      "rules": 9.3188,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 504.58519998937845,
+      "id": "PrivacyBro-Samples/04-dark-team-chat.png",
+      "ms": 2333.1178,
+      "ner": 390,
+      "ner_setup": 0,
+      "ocr": 1938,
+      "page": 1234.63860002812,
+      "prep": 198.10519996099177,
+      "rules": 3.3106,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 485.29490001965314,
+      "id": "PrivacyBro-Samples/05-ukrainian-contact.png",
+      "ms": 1826.7164,
+      "ner": 79,
+      "ner_setup": 0,
+      "ocr": 1745,
+      "page": 1043.866500025615,
+      "prep": 214.8275999352336,
+      "rules": 2.0888999999999998,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 982.6864999486132,
+      "id": "PrivacyBro-Samples/06-support-ticket.png",
+      "ms": 2784.2076,
+      "ner": 357,
+      "ner_setup": 0,
+      "ocr": 2421,
+      "page": 1293.6619999818504,
+      "prep": 143.4229000005871,
+      "rules": 4.4625,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1376.1672999244183,
+      "id": "PrivacyBro-Samples/07-control-no-contacts.png",
+      "ms": 2999.1753,
+      "ner": 278,
+      "ner_setup": 0,
+      "ocr": 2718,
+      "page": 1303.5352000733835,
+      "prep": 37.25799999665469,
+      "rules": 1.9935999999999998,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1831.540899933316,
+      "id": "PrivacyBro-Holdout/01-en-calendar.png",
+      "ms": 2835.0703,
+      "ner": 152,
+      "ner_setup": 0,
+      "ocr": 2680,
+      "page": 715.7290000468493,
+      "prep": 131.31460000295192,
+      "rules": 1.8565,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 656.4686999190599,
+      "id": "PrivacyBro-Holdout/02-uk-transfer.png",
+      "ms": 1578.4882,
+      "ner": 139,
+      "ner_setup": 0,
+      "ocr": 1436,
+      "page": 728.9680000394583,
+      "prep": 49.764900002628565,
+      "rules": 2.0591,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 533.3790000295267,
+      "id": "PrivacyBro-Holdout/03-mixed-dispatch.png",
+      "ms": 1659.8106000000002,
+      "ner": 205,
+      "ner_setup": 0,
+      "ocr": 1451,
+      "page": 878.4727000165731,
+      "prep": 38.13160001300275,
+      "rules": 2.4932000000000003,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 116.23229994438589,
+      "id": "PrivacyBro-Holdout/04-uk-mobile-directory.png",
+      "ms": 630.5467,
+      "ner": 59,
+      "ner_setup": 0,
+      "ocr": 568,
+      "page": 437.3542000539601,
+      "prep": 14.616899890825152,
+      "rules": 2.3794,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 712.2087000170723,
+      "id": "PrivacyBro-Holdout/05-en-checkout.png",
+      "ms": 1977.92,
+      "ner": 161,
+      "ner_setup": 0,
+      "ocr": 1814,
+      "page": 980.9426000574604,
+      "prep": 120.2008998952806,
+      "rules": 1.6318000000000001,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 990.6211000634356,
+      "id": "PrivacyBro-Holdout/06-uk-invoice.png",
+      "ms": 1949.2945000000002,
+      "ner": 200,
+      "ner_setup": 0,
+      "ocr": 1746,
+      "page": 715.5873000156134,
+      "prep": 39.47009996045381,
+      "rules": 1.8462999999999998,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 458.8071999605745,
+      "id": "PrivacyBro-Holdout/07-mixed-live.png",
+      "ms": 1975.3702,
+      "ner": 185,
+      "ner_setup": 0,
+      "ocr": 1787,
+      "page": 1268.4416000265628,
+      "prep": 58.77060000784695,
+      "rules": 2.1216999999999997,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 508.78509995527565,
+      "id": "PrivacyBro-Holdout/08-control-storage.png",
+      "ms": 1147.4557,
+      "ner": 136,
+      "ner_setup": 0,
+      "ocr": 1008,
+      "page": 472.996799973771,
+      "prep": 25.98430006764829,
+      "rules": 2.1167,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 429.3297999538481,
+      "id": "PrivacyBro-Context/01-en-rental.png",
+      "ms": 1856.8104999999998,
+      "ner": 170,
+      "ner_setup": 0,
+      "ocr": 1682,
+      "page": 1089.0966999577358,
+      "prep": 162.69560006912798,
+      "rules": 3.3436,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 291.63810005411506,
+      "id": "PrivacyBro-Context/02-uk-creator.png",
+      "ms": 1551.5284,
+      "ner": 102,
+      "ner_setup": 0,
+      "ocr": 1446,
+      "page": 1114.455199916847,
+      "prep": 37.87260001990944,
+      "rules": 3.1901,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 342.9313999367878,
+      "id": "PrivacyBro-Context/03-en-payout.png",
+      "ms": 1319.9097,
+      "ner": 85,
+      "ner_setup": 0,
+      "ocr": 1233,
+      "page": 617.7128000417724,
+      "prep": 270.65500000026077,
+      "rules": 1.1739000000000002,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 184.03710005804896,
+      "id": "PrivacyBro-Context/04-uk-pickup.png",
+      "ms": 825.9896,
+      "ner": 136,
+      "ner_setup": 0,
+      "ocr": 687,
+      "page": 450.6022999994457,
+      "prep": 50.730599905364215,
+      "rules": 2.0203,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1267.4859000835568,
+      "id": "PrivacyBro-Context/05-mixed-accreditation.png",
+      "ms": 2355.3725,
+      "ner": 224,
+      "ner_setup": 0,
+      "ocr": 2127,
+      "page": 817.4028999637812,
+      "prep": 41.3515999680385,
+      "rules": 2.5081,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 493.1969000026584,
+      "id": "PrivacyBro-Context/06-uk-grant.png",
+      "ms": 1748.4432000000002,
+      "ner": 168,
+      "ner_setup": 0,
+      "ocr": 1577,
+      "page": 1036.145200021565,
+      "prep": 45.25820002891123,
+      "rules": 3.0546,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 685.2839000057429,
+      "id": "PrivacyBro-Context/07-en-travel.png",
+      "ms": 1333.6056,
+      "ner": 142,
+      "ner_setup": 0,
+      "ocr": 1188,
+      "page": 469.5002998923883,
+      "prep": 32.819900079630315,
+      "rules": 1.7726,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 755.0999999511987,
+      "id": "PrivacyBro-Context/08-mixed-reconciliation.png",
+      "ms": 1749.4397,
+      "ner": 226,
+      "ner_setup": 0,
+      "ocr": 1521,
+      "page": 732.8658000333235,
+      "prep": 32.32150000985712,
+      "rules": 1.8519999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 298.505499958992,
+      "id": "PrivacyBro-Context/09-en-control.png",
+      "ms": 845.7239,
+      "ner": 132,
+      "ner_setup": 0,
+      "ocr": 711,
+      "page": 389.29630001075566,
+      "prep": 23.2464000582695,
+      "rules": 1.1678000000000002,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 200.1490000402555,
+      "id": "PrivacyBro-Context/10-uk-control.png",
+      "ms": 967.7407000000001,
+      "ner": 125,
+      "ner_setup": 0,
+      "ocr": 840,
+      "page": 579.5147999888286,
+      "prep": 58.04629996418953,
+      "rules": 1.3668,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 995.7086999202148,
+      "id": "PrivacyBro-Unseen/01-en-vet.png",
+      "ms": 2028.3843,
+      "ner": 147,
+      "ner_setup": 0,
+      "ocr": 1875,
+      "page": 775.4355000797659,
+      "prep": 102.15279995463789,
+      "rules": 5.0355,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 292.8992999950424,
+      "id": "PrivacyBro-Unseen/02-uk-theatre.png",
+      "ms": 847.7748,
+      "ner": 79,
+      "ner_setup": 0,
+      "ocr": 766,
+      "page": 442.9628000361845,
+      "prep": 28.39190000668168,
+      "rules": 1.5981999999999998,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 550.1304999925196,
+      "id": "PrivacyBro-Unseen/03-en-crew.png",
+      "ms": 1289.0467999999998,
+      "ner": 128,
+      "ner_setup": 0,
+      "ocr": 1157,
+      "page": 573.1335000600666,
+      "prep": 31.70329995919019,
+      "rules": 3.5136,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1405.76770005282,
+      "id": "PrivacyBro-Unseen/04-uk-payroll.png",
+      "ms": 2287.5755999999997,
+      "ner": 193,
+      "ner_setup": 0,
+      "ocr": 2087,
+      "page": 650.3967000171542,
+      "prep": 30.379600008018315,
+      "rules": 6.3365,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 345.2396000502631,
+      "id": "PrivacyBro-Unseen/05-en-wallet.png",
+      "ms": 1016.5348999999999,
+      "ner": 100,
+      "ner_setup": 0,
+      "ocr": 915,
+      "page": 464.5019000163302,
+      "prep": 103.39509998448192,
+      "rules": 0.9914999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 564.667799975723,
+      "id": "PrivacyBro-Unseen/06-uk-library.png",
+      "ms": 1692.5975,
+      "ner": 309,
+      "ner_setup": 0,
+      "ocr": 1378,
+      "page": 771.4598000748083,
+      "prep": 40.74969992507249,
+      "rules": 4.7212,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 120.8716001128778,
+      "id": "PrivacyBro-Unseen/07-en-handover.png",
+      "ms": 677.3852,
+      "ner": 90,
+      "ner_setup": 0,
+      "ocr": 585,
+      "page": 442.9991999641061,
+      "prep": 20.623299991711978,
+      "rules": 1.2069999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 297.2883000038564,
+      "id": "PrivacyBro-Unseen/08-uk-invoice.png",
+      "ms": 1295.8436,
+      "ner": 113,
+      "ner_setup": 0,
+      "ocr": 1180,
+      "page": 858.1455999519676,
+      "prep": 23.75289995688945,
+      "rules": 2.506,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 614.1621000133455,
+      "id": "PrivacyBro-Unseen/09-en-stock.png",
+      "ms": 941.217,
+      "ner": 55,
+      "ner_setup": 0,
+      "ocr": 884,
+      "page": 253.60759999603033,
+      "prep": 16.132699907757342,
+      "rules": 0.8849,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 110.0272999610752,
+      "id": "PrivacyBro-Unseen/10-uk-tram.png",
+      "ms": 1216.8984,
+      "ner": 100,
+      "ner_setup": 0,
+      "ocr": 1115,
+      "page": 899.3582000257447,
+      "prep": 105.1681999815628,
+      "rules": 1.3451,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1462.969099986367,
+      "id": "PrivacyBro-Complex/01-en-marina.png",
+      "ms": 2737.7878,
+      "ner": 209,
+      "ner_setup": 0,
+      "ocr": 2525,
+      "page": 871.2340000784025,
+      "prep": 190.1490999152884,
+      "rules": 2.3117,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1126.6023000935093,
+      "id": "PrivacyBro-Complex/02-uk-insurance.png",
+      "ms": 2206.5668,
+      "ner": 217,
+      "ner_setup": 0,
+      "ocr": 1985,
+      "page": 815.1186999166384,
+      "prep": 43.015000061132014,
+      "rules": 2.8836,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 379.20850003138185,
+      "id": "PrivacyBro-Complex/03-en-radio.png",
+      "ms": 1132.8763,
+      "ner": 120,
+      "ner_setup": 0,
+      "ocr": 1010,
+      "page": 599.4958999799564,
+      "prep": 30.5728999665007,
+      "rules": 2.599,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 511.5576999960467,
+      "id": "PrivacyBro-Complex/04-uk-courier.png",
+      "ms": 1401.9302,
+      "ner": 154,
+      "ner_setup": 0,
+      "ocr": 1244,
+      "page": 557.8273000428453,
+      "prep": 174.34779996983707,
+      "rules": 2.1457,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1789.9894999573007,
+      "id": "PrivacyBro-Complex/05-uk-royalties.png",
+      "ms": 2960.7478,
+      "ner": 237,
+      "ner_setup": 0,
+      "ocr": 2718,
+      "page": 888.2697999943048,
+      "prep": 38.8329999987036,
+      "rules": 4.6076,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 956.060399999842,
+      "id": "PrivacyBro-Complex/06-en-dispute.png",
+      "ms": 1966.974,
+      "ner": 266,
+      "ner_setup": 0,
+      "ocr": 1696,
+      "page": 609.6656000008807,
+      "prep": 129.29049995727837,
+      "rules": 4.0349,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 423.2339999871329,
+      "id": "PrivacyBro-Complex/07-uk-shifts.png",
+      "ms": 1531.8523,
+      "ner": 173,
+      "ner_setup": 0,
+      "ocr": 1354,
+      "page": 851.0459000244737,
+      "prep": 78.82409996818751,
+      "rules": 3.9276,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 516.5249001001939,
+      "id": "PrivacyBro-Complex/08-en-rewards.png",
+      "ms": 1349.3447,
+      "ner": 95,
+      "ner_setup": 0,
+      "ocr": 1250,
+      "page": 619.6347998920828,
+      "prep": 112.9638000857085,
+      "rules": 3.5423,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 548.8042000215501,
+      "id": "PrivacyBro-Complex/09-en-metrics.png",
+      "ms": 1198.0095,
+      "ner": 90,
+      "ner_setup": 0,
+      "ocr": 1105,
+      "page": 524.8055000556633,
+      "prep": 31.34909993968904,
+      "rules": 1.3814000000000002,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 245.49390003085136,
+      "id": "PrivacyBro-Complex/10-uk-catalogue.png",
+      "ms": 1411.915,
+      "ner": 190,
+      "ner_setup": 0,
+      "ocr": 1216,
+      "page": 787.4773000366986,
+      "prep": 181.7053999984637,
+      "rules": 4.5984,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 285.93400004319847,
+      "id": "PrivacyBro-Challenge/01-interpreters.png",
+      "ms": 1087.2596999999998,
+      "ner": 109,
+      "ner_setup": 0,
+      "ocr": 975,
+      "page": 591.0180000355467,
+      "prep": 96.373499953188,
+      "rules": 2.5075000000000003,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 174.70510001294315,
+      "id": "PrivacyBro-Challenge/02-cycling.png",
+      "ms": 715.9394,
+      "ner": 125,
+      "ner_setup": 0,
+      "ocr": 587,
+      "page": 389.0601999592036,
+      "prep": 23.115299991331995,
+      "rules": 2.0674,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 854.5561999781057,
+      "id": "PrivacyBro-Challenge/03-workshop.png",
+      "ms": 2011.7281,
+      "ner": 147,
+      "ner_setup": 0,
+      "ocr": 1798,
+      "page": 899.8017000267282,
+      "prep": 42.55169990938157,
+      "rules": 2.356,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 645.8081000018865,
+      "id": "PrivacyBro-Challenge/04-soundcheck.png",
+      "ms": 1427.9396,
+      "ner": 174,
+      "ner_setup": 0,
+      "ocr": 1251,
+      "page": 503.10920004267246,
+      "prep": 100.56089994031936,
+      "rules": 2.4448,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 311.43050000537187,
+      "id": "PrivacyBro-Challenge/05-archive.png",
+      "ms": 1410.2073,
+      "ner": 103,
+      "ner_setup": 0,
+      "ocr": 1304,
+      "page": 961.7989000398666,
+      "prep": 30.370799941010773,
+      "rules": 2.0309999999999997,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 168.7709999969229,
+      "id": "PrivacyBro-Challenge/06-catering.png",
+      "ms": 803.5785,
+      "ner": 115,
+      "ner_setup": 0,
+      "ocr": 684,
+      "page": 458.6426999885589,
+      "prep": 56.178700062446296,
+      "rules": 3.4378,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 363.10499999672174,
+      "id": "PrivacyBro-Challenge/07-lost-property.png",
+      "ms": 815.1477,
+      "ner": 104,
+      "ner_setup": 0,
+      "ocr": 709,
+      "page": 318.0395000381395,
+      "prep": 25.909699965268373,
+      "rules": 1.4513,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 331.8847001064569,
+      "id": "PrivacyBro-Challenge/08-printshop.png",
+      "ms": 1077.258,
+      "ner": 118,
+      "ner_setup": 0,
+      "ocr": 957,
+      "page": 510.35090000368655,
+      "prep": 114.59559993818402,
+      "rules": 1.2224,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 274.89490003790706,
+      "id": "PrivacyBro-Challenge/09-residency.png",
+      "ms": 815.9256,
+      "ner": 72,
+      "ner_setup": 0,
+      "ocr": 742,
+      "page": 442.79060000553727,
+      "prep": 21.956600015982985,
+      "rules": 1.7598,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 129.4980999082327,
+      "id": "PrivacyBro-Challenge/10-telemetry.png",
+      "ms": 697.5316,
+      "ner": 92,
+      "ner_setup": 0,
+      "ocr": 602,
+      "page": 443.4078000485897,
+      "prep": 28.991700033657253,
+      "rules": 1.9382,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 265.3867000481114,
+      "id": "PrivacyBro-Identity/01-identity.png",
+      "ms": 567.7459,
+      "ner": 56,
+      "ner_setup": 0,
+      "ocr": 510,
+      "page": 223.71129994280636,
+      "prep": 20.90839995071292,
+      "rules": 1.0309,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 254.3615000322461,
+      "id": "PrivacyBro-Identity/02-identity.png",
+      "ms": 627.9463,
+      "ner": 72,
+      "ner_setup": 0,
+      "ocr": 553,
+      "page": 272.96560001559556,
+      "prep": 25.57079994585365,
+      "rules": 1.6858000000000002,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 289.15710002183914,
+      "id": "PrivacyBro-Identity/03-identity.png",
+      "ms": 533.2863,
+      "ner": 48,
+      "ner_setup": 0,
+      "ocr": 484,
+      "page": 175.21650006528944,
+      "prep": 18.905699951574206,
+      "rules": 0.6746,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 178.62040002364665,
+      "id": "PrivacyBro-Identity/04-identity.png",
+      "ms": 492.8526,
+      "ner": 82,
+      "ner_setup": 0,
+      "ocr": 409,
+      "page": 211.21909993235025,
+      "prep": 18.908799975179136,
+      "rules": 0.4954,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 401.6292999731377,
+      "id": "PrivacyBro-Identity/05-identity.png",
+      "ms": 921.8986,
+      "ner": 120,
+      "ner_setup": 0,
+      "ocr": 800,
+      "page": 375.1098000211641,
+      "prep": 22.945200093090538,
+      "rules": 1.1646,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 707.4828000040725,
+      "id": "PrivacyBro-Identity/06-identity.png",
+      "ms": 1268.2535,
+      "ner": 159,
+      "ner_setup": 0,
+      "ocr": 1107,
+      "page": 371.8024999834597,
+      "prep": 27.20819995738566,
+      "rules": 1.4989999999999999,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 591.3645999971777,
+      "id": "PrivacyBro-Identity/07-identity.png",
+      "ms": 1005.5335999999999,
+      "ner": 138,
+      "ner_setup": 0,
+      "ocr": 863,
+      "page": 241.42310000024736,
+      "prep": 26.915600057691336,
+      "rules": 2.0308,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 716.6657999623567,
+      "id": "PrivacyBro-Identity/08-identity.png",
+      "ms": 1383.1812000000002,
+      "ner": 206,
+      "ner_setup": 0,
+      "ocr": 1173,
+      "page": 397.56960002705455,
+      "prep": 58.00279998220503,
+      "rules": 3.2811,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 93.37399993091822,
+      "id": "PrivacyBro-Identity/09-identity.png",
+      "ms": 441.95079999999996,
+      "ner": 48,
+      "ner_setup": 0,
+      "ocr": 392,
+      "page": 270.60739998705685,
+      "prep": 28.11770001426339,
+      "rules": 0.6124,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 572.3744999850169,
+      "id": "PrivacyBro-Identity/10-identity.png",
+      "ms": 1160.455,
+      "ner": 72,
+      "ner_setup": 0,
+      "ocr": 1086,
+      "page": 490.5822000000626,
+      "prep": 21.463200100697577,
+      "rules": 1.7609,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 667.2844999702647,
+      "id": "PrivacyBro-Stress/01-itinerary.png",
+      "ms": 1895.2167,
+      "ner": 198,
+      "ner_setup": 0,
+      "ocr": 1690,
+      "page": 797.3260000580922,
+      "prep": 225.0088999280706,
+      "rules": 4.0779,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 694.2696999758482,
+      "id": "PrivacyBro-Stress/02-claims.png",
+      "ms": 1986.0927,
+      "ner": 125,
+      "ner_setup": 0,
+      "ocr": 1858,
+      "page": 1060.3992000687867,
+      "prep": 102.8892999747768,
+      "rules": 1.7830000000000001,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 976.2760999146848,
+      "id": "PrivacyBro-Stress/03-fellows.png",
+      "ms": 1826.0995,
+      "ner": 161,
+      "ner_setup": 0,
+      "ocr": 1661,
+      "page": 621.7524000676349,
+      "prep": 63.016299973241985,
+      "rules": 1.6802,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 830.5810999590904,
+      "id": "PrivacyBro-Stress/04-signature.png",
+      "ms": 2134.0868,
+      "ner": 260,
+      "ner_setup": 0,
+      "ocr": 1870,
+      "page": 925.98319996614,
+      "prep": 112.01570008415727,
+      "rules": 2.6412,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 848.5990000190213,
+      "id": "PrivacyBro-Stress/05-museum.png",
+      "ms": 1858.5545,
+      "ner": 135,
+      "ner_setup": 0,
+      "ocr": 1720,
+      "page": 748.7178000155836,
+      "prep": 122.28020001202822,
+      "rules": 1.8656,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 483.860099921003,
+      "id": "PrivacyBro-Stress/06-console.png",
+      "ms": 1681.7548,
+      "ner": 205,
+      "ner_setup": 0,
+      "ocr": 1474,
+      "page": 882.9668000107631,
+      "prep": 104.77940004784614,
+      "rules": 1.9941,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 683.0092999152839,
+      "id": "PrivacyBro-Stress/07-vendor.png",
+      "ms": 2341.8364,
+      "ner": 226,
+      "ner_setup": 0,
+      "ocr": 2113,
+      "page": 1288.7992000905797,
+      "prep": 140.68719989154488,
+      "rules": 1.5331,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1142.9583999561146,
+      "id": "PrivacyBro-Stress/08-tour.png",
+      "ms": 2041.0108999999998,
+      "ner": 123,
+      "ner_setup": 0,
+      "ocr": 1913,
+      "page": 737.9729000385851,
+      "prep": 30.887199915014207,
+      "rules": 2.8817999999999997,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1163.2925999583676,
+      "id": "PrivacyBro-Stress/09-embassy.png",
+      "ms": 2056.2807,
+      "ner": 129,
+      "ner_setup": 0,
+      "ocr": 1924,
+      "page": 642.3394000157714,
+      "prep": 117.49400000553578,
+      "rules": 2.1633999999999998,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 629.1888999985531,
+      "id": "PrivacyBro-Stress/10-portal.png",
+      "ms": 1894.7819,
+      "ner": 230,
+      "ner_setup": 0,
+      "ocr": 1661,
+      "page": 799.7231000335887,
+      "prep": 231.6405000165105,
+      "rules": 2.1274,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1282.9025000100955,
+      "id": "PrivacyBro-Finale/01-radio.png",
+      "ms": 2338.0094,
+      "ner": 141,
+      "ner_setup": 0,
+      "ocr": 2193,
+      "page": 849.3738999823108,
+      "prep": 60.53629994858056,
+      "rules": 2.1167,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 762.5668999971822,
+      "id": "PrivacyBro-Finale/02-receipt.png",
+      "ms": 1593.4563,
+      "ner": 167,
+      "ner_setup": 0,
+      "ocr": 1423,
+      "page": 636.2414000323042,
+      "prep": 24.138799984939396,
+      "rules": 1.8331,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1403.0195999657735,
+      "id": "PrivacyBro-Finale/03-merge.png",
+      "ms": 2337.6169,
+      "ner": 143,
+      "ner_setup": 0,
+      "ocr": 2191,
+      "page": 752.5483999634162,
+      "prep": 35.083499969914556,
+      "rules": 1.9924000000000002,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 886.9939000578597,
+      "id": "PrivacyBro-Finale/04-yard.png",
+      "ms": 1774.7233,
+      "ner": 144,
+      "ner_setup": 0,
+      "ocr": 1627,
+      "page": 706.8081999896094,
+      "prep": 32.52989996690303,
+      "rules": 2.9932000000000003,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1022.2447999985887,
+      "id": "PrivacyBro-Finale/05-proof.png",
+      "ms": 2225.3028,
+      "ner": 294,
+      "ner_setup": 0,
+      "ocr": 1924,
+      "page": 775.838500005193,
+      "prep": 123.25479998253286,
+      "rules": 5.3311,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1011.8673000251874,
+      "id": "PrivacyBro-Finale/06-vault.png",
+      "ms": 2341.5661,
+      "ner": 145,
+      "ner_setup": 0,
+      "ocr": 2193,
+      "page": 1112.3676999704912,
+      "prep": 68.29429999925196,
+      "rules": 1.9797,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1266.9536999892443,
+      "id": "PrivacyBro-Finale/07-shift.png",
+      "ms": 2099.6169999999997,
+      "ner": 209,
+      "ner_setup": 0,
+      "ocr": 1887,
+      "page": 591.2231999682263,
+      "prep": 27.287700097076595,
+      "rules": 2.2882000000000002,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 646.0144999437034,
+      "id": "PrivacyBro-Finale/08-reel.png",
+      "ms": 1692.4698,
+      "ner": 162,
+      "ner_setup": 0,
+      "ocr": 1526,
+      "page": 784.7941000945866,
+      "prep": 94.81429995503277,
+      "rules": 2.7487000000000004,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1346.124800038524,
+      "id": "PrivacyBro-Finale/09-fax.png",
+      "ms": 2118.5226,
+      "ner": 135,
+      "ner_setup": 0,
+      "ocr": 1980,
+      "page": 592.987300013192,
+      "prep": 39.07749999780208,
+      "rules": 2.3447,
+      "setup": 0
+    },
+    {
+      "cold": false,
+      "extra": 1998.9702000748368,
+      "id": "PrivacyBro-Finale/10-steps.png",
+      "ms": 3035.4388,
+      "ner": 246,
+      "ner_setup": 0,
+      "ocr": 2785,
+      "page": 762.7509000012651,
+      "prep": 22.233099909499288,
+      "rules": 3.5179,
+      "setup": 0
+    }
+  ],
+  "machine": "Windows 10, Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz"
+}

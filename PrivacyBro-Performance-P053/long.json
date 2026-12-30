@@ -1,0 +1,54 @@
+[
+  {
+    "mode": "before",
+    "dense": false,
+    "characters": 9447,
+    "candidates": 3,
+    "confirmed": 3,
+    "median_ms": 1585.7598000438884,
+    "times_ms": [
+      1583.2492000190541,
+      1694.267199956812,
+      1585.7598000438884
+    ]
+  },
+  {
+    "mode": "after",
+    "dense": false,
+    "characters": 9447,
+    "candidates": 3,
+    "confirmed": 3,
+    "median_ms": 1337.3502999311313,
+    "times_ms": [
+      1206.2816000543535,
+      1337.3502999311313,
+      1340.306399972178
+    ]
+  },
+  {
+    "mode": "before",
+    "dense": true,
+    "characters": 2488,
+    "candidates": 18,
+    "confirmed": 18,
+    "median_ms": 503.7044999189675,
+    "times_ms": [
+      388.5420000879094,
+      503.7044999189675,
+      569.1272000549361
+    ]
+  },
+  {
+    "mode": "after",
+    "dense": true,
+    "characters": 2488,
+    "candidates": 18,
+    "confirmed": 18,
+    "median_ms": 405.2217999706045,
+    "times_ms": [
+      406.529700034298,
+      394.5209999801591,
+      405.2217999706045
+    ]
+  }
+]

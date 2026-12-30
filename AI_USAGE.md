@@ -202,3 +202,23 @@ OpenAI Codex GPT-6 authored the 120 synthetic examples and answer key, extended 
 ## P051 · International names and text suggestions
 
 OpenAI Codex GPT-6 used PowerShell, Rust, Node and Python to reproduce the frozen baseline, analyze synthetic errors, implement text rules and regression tests, and compare 540 documents. The private archive contains the P051 request. No delegation, training or new dependencies. See [P051 results](PrivacyBro-Text-P050/P051.md).
+
+## P052 · Performance baseline
+
+OpenAI Codex GPT-6 wrote the benchmark runner, timing instrumentation, Windows resource checks and report generator using Rust, PowerShell and Python. The assistant reviewed the project brief and Infomatrix guidance, ran local tests and summarized their limitations. The request is in the private P052 archive. No delegated work, model training or new dependencies.
+
+## P053 · Scanner optimization
+
+OpenAI Codex GPT-6 used local Rust, Python, PowerShell, Node and Edge benchmark tools. Codex implemented the scanner optimizations, wrote regression tests, timed the original and revised scanner and checked the synthetic masks and text spans. No delegation, training, new weights or external inference. The P053 request is recorded in the ignored private archive.
+
+## P053.1 · Scanner lifecycle modes
+
+OpenAI Codex GPT-6 implemented the background lifecycle controller and readiness protocol in Rust and Python, plus English and Ukrainian settings in the TypeScript desktop interface. Codex used PowerShell, Rust, Node, Python, Edge and WebView2 for implementation and verification. The exact request is recorded privately. No delegation or additional model training.
+
+## P053.2 · Shared local model
+
+OpenAI Codex GPT-6 changed Rust worker ownership and Python request handling, added tests, and measured memory and latency using PowerShell, Rust, Python, Node, Edge and WebView2. Codex compared predictions against the saved synthetic data. The request and continuation are recorded privately. No delegation, model training or external inference.
+
+## P053.3 · Screenshot latency
+
+OpenAI Codex GPT-6 used local Python, Rust and PowerShell to profile OCR, overlap layout and name checks, add regression tests and run a paired timing comparison. The exact request is recorded privately. No delegation, new model training or remote inference.

@@ -2,6 +2,7 @@
 
 #[cfg(test)]
 mod desktop_test;
+mod engines;
 mod pipe;
 mod rules;
 mod text_commands;
@@ -9,10 +10,12 @@ mod text_scan;
 mod worker;
 
 use arboard::{Clipboard, ImageData};
+use engines::Engines;
 use image::{ImageFormat, RgbaImage};
 use std::{borrow::Cow, io::Cursor, sync::Arc};
 use tauri::ipc::{InvokeBody, Request, Response};
-use worker::{Scan, Scanner};
+use tauri::Manager;
+use worker::Scan;
 
 fn payload(request: &Request<'_>) -> Result<Vec<u8>, &'static str> {
     match request.body() {
@@ -28,11 +31,11 @@ fn payload(request: &Request<'_>) -> Result<Vec<u8>, &'static str> {
 #[tauri::command]
 async fn scan(
     request: Request<'_>,
-    state: tauri::State<'_, Arc<Scanner>>,
+    state: tauri::State<'_, Arc<Engines>>,
 ) -> Result<Scan, &'static str> {
     let data = payload(&request)?;
     let scanner = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || scanner.scan(data))
+    tauri::async_runtime::spawn_blocking(move || scanner.scan(|workers| workers.image.scan(data)))
         .await
         .map_err(|_| "worker")?
 }
@@ -91,9 +94,18 @@ async fn save_png(request: Request<'_>) -> Result<bool, &'static str> {
 
 fn main() {
     tauri::Builder::default()
-        .manage(Arc::new(Scanner::default()))
-        .manage(Arc::new(crate::text_scan::TextScanner::default()))
+        .setup(|app| {
+            let path = app
+                .path()
+                .app_config_dir()
+                .ok()
+                .map(|p| p.join("engine-mode.json"));
+            app.manage(Arc::new(Engines::new(path)));
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
+            engines::engine_mode,
+            engines::set_engine_mode,
             scan,
             paste_image,
             copy_image,

@@ -159,3 +159,23 @@ P050 reuses the P041 scorer, P044 challenge structure, P049 scanner, the existin
 ## P051 · International names and text suggestions
 
 Reused the project’s P039–P044 and P050 synthetic text sets, P049 and P050 predictions, and local [Xenova DistilBERT NER export](https://huggingface.co/Xenova/distilbert-base-multilingual-cased-ner-hrl/tree/c2a4dbf593c57f47004c5bc2d3770d311aee9c43). The [Davlan upstream card](https://huggingface.co/Davlan/distilbert-base-multilingual-cased-ner-hrl) lists AFL-3.0. Ukrainian is outside its listed fine-tuning languages. Existing redistribution checks still apply. No new third-party resources entered the application.
+
+## P052 · Performance baseline
+
+P052 reused the P051 synthetic text comparison and P048 screenshot suite, including eight P045 probes. It used the existing pinned Tesseract, English and Ukrainian language files, and Xenova multilingual DistilBERT ONNX export. The model version, source and licensing notes above still apply. The Windows measurements use GetProcessTimes, GetProcessMemoryInfo, PowerShell and WebView2. No additional weights or datasets were downloaded.
+
+## P053 · Scanner optimization
+
+P053 reused the P052 release harness, the P051 text results and the original P036, P045, P046 and P047 screenshot annotations and pixel scoring methods. The additional English and Ukrainian long-text probes were fabricated for this milestone. The scanner still uses the previously credited Tesseract models and Xenova export of Davlan multilingual DistilBERT with the same dependency versions and license limitations. No new dependencies.
+
+## P053.1 · Scanner lifecycle modes
+
+The three modes reuse the previously documented Tauri 2 configuration directory, Python workers, Tesseract and local DistilBERT model. The gauge icon comes from the existing Lucide dependency. The worker lifecycle tests use a fabricated Frontier screenshot. No dependencies, third-party datasets or model versions changed.
+
+## P053.2 · Shared local model
+
+P053.2 reuses the credited local ONNX Runtime, tokenizer, multilingual DistilBERT weights, Tesseract readers and synthetic P052 workload. No model, license or dependency changed. The Windows measurements use Get-CimInstance for process ancestry and Get-Process for working set, private memory and individual peak working set. Shared pages can contribute to several working sets. The hidden development window includes WebView2.
+
+## P053.3 · Screenshot latency
+
+P053.3 reuses the P053.2 synthetic screenshot annotations, Tesseract and multilingual DistilBERT dependencies and existing Python concurrent.futures, OpenCV and NumPy installations. The comparison uses both worker revisions with the same pinned weights. No new dependencies or datasets.

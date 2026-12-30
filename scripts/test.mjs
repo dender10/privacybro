@@ -23,6 +23,12 @@ try {
   })
   await page.addInitScript(() => {
     window.__TAURI_INTERNALS__ = { invoke:async (cmd, data) => {
+      if (cmd==='engine_mode') return window.engineMode || 'balanced'
+      if (cmd==='set_engine_mode') {
+        if (window.failSettings) throw 'settings'
+        window.engineMode = data.mode
+        return
+      }
       if (cmd==='scan') {
         window.original = data
         if (window.fixtureMasks) return {masks:window.fixtureMasks,ner:'model'}
@@ -66,6 +72,7 @@ try {
     const {checkTextOutputs} = await import(['--p041','--p043','--p044','--p050'].some(flag=>process.argv.includes(flag)) ? './check_p041.mjs' : './check_text_benchmark.mjs')
     await checkTextOutputs(page)
   } else {
+    await checkModes(page)
     await checkEditor(page)
     const {checkText} = await import('./check_text.mjs')
     await checkText(page)
@@ -96,6 +103,7 @@ async function checkEditor(page) {
   await page.click('#preview')
   await page.click('#export')
   await page.click('#copy')
+  await page.waitForFunction(() => window.copied !== undefined)
   const result = await page.evaluate(async () => {
     const read = async data => {
       const bitmap = await createImageBitmap(new Blob([data]))
@@ -224,4 +232,42 @@ async function checkCanvas(page) {
   await page.click('#all')
   assert.equal(await page.locator('#list :checked').count(),2)
   await page.click('#preview')
+}
+
+async function checkModes(page) {
+  await page.click('#languages [lang=en]')
+  await page.click('#engineSettings')
+  assert.equal(await page.locator('#engineForm :checked').inputValue(),'balanced')
+  await page.check('input[value=performance]')
+  await page.keyboard.press('Escape')
+  await page.click('#engineSettings')
+  assert.equal(await page.locator('#engineForm :checked').inputValue(),'balanced')
+  for (const mode of ['performance','memorySaver','balanced']) {
+    await page.check('input[value='+mode+']')
+    await page.click('#saveMode')
+    await page.waitForSelector('#engineDialog',{state:'hidden'})
+    assert.equal(await page.evaluate(()=>window.engineMode),mode)
+    await page.click('#engineSettings')
+  }
+  await page.evaluate(()=>window.failSettings=true)
+  await page.check('input[value=memorySaver]')
+  await page.click('#saveMode')
+  await page.waitForSelector('#modeError')
+  await page.click('#cancelMode')
+  assert.equal(await page.textContent('#modeLabel'),'Balanced')
+  await page.evaluate(()=>window.failSettings=false)
+  await page.click('#languages [lang=uk]')
+  await page.click('#engineSettings')
+  assert.match(await page.textContent('#engineTitle'),/сканера/)
+  await page.click('#cancelMode')
+  await page.setViewportSize({width:900,height:600})
+  await page.click('#sample')
+  await page.waitForSelector('#list .row')
+  for (const lang of ['uk','en']) {
+    await page.click('#languages [lang='+lang+']')
+    assert(await page.evaluate(()=>document.querySelector('header').scrollWidth<=innerWidth))
+  }
+  await page.setViewportSize({width:1000,height:670})
+  await page.reload()
+  console.log('Engine settings passed: modes, cancellation, save errors, Ukrainian and compact layout.')
 }

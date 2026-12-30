@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 from tokenizers import Tokenizer
 
-from text_people import WINDOW_LIMIT, person_ranges
+from text_people import WINDOW_LIMIT, person_ranges, text_request
 from people import MODEL, People
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +47,16 @@ class TestTextPeople(unittest.TestCase):
         self.assertEqual(model.calls, WINDOW_LIMIT)
         self.assertLess(len(spans), 6000)
         self.assertEqual(spans[0], [0, 5])
+
+    def test_shared_tokenizer_alternates_windows_after_errors(self):
+        model = Stub()
+        model.tokenizer.enable_truncation(max_length=96)
+        for _ in range(2):
+            self.assertEqual(text_request(model, "🟢 Zoë Li".encode()), [[3, 9]])
+            self.assertEqual(model.tokenizer.truncation["max_length"], 96)
+        with self.assertRaises(UnicodeDecodeError):
+            text_request(model, b"\xff")
+        self.assertEqual(model.tokenizer.truncation["max_length"], 96)
 
     def test_frozen_full_document_person_ranges(self):
         # Verify the text adapter independently of the Rust promotion filter.

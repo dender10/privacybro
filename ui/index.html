@@ -21,8 +21,30 @@
     <button data-paste><i data-lucide="clipboard"></i><span data-t="paste"></span></button>
   </div>
   <span class="local"><i data-lucide="lock-keyhole"></i><span data-t="local"></span></span>
+  <button id="engineSettings" data-title="engineSettings" aria-haspopup="dialog" aria-controls="engineDialog">
+    <i data-lucide="gauge"></i><span id="modeLabel"></span>
+  </button>
   <div class="switch" id="languages"><button lang="en">EN</button><button lang="uk">УКР</button></div>
 </header>
+<dialog id="engineDialog" aria-labelledby="engineTitle">
+  <form id="engineForm">
+    <h2 id="engineTitle" data-t="engineSettings"></h2>
+    <p data-t="modeIntro"></p>
+    <fieldset aria-labelledby="engineTitle">
+      <label><input type="radio" name="mode" value="performance">
+        <span><strong data-t="performance"></strong><small data-t="performanceDetail"></small></span></label>
+      <label><input type="radio" name="mode" value="balanced" checked>
+        <span><strong data-t="balanced"></strong><em data-t="modeDefault"></em><small data-t="balancedDetail"></small></span></label>
+      <label><input type="radio" name="mode" value="memorySaver">
+        <span><strong data-t="memorySaver"></strong><small data-t="memoryDetail"></small></span></label>
+    </fieldset>
+    <p id="modeError" role="alert" data-t="modeError" hidden></p>
+    <div class="modeActions">
+      <button type="button" id="cancelMode" data-t="cancel"></button>
+      <button class="primary" id="saveMode" data-t="saveMode"></button>
+    </div>
+  </form>
+</dialog>
 <input type="file" accept="image/png,image/jpeg,image/webp" hidden id="file">
 <main id="home" class="dots">
   <section class="drop">

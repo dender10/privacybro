@@ -49,7 +49,7 @@ const probes = [
 ]
 const folder = resolve('.checks/p045')
 const files = probes.map((_,i)=>String(i+1).padStart(2,'0')+'.png')
-async function render(){
+export async function render(){
   mkdirSync(folder,{recursive:true})
   const pngs = ()=>readdirSync(folder).filter(f=>f.toLowerCase().endsWith('.png')).sort()
   assert(pngs().every(f=>files.includes(f)),'Unexpected PNG in probe directory')
@@ -116,7 +116,7 @@ function run(executable){
 
 const covers = (mask,[x,y])=>[mask,mask.continuation].some(b=>
   b && b.x<=x && x<b.right && b.y<=y && y<b.bottom)
-function score(gold,scans,all){
+export function score(gold,scans,all){
   const totals={covered:0,targets:0,partial:0,clear:0,controls:0,extras:0,unrelated:0,low:0}
   for(const [i,scan] of scans.entries()){
     const masks=scan.filter(m=>all || m.tier!=='low')

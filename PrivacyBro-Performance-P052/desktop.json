@@ -1,0 +1,29 @@
+[
+  {
+    "trial": 1,
+    "windowMs": 4427.6636,
+    "processes": 7,
+    "idleSeconds": 15.024258,
+    "cpuPercent": 0.35086034657908105,
+    "workingMiB": 339.859375,
+    "privateMiB": 132.5390625
+  },
+  {
+    "trial": 2,
+    "windowMs": 219.9607,
+    "processes": 7,
+    "idleSeconds": 15.0180083,
+    "cpuPercent": 0.3381355636005453,
+    "workingMiB": 324.0,
+    "privateMiB": 131.62109375
+  },
+  {
+    "trial": 3,
+    "windowMs": 285.6994,
+    "processes": 7,
+    "idleSeconds": 15.0151797,
+    "cpuPercent": 0.31218398447741974,
+    "workingMiB": 324.49609375,
+    "privateMiB": 133.796875
+  }
+]

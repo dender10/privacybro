@@ -322,3 +322,31 @@ We tested whether the previous suggestion filters generalize to different texts.
 First reproduced the frozen predictions for the previous 420 documents and the 120 new ones. A leading verb or role could take the place of a surname. Added context checks before grouping words, extended compound and inverted names, and used column headings to distinguish people from places. Checked object roles separately for each occurrence because a street and a person can share a spelling. Used field and measurement context to separate contact numbers from operational values.
 
 The first combined pass improved exact matches but retained five default extras. Reviewing strong object cues and unconfirmed lists reduced default extras to zero. The [540-text comparison](PrivacyBro-Text-P050/P051.md) checks exact categories, boundaries and every previously covered UTF-16 position in both modes. It also checks 1,080 TypeScript replacements. No OCR tuning. A separate blind evaluation is still needed, especially for ambiguous titles and languages beyond English and Ukrainian.
+
+## P052 · Performance baseline
+
+The aim was to locate delays before changing OCR defaults. An isolated release-mode scanner build times production calls, with extra clocks in copies under .checks. The first invocation of each expensive component is measured separately. Verified all 540 text predictions against P051 and required the model on all 153 screenshots. Screenshot accuracy was not rescored. Image preparation and OCR took 174.82 of 193.40 warm screenshot seconds. Next, profile supplemental passes and measure the coverage impact of any proposed change. See the [P052 report](PrivacyBro-Performance-P052/P052.md).
+
+## P053 · Scanner optimization
+
+First profiled the previous scanner with a fresh paired baseline. Switched RGB channel reductions to OpenCV, ran the geometric form check alongside page OCR and kept Tesseract calls in order. An attempted raw image handoff changed 25 screenshots and reduced full default coverage from 784 to 774 of 829 fields. Restored the original Pillow handoff and reran the suite. For longer text, Rust now sends optional name ranges to the local worker so it can skip windows that cannot affect a candidate or its immediate neighbours. This preserves the original tokenization, window overlap and eight-window limit. Text inference uses up to four CPU threads based on available logical processors. Screenshot scoring retains two threads. See the [P053 comparison](PrivacyBro-Performance-P053/P053.md).
+
+## P053.1 · Scanner lifecycle modes
+
+P053 measured first-use delays. P053.1 moves worker initialization off the UI thread and adds a readiness acknowledgement without sending a document. Balanced preloads at app launch and releases idle workers after 15 minutes. Performance keeps workers available. Memory Saver releases them after each scan. Active calls retain their worker references through mode switches. Only the preference is saved. This milestone does not enable Windows auto-start or a tray process. See [scanner settings](README.md#scanner-settings).
+
+## P053.2 · Shared local model
+
+P053.1 kept two copies of the same name model after preloading. Text and image scanners now share a locked process handle and a single model session. The worker recognizes PNG and UTF-8 requests and restores OCR token limits after text requests, including errors. Text-only use on demand avoids starting OCR. Loading the vocabulary after graph initialization lowered the temporary peak for Memory Saver. Balanced remains the default with a 15-minute idle timeout. Scans that need a busy shared worker wait for their turn.
+
+An experiment disabling ONNX buffer reuse reduced memory further but gave no clear speed benefit. Kept the normal allocator. The main before and after runs were separated by several hours. Added alternating independent and shared scans to help distinguish worker ownership from changes in system load. See the [measurement report](PrivacyBro-Performance-P053.2/P053.2.md) for the methods and limitations.
+
+The WebView smoke test left its 75-second watchdog active after success. Two longer Rust runs exited with code 2 during later tests. The smoke test now cancels and joins its watchdog when the event loop returns. The timeout still protects against a stalled window.
+
+The frontend build, 23 OCR tests and Edge settings and editor checks passed. After the watchdog fix, the Rust suite passed 83 tests with 5 ignored. The memory test passed separately. All 5 text worker tests passed and the Windows development executable rebuilt successfully. No installer or clean offline installation was tested.
+
+## P053.3 · Screenshot latency
+
+A small thread-limit experiment was inconclusive. Kept the original OCR settings. For images up to six megapixels the existing background thread prepares spreadsheet, note and contact geometry while Tesseract reads the page. Once page text is available, a warm model can score an isolated snapshot while OCR checks small regions. Only identical word groups reuse scores within that request. Each scoring pass has a 2,048-token limit, so changed groups can add work. Reader order, final token accounting and mask rules remain unchanged.
+
+The preloaded scanner processed 153 synthetic screenshots in 230.34 seconds, down from 262.07 seconds (12.1%). Median time fell from 1,532 to 1,400 ms and P95 from 4,004 to 3,227 ms. 119 images were faster. Every mask matched P053.2. The same pixel scores apply, with 784/829 default targets, 829/829 with suggestions, zero default extras and 27 optional extras. [Matched timing report](PrivacyBro-Performance-P053.3/P053.3.md). All 25 OCR tests and 5 text worker tests passed, including checks for changed context, token limits and separation between requests. No new desktop memory or cold-start measurement.

@@ -11,6 +11,7 @@ from time import perf_counter
 
 import cv2
 import numpy as np
+from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 import tesserocr as tess
 
@@ -22,9 +23,17 @@ cv2.setNumThreads(1)
 DATA = str(Path(__file__).resolve().parent / "tessdata")
 
 
+def channel_range(rgb):
+    """Equivalent to the RGB peak-to-peak range, with one shared minimum."""
+    r, g, b = cv2.split(rgb)
+    low = cv2.min(cv2.min(r, g), b)
+    high = cv2.max(cv2.max(r, g), b)
+    return cv2.subtract(high, low), low
+
+
 def saturated(rgb):
     sample = rgb[::3, ::3]
-    mask = (np.ptp(sample, axis=2) > 39).astype(np.uint8)
+    mask = (channel_range(sample)[0] > 39).astype(np.uint8)
     stats = cv2.connectedComponentsWithStats(mask)[2][1:]
     w, h, area = stats[:, 2:].T
     return np.any((w >= 50) & (w < .94 * mask.shape[1]) &
@@ -37,7 +46,7 @@ def preprocess(rgb):
     if saturated(rgb):
         background = cv2.blur(rgb, (17, 17))
         local = cv2.blur(gray, (17, 17))
-        light = (local < 142) | ((local < 185) & (np.ptp(background, axis=2) > 80))
+        light = (local < 142) | ((local < 185) & (channel_range(background)[0] > 80))
         delta = np.where(light, cv2.subtract(gray, local), cv2.subtract(local, gray))
         gray = 255 - cv2.add(delta, delta)
         scale = 1.5
@@ -209,22 +218,30 @@ def connected_grid(sheet, rows, cols):
     return np.count_nonzero(supported >= 2) >= 3
 
 
-def table_regions(gray, reader, rgb=None, page_lines=()):
+def table_layout(gray):
     """Look for labeled spreadsheet cells, including wrapped and damaged text."""
     warped = screen(gray)
     sheet, inverse = warped if warped else (gray, np.eye(3))
     rows = grid_lines(sheet)
     if not 6 <= len(rows) <= 300:
-        return []
+        return None
     cols = grid_lines(sheet.T)
     if not 3 <= len(cols) <= 60:
-        return []
+        return None
     # A sidebar with nested borders is not a sheet. Require multiple usable
     # column intervals spread across the image before trusting a heading.
     if cols[-1]-cols[0] < .45*sheet.shape[1] or np.count_nonzero(np.diff(cols) >= 32) < 2:
-        return []
+        return None
     if not warped and not connected_grid(sheet, rows, cols):
+        return None
+    return bool(warped), sheet, inverse, rows, cols
+
+
+def table_regions(gray, reader, rgb=None, page_lines=(), layout=None):
+    grid = layout.result() if layout is not None else table_layout(gray)
+    if grid is None:
         return []
+    warped, sheet, inverse, rows, cols = grid
     # Read only the probable header strips. Always restore the shared page reader.
     try:
         reader.SetPageSegMode(tess.PSM.SINGLE_BLOCK)
@@ -307,7 +324,7 @@ def cells(sheet, inverse, rows, cols, labels, shape, rgb=None):
             if rgb is not None and kind in ("iban", "tax", "order", "identity", "passport"):
                 # A floating coloured note can cover a spreadsheet column.
                 patch = rgb[top+2:bottom-2, left+3:right-3]
-                if np.median(np.ptp(patch, axis=2)) > 22:
+                if np.median(channel_range(patch)[0]) > 22:
                     continue
             ink = interior < 150
             if np.count_nonzero(ink) < 12:
@@ -331,17 +348,23 @@ def cells(sheet, inverse, rows, cols, labels, shape, rgb=None):
     return regions
 
 
-def note_lines(rgb, gray, reader):
+def note_regions(rgb, gray):
     # Highlighted notes are often skipped by full-page segmentation.
     if gray.size > 6_000_000:
         return
-    spread = np.ptp(rgb, axis=2)
-    mask = ((spread >= 24) & (rgb.min(axis=2) >= 110)).astype(np.uint8)
+    spread, low = channel_range(rgb)
+    mask = ((spread >= 24) & (low >= 110)).astype(np.uint8)
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5,5),np.uint8))
     stats = cv2.connectedComponentsWithStats(mask)[2][1:]
     for x,y,w,h,area in sorted(stats, key=lambda s:-int(s[4]))[:12]:
         if w < 80 or h < 30 or int(w)*h > min(320_000,gray.size*.15) or area < w*h*.62:
             continue
+        yield x, y, w, h
+
+
+def note_lines(rgb, gray, reader, layout=None):
+    regions = layout.result() if layout is not None else note_regions(rgb, gray)
+    for x, y, w, h in regions:
         crop = gray[y:y+h,x:x+w]
         enlarged = cv2.resize(crop,None,fx=3,fy=3,interpolation=cv2.INTER_CUBIC)
         reader.SetPageSegMode(tess.PSM.SINGLE_BLOCK)
@@ -467,13 +490,7 @@ def retry_stacked(lines, gray, ink, page):
         page.SetPageSegMode(mode)
 
 
-def retry_contacts(lines, gray, reader, page=None):
-    """Recover small contacts and repair merged headings in mixed layouts."""
-    if len(lines) < 3:
-        return
-    # Group small glyphs horizontally, without joining the next baseline.
-    if gray.size > 6_000_000:
-        return
+def contact_ink(gray):
     local = cv2.blur(gray, (17, 17))
     mask = (np.where(local < 142, cv2.subtract(gray, local),
                      cv2.subtract(local, gray)) > 39).astype(np.uint8)
@@ -484,6 +501,19 @@ def retry_contacts(lines, gray, reader, page=None):
     for x, y, w, h, area in components:
         if 2 <= h <= 16 and w <= 28 and area >= 3:
             ink[y:y+h, x:x+w] = 1
+    return ink
+
+
+def retry_contacts(lines, gray, reader, page=None, layout=None):
+    """Recover small contacts and repair merged headings in mixed layouts."""
+    if len(lines) < 3:
+        return
+    # Group small glyphs horizontally, without joining the next baseline.
+    if gray.size > 6_000_000:
+        return
+    ink = layout.result() if layout is not None else contact_ink(gray)
+    if ink is None:
+        return
     if page is not None:
         retry_stacked(lines, gray, ink, page)
     if len(lines) < 12 or not any("@" in w["text"] for row in lines for w in row):
@@ -568,9 +598,7 @@ def retry_contact_gaps(lines, rgb, gray, page, reader):
                          bottom=max(bottom, max(part["bottom"] for part in row)))
 
     # Only inspect small round colour components next to contact information.
-    red, green, blue = cv2.split(rgb)
-    high, low = cv2.max(cv2.max(red, green), blue), cv2.min(cv2.min(red, green), blue)
-    colour = (cv2.subtract(high, low) > 70).astype(np.uint8)
+    colour = (channel_range(rgb)[0] > 70).astype(np.uint8)
     shapes = cv2.connectedComponentsWithStats(colour)[2][1:]
     budget = 8
     mode = page.GetPageSegMode()
@@ -826,11 +854,7 @@ def text_regions(gray):
         if 6 <= h <= 22 and 28 <= w <= 480 and area > w*2:
             yield tuple(map(int,(x,y,w,h)))
 
-def retry_document_rows(lines, gray, page, reader):
-    """Recover small secondary print and skewed forms, in original coordinates."""
-    if gray.size > 6_000_000:
-        return
-    groups = ["".join(w["text"] for w in row) for row in lines]
+def tilted_form(gray):
     # Long, tilted rules are a cue for a scanned form. Re-read its individual
     # baselines so that no inverse rotation or interpolated mask is needed.
     skew = False
@@ -840,6 +864,16 @@ def retry_document_rows(lines, gray, page, reader):
         if segments is not None:
             slopes = [float(b-y)/(a-x) for x,y,a,b in segments[:,0] if a-x > gray.shape[1]*.45]
             skew = any(sum(.012 < sign*s < .06 for s in slopes) >= 5 for sign in (1,-1))
+    return skew
+
+
+def retry_document_rows(lines, gray, page, reader, skew=None):
+    """Recover small secondary print and skewed forms, in original coordinates."""
+    if gray.size > 6_000_000:
+        return
+    groups = ["".join(w["text"] for w in row) for row in lines]
+    if skew is None:
+        skew = tilted_form(gray)
     if not skew and not any(re.search(r"\d{13}", s) for s in groups):
         return
 
@@ -1031,20 +1065,31 @@ class Readers:
     def __init__(self):
         if not tess.tesseract_version().startswith("tesseract 5.5.4"):
             raise RuntimeError("Expected Tesseract 5.5.4")
+        self.layout = ThreadPoolExecutor(max_workers=1)
         self.page = tess.PyTessBaseAPI(path=DATA, lang="eng+ukr", psm=tess.PSM.AUTO)
         self.line = tess.PyTessBaseAPI(path=DATA, lang="eng", psm=tess.PSM.SINGLE_LINE)
         if not {"eng", "ukr"}.issubset(self.page.GetLoadedLanguages()):
             raise RuntimeError("Missing OCR language")
 
-    def scan(self, png, edges=None):
+    def scan(self, png, edges=None, warm_names=None):
         rgb = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR_RGB)
         if rgb is None or rgb.shape[0] * rgb.shape[1] > 24_000_000:
             raise ValueError("Invalid screenshot")
         gray, ready = preprocess(rgb)
+        # Reuse the geometry thread while Tesseract reads the page. Keep
+        # reader calls in their original order and limit live image buffers.
+        original = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+        layout = self.layout.submit(tilted_form, original) if original.size <= 6_000_000 else None
+        grid = notes = contacts = None
+        if layout is not None:
+            grid = self.layout.submit(table_layout, original)
+            notes = self.layout.submit(lambda: list(note_regions(rgb, original)))
+            contacts = self.layout.submit(contact_ink, original)
         lines = read_lines(self.page, ready, gray.shape)
+        if warm_names and layout is not None:
+            warm_names(self.layout, lines)
         retry_assignments(lines, gray, self.line)
         # Table detection is supplemental. Keep the ordinary OCR result on failure.
-        original = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
         try:
             retry_sparse_page(lines, original, self.page)
             retry_display_names(lines, original, self.line)
@@ -1052,12 +1097,13 @@ class Readers:
             retry_card_rows(lines, original, self.line)
             if len(lines) >= 12:
                 trim_blank_edges(lines, original)
-            lines.extend(table_regions(original, self.page, rgb, lines))
-            lines.extend(note_lines(rgb, original, self.line))
-            retry_contacts(lines, original, self.line, self.page)
+            lines.extend(table_regions(original, self.page, rgb, lines, grid))
+            lines.extend(note_lines(rgb, original, self.line, notes))
+            retry_contacts(lines, original, self.line, self.page, contacts)
             retry_contact_gaps(lines, rgb, original, self.page, self.line)
             retry_mail_rows(lines, original, self.line)
-            retry_document_rows(lines, original, self.page, self.line)
+            if layout is not None:
+                retry_document_rows(lines, original, self.page, self.line, layout.result())
             normalize_fields(lines)
             lines[:] = [row for row in lines if row]
             for row in lines:
@@ -1074,35 +1120,47 @@ class Readers:
         return lines
 
 
-def serve():
-    start = perf_counter()
-    readers = Readers()
-    people = People()
-    setup = round((perf_counter() - start) * 1000)
-    if "--check" in sys.argv:
-        people.load()
-        print(tess.tesseract_version(), "eng+ukr and local NER loaded")
-        return
-    first = True
-    stream = sys.stdin.buffer
-    while header := stream.read(4):
-        size, = struct.unpack("<I", header)
-        if not 0 < size <= 100_000_000:
-            return
-        png = stream.read(size)
+class ImageScanner:
+    def __init__(self):
         start = perf_counter()
+        self.readers = Readers()
+        self.setup = round((perf_counter() - start) * 1000)
+        self.first = True
+
+    def request(self, png, people):
+        start = perf_counter()
+        edges = []
+        readers = self.readers
+        # OCR retries can replace whole lines. Only immutable token groups
+        # with identical final context qualify for reuse, within this request.
+        pending = None
+        cache = {}
+
+        def warm_names(pool, rows):
+            nonlocal pending
+            if people.session is not None and not people.unavailable and len(rows) >= 3:
+                snapshot = [[{"text": w["text"]} for w in row] for row in rows]
+                pending = pool.submit(people.score, snapshot, cache)
+
         try:
-            edges = []
-            result = dict(lines=readers.scan(png, edges), edges=edges, first=first, setup_ms=setup if first else 0,
-                          scan_ms=round((perf_counter() - start) * 1000))
-            status, init, inference = people.score(result["lines"])
-            result.update(ner=status, ner_setup_ms=init, ner_ms=inference)
-            first = False
-        except Exception:
-            result = {"error": "ocr"}
-        print(json.dumps(result, ensure_ascii=True), flush=True)
-        del png, result, edges
+            lines = readers.scan(png, edges, warm_names)
+        finally:
+            if pending is not None:
+                pending.result()
+        result = dict(lines=lines, edges=edges, first=self.first,
+                      setup_ms=self.setup if self.first else 0,
+                      scan_ms=round((perf_counter() - start) * 1000))
+        status, init, inference = people.score(result["lines"], cache)
+        result.update(ner=status, ner_setup_ms=init, ner_ms=inference)
+        self.first = False
+        return result
 
 
 if __name__ == "__main__":
-    serve()
+    if "--check" in sys.argv:
+        Readers()
+        People().load()
+        print(tess.tesseract_version(), "eng+ukr and local NER loaded")
+    else:
+        from text_people import serve
+        serve()

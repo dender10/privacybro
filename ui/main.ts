@@ -1,5 +1,5 @@
-import { type Destination, pasteImage, scanImage, writeImage } from './desktop'
-import { ArrowRight, Clipboard, Copy, Download, Eye, FileText, FolderOpen, Highlighter, Image, Info, Pencil,
+import { type EngineMode, engineMode, setEngineMode, type Destination, pasteImage, scanImage, writeImage } from './desktop'
+import { ArrowRight, Clipboard, Copy, Download, Eye, FileText, FolderOpen, Gauge, Highlighter, Image, Info, Pencil,
   CreditCard, IdCard, Landmark, LockKeyhole, Mail, Minus, Phone, Plus, Scan, SquareDashed, Trash2, UserRound, X,
   createIcons, createElement } from 'lucide'
 import { type Key, strings } from './strings'
@@ -8,7 +8,7 @@ import { ScreenshotSession } from './screenshot'
 import { attachCanvas } from './canvas'
 import { attachTextEditor } from './text-editor'
 
-createIcons({ icons: { ArrowRight, Clipboard, Copy, Download, Eye, FolderOpen,
+createIcons({ icons: { ArrowRight, Clipboard, Copy, Download, Eye, FolderOpen, Gauge,
   FileText, Highlighter, Image, Info, LockKeyhole, Minus, Pencil, Plus, Scan, SquareDashed, Trash2, X } })
 
 const $ = (s: string) => document.querySelector<HTMLElement>(s)!
@@ -22,6 +22,49 @@ let lang: 'en' | 'uk' = navigator.language.startsWith('uk') ? 'uk' : 'en'
 let t = strings[lang]
 let toastTimer = 0
 
+const settings = document.querySelector<HTMLDialogElement>('#engineDialog')!
+const modeForm = document.querySelector<HTMLFormElement>('#engineForm')!
+const options = modeForm.querySelectorAll<HTMLInputElement>('input[name=mode]')
+let mode: EngineMode = 'balanced'
+let saving = false
+
+button('engineSettings').disabled = true
+engineMode().then(current => {
+  mode = current
+  $('#modeLabel').textContent = t[mode]
+  button('engineSettings').disabled = false
+}).catch(() => { button('engineSettings').hidden = true })
+
+button('engineSettings').onclick = () => {
+  $('#modeError').hidden = true
+  options.forEach(option => option.checked = option.value === mode)
+  settings.showModal()
+  modeForm.querySelector<HTMLInputElement>('input:checked')?.focus()
+}
+button('cancelMode').onclick = () => settings.close()
+settings.oncancel = e => { if (saving) e.preventDefault() }
+modeForm.onsubmit = async e => {
+  e.preventDefault()
+  if (saving) return
+  const selected = new FormData(modeForm).get('mode') as EngineMode
+  if (selected === mode) return settings.close()
+  saving = true
+  $('#modeError').hidden = true
+  const controls = modeForm.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input,button')
+  controls.forEach(c => c.disabled = true)
+  try {
+    await setEngineMode(selected)
+    mode = selected
+    $('#modeLabel').textContent = t[mode]
+    settings.close()
+  } catch {
+    $('#modeError').hidden = false
+  } finally {
+    saving = false
+    controls.forEach(c => c.disabled = false)
+  }
+}
+
 function toast(key: Key) {
   clearTimeout(toastTimer)
   $('#toast').textContent = t[key]
@@ -32,6 +75,7 @@ function toast(key: Key) {
 function translate(language: 'en' | 'uk') {
   lang = language
   t = strings[lang]
+  $('#modeLabel').textContent = t[mode]
   document.documentElement.lang = lang
   document.querySelectorAll<HTMLElement>('[data-t]').forEach(e => e.textContent = t[e.dataset.t as Key])
   document.querySelectorAll<HTMLElement>('[data-title]').forEach(e => {
@@ -185,6 +229,7 @@ function openFile(f?: File) {
 }
 file.onchange = () => { openFile(file.files?.[0]); file.value = '' }
 document.onpaste = e => {
+  if (settings.open) return e.preventDefault()
   const item = e.clipboardData?.files[0]
   const plain = e.clipboardData?.getData('text/plain')
   e.preventDefault()
@@ -199,15 +244,16 @@ document.onpaste = e => {
 }
 document.ondragover = e => {
   e.preventDefault()
-  if (!textMode) document.body.classList.add('over')
+  if (!settings.open && !textMode) document.body.classList.add('over')
 }
 document.ondragleave = e => { if (!e.relatedTarget) document.body.classList.remove('over') }
 document.ondrop = e => {
   e.preventDefault()
   document.body.classList.remove('over')
-  if (!textMode) openFile(e.dataTransfer?.files[0])
+  if (!settings.open && !textMode) openFile(e.dataTransfer?.files[0])
 }
 document.onkeydown = e => {
+  if (settings.open) return
   if (textMode) {
     if (e.key === 'Escape') textEditor.escape()
     if (e.ctrlKey && ['o','s'].includes(e.key.toLowerCase())) e.preventDefault()

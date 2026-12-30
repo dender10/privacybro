@@ -136,3 +136,30 @@ h2 {font-size:20px; gap:10px; margin:0 0 6px; letter-spacing:-.5px}
 @media (max-height:710px) {
   .examples {margin-top:6px}
 }
+
+#engineSettings {height:33px; color:var(--green); padding:0 10px; font-size:13px}
+#engineDialog {width:min(480px,95vw); color:inherit; border:1px solid var(--line); border-radius:18px; padding:26px; box-shadow:0 24px 80px #132f3c33}
+#engineDialog::backdrop {background:#102a3d59}
+#engineDialog p,#engineDialog small {font-size:14px; line-height:1.45}
+#engineDialog fieldset {display:grid; gap:10px; border:0; margin:20px 0; padding:0}
+#engineDialog label {display:flex; align-items:flex-start; gap:12px; padding:14px; border-radius:12px; border:1px solid var(--line); cursor:pointer}
+#engineDialog label:hover {background:#f5f9fa}
+#engineDialog label:has(:checked) {border-color:var(--green); background:#effaf7}
+#engineDialog input {margin:3px 0 0; accent-color:var(--green); width:16px; height:16px; flex:none}
+#engineDialog small {display:block; color:var(--muted); margin-top:4px}
+#engineDialog em {font-size:12px; color:#056057; font-weight:600; background:#d6f2eb; border-radius:6px; margin-left:10px; padding:2px 6px; font-style:normal}
+#modeError {color:#a82727; margin-bottom:12px}
+.modeActions {display:flex; gap:10px; justify-content:flex-end}
+@media (max-width:1330px) {
+  header:has(.file-actions:not([hidden])) #modeLabel {display:none}
+}
+@media (max-width:1160px) {
+  #modeLabel {display:none}
+  header .local span {display:none}
+}
+@media (max-width:1010px) {
+  header {gap:10px; padding:0 12px}
+  .file-actions {padding-left:10px; gap:6px}
+  .file-actions button {padding:0 9px}
+  .file-actions svg {display:none}
+}

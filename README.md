@@ -6,6 +6,22 @@ A Windows desktop editor for checking screenshots and plain text before sharing.
 
 In PowerShell at the project root, run `npm.cmd start`. The prepared checkout already has its own Python environment, weights and compiler. Keep the checkout in place. The executable depends on this folder. Close an older running copy before rebuilding.
 
+### Scanner settings
+
+Open the gauge button next to the language switch and choose **Save**. The setting applies to text and screenshots and persists across launches.
+
+| Mode | Worker behavior |
+| --- | --- |
+| Performance | Load OCR and the local name model at launch and keep them ready until exit. |
+| Balanced (default) | Load both at launch. Release the shared worker after 15 minutes without a scan. Later scans reload what they need. |
+| Memory Saver | Start a temporary worker only when needed and release it after each scan. Frequent scans may take longer. |
+
+Text and screenshots share one local name model when the worker stays loaded. Requests to that worker run one at a time. Text-only scans on demand skip OCR initialization. See the [P053.2 measurements](PrivacyBro-Performance-P053.2/P053.2.md).
+
+Preloading runs in the background. A scan started immediately after launch can still wait for initialization. Switching modes lets scans already in progress finish. The setting does not change detection thresholds. Idle time starts when loading or the latest scan completes. Releasing a worker does not clear the document currently open in the editor.
+
+Only the mode name is saved in `engine-mode.json` in the Tauri app configuration directory. Missing or invalid settings use Balanced. These modes operate while PrivacyBro is running. They do not register the app for Windows startup.
+
 ### Redact plain text
 
 1. Choose **Text**. Type, use **Paste** or Ctrl+V, or choose **Try sample text**. The sample has two copies of the same address and an order number to leave visible.
@@ -105,7 +121,7 @@ Only high and medium names can suggest close spellings. For two or three adjacen
 
 The Python worker loads a local quantized multilingual DistilBERT model when a line has a possible capitalized name. It scores words in groups of up to 20 with limited context. Rust combines those scores with field labels, word spacing, capitalization, common given names and Ukrainian surname and patronymic endings. It searches again for the same name with different capitalization. Each occurrence has its own checkbox. A name column in a ruled table gets whole-cell suggestions. A field label or recognized person can produce a checked mask. A weak match is shown unchecked.
 
-The first scan with names includes model initialization. The worker reuses the session. Each scan budgets 2,048 model tokens. Unavailable models and over-budget text fall back to rules with a review notice. No input text is sent to the model host. Ukrainian was outside the fine-tuning languages. Names can be missed or confused with places and headings. Check names in both languages manually before sharing.
+The first scan with names includes model initialization. The worker reuses the session. Each screenshot scoring pass budgets 2,048 model tokens. On images up to six megapixels a warm model can start scoring during OCR retries. The final pass reuses scores only for unchanged groups within that image. See [screenshot timings](PrivacyBro-Performance-P053.3/P053.3.md). Unavailable models and over-budget text fall back to rules with a review notice. No input text is sent to the model host. Ukrainian was outside the fine-tuning languages. Names can be missed or confused with places and headings. Check names in both languages manually before sharing.
 
 Phone matching now excludes dotted IPv4 spans before scanning for numbers, including spaces around dots. It allows several dash styles and some OCR substitutions next to digits. A likely number continued on the next aligned line can get two rectangles under one checkbox. These corrections cannot recover digits that are entirely missing from OCR. Add manual masks for IP addresses and inspect the final digits of each number.
 

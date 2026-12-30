@@ -1,0 +1,155 @@
+[
+  {
+    "memory": {
+      "largestWorkerPeak": 0,
+      "processes": 7,
+      "totalPrivate": 155.28515625,
+      "totalWorking": 358.97265625,
+      "workerPrivate": 0,
+      "workerWorking": 0
+    },
+    "mode": "memorySaver",
+    "phase": "ready",
+    "seconds": 0.0035945
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 268.8671875,
+      "processes": 9,
+      "totalPrivate": 565.23046875,
+      "totalWorking": 567.4296875,
+      "workerPrivate": 415.84375,
+      "workerWorking": 212.49609375
+    },
+    "mode": "memorySaver",
+    "phase": "text",
+    "seconds": 5.3400208
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 316.9375,
+      "processes": 9,
+      "totalPrivate": 602.9375,
+      "totalWorking": 614.61328125,
+      "workerPrivate": 453.1328125,
+      "workerWorking": 258.47265625
+    },
+    "mode": "memorySaver",
+    "phase": "image",
+    "seconds": 6.68961
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 0,
+      "processes": 7,
+      "totalPrivate": 149.83984375,
+      "totalWorking": 356.2734375,
+      "workerPrivate": 0,
+      "workerWorking": 0
+    },
+    "mode": "memorySaver",
+    "phase": "idle"
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 269.03515625,
+      "processes": 9,
+      "totalPrivate": 596.5859375,
+      "totalWorking": 612.20703125,
+      "workerPrivate": 445.63671875,
+      "workerWorking": 246.30078125
+    },
+    "mode": "performance",
+    "phase": "ready",
+    "seconds": 4.7680671
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 269.03515625,
+      "processes": 9,
+      "totalPrivate": 598.64453125,
+      "totalWorking": 615.8671875,
+      "workerPrivate": 447.87109375,
+      "workerWorking": 250.09765625
+    },
+    "mode": "performance",
+    "phase": "text",
+    "seconds": 0.1317377
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 276.7734375,
+      "processes": 9,
+      "totalPrivate": 604.18359375,
+      "totalWorking": 621.76953125,
+      "workerPrivate": 459.7421875,
+      "workerWorking": 262.2421875
+    },
+    "mode": "performance",
+    "phase": "image",
+    "seconds": 1.3258581
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 276.7734375,
+      "processes": 9,
+      "totalPrivate": 604.1875,
+      "totalWorking": 621.7734375,
+      "workerPrivate": 459.7421875,
+      "workerWorking": 262.2421875
+    },
+    "mode": "performance",
+    "phase": "idle"
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 268.80859375,
+      "processes": 9,
+      "totalPrivate": 590.421875,
+      "totalWorking": 606.4375,
+      "workerPrivate": 445.98828125,
+      "workerWorking": 246.6171875
+    },
+    "mode": "balanced",
+    "phase": "ready",
+    "seconds": 4.2332856
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 268.80859375,
+      "processes": 9,
+      "totalPrivate": 592.65625,
+      "totalWorking": 610.25,
+      "workerPrivate": 448.22265625,
+      "workerWorking": 250.4296875
+    },
+    "mode": "balanced",
+    "phase": "text",
+    "seconds": 0.1078084
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 276.8515625,
+      "processes": 9,
+      "totalPrivate": 603.37109375,
+      "totalWorking": 621.078125,
+      "workerPrivate": 458.9375,
+      "workerWorking": 261.2578125
+    },
+    "mode": "balanced",
+    "phase": "image",
+    "seconds": 1.660687
+  },
+  {
+    "memory": {
+      "largestWorkerPeak": 0,
+      "processes": 7,
+      "totalPrivate": 141.49609375,
+      "totalWorking": 359.64453125,
+      "workerPrivate": 0,
+      "workerWorking": 0
+    },
+    "mode": "balanced",
+    "phase": "idle"
+  }
+]

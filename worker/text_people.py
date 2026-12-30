@@ -1,10 +1,13 @@
 """Local person ranges for plain text. No OCR or disk I/O for the input."""
+from bisect import bisect_left
 import json
+import os
 import re
 import struct
 import sys
 from pathlib import Path
 
+os.environ['OMP_THREAD_LIMIT'] = '2'
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -17,7 +20,19 @@ GAP = re.compile(r"[ \u00a0\u2009\u202f]+")
 WINDOW_LIMIT = 8
 
 
-def person_ranges(model, text):
+def relevant_words(words, units, candidates):
+    # Preserve the neighbouring decisions that could merge a name across
+    # whitespace. Every overlapping window still competes for each word.
+    starts = [units[w.start()] for w in words]
+    needed = set()
+    for start, end in candidates:
+        first = bisect_left(starts, start)
+        stop = bisect_left(starts, end)
+        needed.update(range(max(0, first-1), min(len(words), stop+1)))
+    return needed
+
+
+def person_ranges(model, text, candidates=None):
     words = list(WORD.finditer(text))
     if not words:
         return []
@@ -27,8 +42,11 @@ def person_ranges(model, text):
     encoded = model.tokenizer.encode([w.group() for w in words], is_pretokenized=True)
     # Bound CPU time on large drafts. Unconfirmed words keep their Rust tier.
     # Use the most central observation for words shared by adjacent windows.
+    needed = relevant_words(words, units, candidates) if candidates and encoded.overflowing else None
     scores = {}
     for enc in [encoded, *encoded.overflowing[:WINDOW_LIMIT - 1]]:
+        if needed is not None and needed.isdisjoint(enc.word_ids):
+            continue
         inputs = {k: np.array([v], dtype=np.int64) for k, v in
                   [('input_ids', enc.ids), ('attention_mask', enc.attention_mask)]}
         logits = model.session.run(None, inputs)[0][0]
@@ -57,17 +75,54 @@ def person_ranges(model, text):
     return ranges
 
 
-def serve():
-    model = People()
-    model.load()
+def text_request(model, data):
+    candidates = None
+    if data.startswith(b"\0"):
+        count, = struct.unpack_from("<I", data, 1)
+        offset = 5 + 8*count
+        if offset >= len(data):
+            raise ValueError("Invalid range table")
+        candidates = list(struct.iter_unpack("<II", data[5:offset]))
+        data = data[offset:]
+    if model.session is None:
+        model.load(threads=text_threads())
     model.tokenizer.enable_truncation(max_length=512, stride=48)
+    try:
+        return person_ranges(model, data.decode("utf8"), candidates)
+    finally:
+        model.tokenizer.enable_truncation(max_length=96)
+
+
+def text_threads():
+    return min(4, max(1, (os.cpu_count() or 2)//2))
+
+
+def serve():
+    # One process, one tokenizer and one session. The Rust slot serializes
+    # requests. Valid UTF-8 and NUL-prefixed ranges cannot start with 0x89.
+    model = People()
+    images = None
     stream = sys.stdin.buffer
     while header := stream.read(4):
         size, = struct.unpack("<I", header)
-        if not 0 < size <= 400_000:
+        if size > 100_000_000:
             return
-        # Do not retain a previous document between requests.
-        print(json.dumps(person_ranges(model, stream.read(size).decode('utf8'))), flush=True)
+        data = stream.read(size)
+        if len(data) != size:
+            return
+        if size == 0 or data.startswith(b"\x89PNG\r\n\x1a\n"):
+            if not size and model.session is None:
+                model.load(threads=text_threads())
+            if images is None:
+                from ocr import ImageScanner
+                images = ImageScanner()
+            result = images.request(data, model) if size else True
+        elif size <= 1_200_005:
+            result = text_request(model, data)
+        else:
+            return
+        print(json.dumps(result, ensure_ascii=True), flush=True)
+        del data, result
 
 
 if __name__ == '__main__':

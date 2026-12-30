@@ -1,7 +1,6 @@
 use crate::pipe::Worker;
 use crate::rules::{detect, Detection, Word};
 use serde::{Deserialize, Serialize};
-use std::sync::Mutex;
 #[cfg(test)]
 use std::{path::Path, process::Command};
 
@@ -30,9 +29,18 @@ pub struct Scan {
 }
 
 #[derive(Default)]
-pub struct Scanner(Mutex<Option<Worker>>);
+pub struct Scanner(pub(crate) crate::pipe::Slot);
 
 impl Scanner {
+    #[cfg(test)]
+    pub(crate) fn loaded(&self) -> bool {
+        self.0.lock().unwrap().is_some()
+    }
+
+    pub(crate) fn preload(&self) {
+        Worker::preload(&self.0, "text_people.py");
+    }
+
     pub fn scan(&self, png: Vec<u8>) -> Result<Scan, &'static str> {
         if png.len() < 24 || png.len() > 100_000_000 || !png.starts_with(b"\x89PNG\r\n\x1a\n") {
             return Err("image");
@@ -45,7 +53,7 @@ impl Scanner {
         let mut slot = self.0.lock().map_err(|_| "worker")?;
         let mut worker = match slot.take() {
             Some(existing) => existing,
-            None => Worker::start("ocr.py")?,
+            None => Worker::start("text_people.py")?,
         };
         let reply: Reply = worker.request(png, 60)?;
         *slot = Some(worker); // On failure Drop stops the child and the next request restarts it.

@@ -138,3 +138,23 @@ The owner requested fresh texts and a test. Codex chose the size, language mix a
 ## P051 · International names and text suggestions
 
 The user chose international names, fewer false suggestions and preservation of coverage as the priorities and requested a comparison on all 540 texts. Codex implemented and ran the checks. No independent human review of the revised scanner or the synthetic labels has been recorded.
+
+## P052 · Performance baseline
+
+The user prioritized fast, unobtrusive desktop protection and requested timing across the full text and screenshot suites. Codex implemented and ran the measurements. No human evaluation of perceived latency or review of the results has been recorded.
+
+## P053 · Scanner optimization
+
+The user requested faster scanning with no loss of coverage, plus a before and after comparison on 540 texts and 153 screenshots. Codex implemented and evaluated the changes. No independent human review or timing study has been reported.
+
+## P053.1 · Scanner lifecycle modes
+
+The user requested Performance, Balanced and Memory Saver and selected Balanced as the default. Codex chose a shared idle deadline for both workers, on-demand loading after expiry and a locally stored preference. No human usability assessment is recorded.
+
+## P053.2 · Shared local model
+
+The user requested lower memory across all three modes with unchanged speed and coverage, and specified both complete test sets. Codex chose the shared process design and the alternating timing check. No human review of this implementation or of the resulting masks has been recorded.
+
+## P053.3 · Screenshot latency
+
+The user prioritized reducing screenshot latency. Codex selected the scheduling changes and verification method. No human timing or visual review of this revision is recorded.

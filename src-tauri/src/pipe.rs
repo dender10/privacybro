@@ -1,4 +1,4 @@
-//! Private length-prefixed worker transport shared by two separate processes.
+//! Private length-prefixed worker transport for local text and screenshot requests.
 use std::{
     io::{BufRead, BufReader, Read, Write},
     path::Path,
@@ -6,6 +6,8 @@ use std::{
     sync::mpsc,
     time::Duration,
 };
+
+pub(crate) type Slot = std::sync::Arc<std::sync::Mutex<Option<Worker>>>;
 
 pub(crate) struct Worker {
     child: Child,
@@ -39,6 +41,25 @@ impl Worker {
             .map_err(|_| "setup")?;
         let output = Some(BufReader::new(child.stdout.take().unwrap()));
         Ok(Self { child, output })
+    }
+
+    // A zero-length frame loads the worker without providing user data.
+    // Only cache a worker that acknowledged readiness. A failed preload
+    // leaves the ordinary on-demand path available for the next scan.
+    pub(crate) fn preload(slot: &std::sync::Mutex<Option<Self>>, script: &'static str) {
+        let Ok(mut slot) = slot.lock() else { return };
+        // A text-only worker may need OCR after a switch to Performance.
+        if let Some(mut worker) = slot.take() {
+            if let Ok(true) = worker.request::<bool>(Vec::new(), 20) {
+                *slot = Some(worker);
+                return;
+            }
+        }
+        if let Ok(mut worker) = Self::start(script) {
+            if let Ok(true) = worker.request::<bool>(Vec::new(), 20) {
+                *slot = Some(worker);
+            }
+        }
     }
 
     pub(crate) fn request<T: serde::de::DeserializeOwned>(

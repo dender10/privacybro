@@ -1,5 +1,5 @@
 //! Text never enters the image decoder, OCR pipe or a file.
-use crate::{rules::text::TextMatch, text_scan::TextScanner};
+use crate::{engines::Engines, rules::text::TextMatch};
 use arboard::Clipboard;
 use std::sync::Arc;
 
@@ -15,11 +15,11 @@ fn check(text: &str, limit: usize) -> Result<(), &'static str> {
 #[tauri::command]
 pub(crate) async fn scan_text(
     text: String,
-    state: tauri::State<'_, Arc<TextScanner>>,
+    state: tauri::State<'_, Arc<Engines>>,
 ) -> Result<Vec<TextMatch>, &'static str> {
     check(&text, 100_000)?;
     let scanner = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || scanner.scan(&text).0)
+    tauri::async_runtime::spawn_blocking(move || scanner.scan(|workers| workers.text.scan(&text).0))
         .await
         .map_err(|_| "scan_failed")
 }
