@@ -184,6 +184,35 @@ impl Name {
         })
     }
 
+    pub(super) fn exact(&self, first: &str, last: &str) -> bool {
+        self.first == clean(first) && self.last == clean(last)
+    }
+
+    pub(super) fn vocative(&self, word: &str) -> bool {
+        let first = self.first.as_str();
+        if !ukrainian(first) || first.chars().count() < 3 {
+            return false;
+        }
+        let (stem, ending) = if let Some(stem) = first.strip_suffix('а') {
+            (stem, "о")
+        } else if let Some(stem) = first.strip_suffix('я') {
+            (stem, if stem.ends_with('і') { "є" } else { "е" })
+        } else if let Some(stem) = first.strip_suffix(['ь', 'й']) {
+            (stem, "ю")
+        } else if let Some(stem) = first.strip_suffix('о') {
+            (stem, "е")
+        } else if first.ends_with(['к', 'г', 'х']) {
+            (first, "у")
+        } else if first.ends_with([
+            'б', 'в', 'д', 'ж', 'з', 'л', 'м', 'н', 'п', 'р', 'с', 'т', 'ф', 'ч', 'ш',
+        ]) {
+            (first, "е")
+        } else {
+            return false;
+        };
+        clean(word).strip_suffix(ending) == Some(stem)
+    }
+
     fn agrees(&self, a: &str, b: &str, initial: bool) -> bool {
         let cross = ukrainian(a) != ukrainian(&self.first);
         let cross_family = ukrainian(b) != ukrainian(&self.last);

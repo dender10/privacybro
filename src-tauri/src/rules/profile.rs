@@ -1,4 +1,5 @@
 //! Compiled only when the local profile changes. No user input is a regex.
+mod context;
 mod variants;
 use super::{contacts::Contact, text::TextMatch, Detection, OcrLine, Word};
 use regex::Regex;
@@ -174,6 +175,9 @@ impl Matcher {
             .flat_map(|re| re.find_iter(text).map(|m| m.range()))
             .collect();
         variants::names(text, &self.names, &mut ranges);
+        context::filenames(text, &self.names, &mut ranges);
+        context::greetings(text, &self.names, &mut ranges);
+        context::fields(text, &self.names, &mut ranges);
         ranges.retain(|r| one_line_break(&text[r.clone()]));
         ranges.sort_unstable_by_key(|r| r.start);
         let mut result: Vec<Range<usize>> = Vec::new();
@@ -206,6 +210,117 @@ impl Matcher {
         hits.dedup_by_key(|h| (h.start, h.end));
     }
 
+    pub(crate) fn needs_retries(&self) -> bool {
+        !self.profile.usernames.is_empty()
+            || !self.profile.addresses.is_empty()
+            || !self.profile.custom.is_empty()
+    }
+
+    fn insert(hits: &mut Vec<Detection>, mut mask: Detection) {
+        // The general detector and profile can pad the same OCR word by
+        // different amounts. Union its edges, never shrink a working mask.
+        if let Some(existing) = hits.iter_mut().find(|m| {
+            m.x <= mask.x && m.y <= mask.y && m.right >= mask.right && m.bottom >= mask.bottom
+        }) {
+            existing.tier = "high";
+            return;
+        }
+        hits.retain(|m| {
+            if m.continuation.is_some() {
+                return true;
+            }
+            let overlap_x = m.right.min(mask.right).saturating_sub(m.x.max(mask.x));
+            let overlap_y = m.bottom.min(mask.bottom).saturating_sub(m.y.max(mask.y));
+            if matches!(m.kind, "handle" | "email" | "personal")
+                && overlap_x * 5 >= (m.right - m.x).max(mask.right - mask.x) * 4
+                && overlap_y * 4 >= (m.bottom - m.y).max(mask.bottom - mask.y) * 3
+            {
+                mask.x = mask.x.min(m.x);
+                mask.y = mask.y.min(m.y);
+                mask.right = mask.right.max(m.right);
+                mask.bottom = mask.bottom.max(m.bottom);
+                mask.tier = "high";
+                if m.kind == "email" {
+                    mask.kind = "email";
+                }
+                return false;
+            }
+            m.x < mask.x || m.y < mask.y || m.right > mask.right || m.bottom > mask.bottom
+        });
+        hits.push(mask);
+    }
+
+    // Supplementary OCR has no authority to create a general suggestion.
+    // Require an exact profile pattern on the independent reread.
+    pub(crate) fn add_retries(
+        &self,
+        rows: &[Vec<Word>],
+        width: u32,
+        height: u32,
+        hits: &mut Vec<Detection>,
+    ) {
+        for words in rows {
+            let line = OcrLine::from_words(words);
+            for pattern in &self.patterns {
+                for m in pattern.find_iter(&line.text) {
+                    let mut mask = line.contact_mask(
+                        &Contact {
+                            span: m.range(),
+                            kind: "personal",
+                            tier: "high",
+                        },
+                        width,
+                        height,
+                    );
+                    mask.value.clear();
+                    Self::insert(hits, mask);
+                }
+            }
+        }
+    }
+
+    // A narrow OCR seam can divide a username. Never join arbitrary words
+    // in prose or accept a different character in an account identifier.
+    fn split_handles(&self, words: &[Word], line: &OcrLine, spans: &mut Vec<Range<usize>>) {
+        if self.profile.usernames.is_empty() || words.len() < 2 {
+            return;
+        }
+        for (i, pair) in words.windows(2).enumerate() {
+            let (a, b) = (&pair[0], &pair[1]);
+            let labelled = i > 0
+                && matches!(
+                    words[i - 1]
+                        .text
+                        .trim_matches(|c: char| !c.is_alphanumeric())
+                        .to_lowercase()
+                        .as_str(),
+                    "username" | "handle" | "login" | "нікнейм" | "користувач"
+                );
+            if !a.text.starts_with('@') && !labelled {
+                continue;
+            }
+            let h = a.bottom.saturating_sub(a.y).max(6);
+            if b.x.saturating_sub(a.right) > h / 3 || a.y.abs_diff(b.y) > h / 2 {
+                continue;
+            }
+            let left = a.text.trim_start_matches('@');
+            let right = b.text.trim_end_matches(['.', ',', ';', ')', '"']);
+            if left.is_empty() || right.is_empty() {
+                continue;
+            }
+            let joined = format!("{left}{right}");
+            if joined.chars().count() >= 6
+                && self
+                    .profile
+                    .usernames
+                    .iter()
+                    .any(|u| u.trim_start_matches('@').eq_ignore_ascii_case(&joined))
+            {
+                spans.push(line.word_range(i, i + 1));
+            }
+        }
+    }
+
     pub(super) fn add_image(
         &self,
         lines: &[Vec<Word>],
@@ -234,34 +349,28 @@ impl Matcher {
             mask
         };
         for (i, line) in rows.iter().enumerate() {
-            for span in self.spans(&line.text) {
-                let mask = make(line, span);
-                if let Some(existing) = hits.iter_mut().find(|m| {
-                    m.x <= mask.x
-                        && m.y <= mask.y
-                        && m.right >= mask.right
-                        && m.bottom >= mask.bottom
-                }) {
-                    existing.tier = "high";
-                } else {
-                    hits.retain(|m| {
-                        m.continuation.is_some()
-                            || m.x < mask.x
-                            || m.y < mask.y
-                            || m.right > mask.right
-                            || m.bottom > mask.bottom
-                    });
-                    hits.push(mask);
+            let mut spans = self.spans(&line.text);
+            self.split_handles(&lines[i], line, &mut spans);
+            for span in spans {
+                Self::insert(hits, make(line, span));
+            }
+            // OCR can interleave a detached sidebar or line numbers. Only
+            // paired fields may look past cells entirely left of their column.
+            let Some(a) = lines[i].first() else { continue };
+            let h = a.bottom.saturating_sub(a.y).max(8);
+            let mut j = i + 1;
+            if !self.names.is_empty() && line.text.contains([':', '=']) {
+                while j < lines.len()
+                    && j < i + 4
+                    && lines[j]
+                        .iter()
+                        .all(|w| w.right.saturating_add(2 * h) < a.x && w.y.abs_diff(a.y) <= 3 * h)
+                {
+                    j += 1;
                 }
             }
-            // Only bridge successive aligned rows with ordinary line spacing.
-            let Some(next) = rows.get(i + 1) else {
-                continue;
-            };
-            let (Some(a), Some(b)) = (lines[i].first(), lines[i + 1].first()) else {
-                continue;
-            };
-            let h = a.bottom.saturating_sub(a.y).max(8);
+            let Some(next) = rows.get(j) else { continue };
+            let Some(b) = lines[j].first() else { continue };
             if a.column.is_some()
                 || b.column.is_some()
                 || b.y <= a.y + h / 2
@@ -272,6 +381,19 @@ impl Matcher {
             }
             let cut = line.text.len();
             let joined = format!("{}\n{}", line.text, next.text);
+            let mut fields = Vec::new();
+            context::fields(&joined, &self.names, &mut fields);
+            for pair in fields.chunks_exact(2) {
+                if pair[0].end <= cut && pair[1].start > cut {
+                    let start = pair[1].start - cut - 1;
+                    let end = pair[1].end - cut - 1;
+                    Self::insert(hits, make(line, pair[0].clone()));
+                    Self::insert(hits, make(next, start..end));
+                }
+            }
+            if j != i + 1 {
+                continue;
+            }
             for span in self.spans(&joined) {
                 if span.start >= cut || span.end <= cut + 1 {
                     continue;
@@ -575,5 +697,180 @@ mod tests {
                 );
             }
         }
+    }
+
+    fn token(text: &str, x: u32, y: u32, w: u32) -> Word {
+        Word {
+            column: None,
+            person: None,
+            text: text.into(),
+            conf: 94.,
+            x,
+            y,
+            right: x + w,
+            bottom: y + 16,
+        }
+    }
+
+    #[test]
+    fn file_components_and_adjacent_keys_preserve_offsets() {
+        let m = names_only("Maya Reed");
+        for (text, expected) in [
+            ("📄 CV_Maya_Reed.pdf", vec!["Maya_Reed"]),
+            (r"C:\team\Reed-Maya\cv.txt", vec!["Reed-Maya"]),
+            ("folder/MAYA.REED.docx", vec!["MAYA.REED"]),
+            (
+                "{\"first_name_en\":\"Maya\",\r\n\"last_name_en\":\"Reed\"}",
+                vec!["Maya", "Reed"],
+            ),
+            ("surname=Reed; givenName=Maya", vec!["Reed", "Maya"]),
+        ] {
+            let mut hits = Vec::new();
+            m.add_text(text, &mut hits);
+            let units: Vec<_> = text.encode_utf16().collect();
+            let values: Vec<_> = hits
+                .iter()
+                .map(|hit| String::from_utf16(&units[hit.start..hit.end]).unwrap())
+                .collect();
+            assert_eq!(values, expected);
+        }
+        for input in [
+            "Maya_Reed",
+            "resume_Maya_Reeds.pdf",
+            "resume_Amaya_Reed.pdf",
+            "Maya_Other_Reed.doc",
+            "first_name=Maya; last_name=Smith",
+            "first_name=Maya\n\nlast_name=Reed",
+            "firstName=Maya},{lastName=Reed",
+            "first_name_en=Maya, last_name_fr=Reed",
+            "lastName=Maya,firstName=Reed",
+            "firstName=Maya, city=Oslo, lastName=Reed",
+        ] {
+            assert!(m.spans(input).is_empty(), "{input}");
+        }
+    }
+
+    #[test]
+    fn greetings_require_a_saved_vocative_and_salutation() {
+        for (saved, input, wanted) in [
+            ("Артем Левко", "Привіт, Артеме!", "Артеме"),
+            ("Олена Коваль", "Вітаю, Олено, дякую.", "Олено"),
+            ("Софія Мельник", "Добрий день, Софіє!", "Софіє"),
+            ("Андрій Мороз", "Вітаємо, Андрію!", "Андрію"),
+        ] {
+            let m = names_only(saved);
+            let hits = m.spans(input);
+            assert_eq!(hits.len(), 1);
+            assert_eq!(&input[hits[0].clone()], wanted);
+        }
+        let m = names_only("Артем Левко");
+        for text in [
+            "Привіт, Олексію!",
+            "Артеме!",
+            "Привіт, Артеменко!",
+            "Артем",
+            "Файл, Артеме!",
+            "Привіт, Артеме Лан!",
+        ] {
+            assert!(m.spans(text).is_empty(), "{text}");
+        }
+    }
+
+    #[test]
+    fn name_keys_can_have_a_gutter_but_cannot_cross_columns() {
+        let m = names_only("Артем Левко");
+        for (x, expected) in [(150, 2), (360, 0)] {
+            let lines = vec![
+                vec![
+                    token("“first_name_ukr\":", 150, 20, 117),
+                    token("\"Артем\",", 272, 20, 53),
+                ],
+                vec![token("sidebar", 2, 40, 40)],
+                vec![token("8", 62, 42, 9)],
+                vec![
+                    token("“last_name_ukr\":", x, 42, 108),
+                    token("\"Левко\"", x + 114, 42, 50),
+                ],
+            ];
+            let hits = detect_with(&lines, 700, 110, Some(&m));
+            assert_eq!(hits.len(), expected);
+            assert!(hits
+                .iter()
+                .all(|h| h.x >= 260 && h.tier == "high" && h.continuation.is_none()));
+        }
+    }
+
+    #[test]
+    fn handles_are_merged_without_promoting_other_accounts() {
+        let m = Matcher::new(Profile {
+            usernames: vec!["azure347".into()],
+            ..Default::default()
+        })
+        .unwrap();
+        let hits = detect_with(&[vec![token("@azure347", 30, 20, 95)]], 500, 90, Some(&m));
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].tier, "high");
+        assert!(hits[0].x <= 26 && hits[0].right >= 129 && hits[0].bottom >= 40);
+        for (label, tail, gap, expected) in [
+            ("username:", "347.", 2, true),
+            ("handle:", "348.", 2, false),
+            ("login:", "3479", 2, false),
+            ("group:", "347", 2, false),
+            ("username:", "347.", 14, false),
+        ] {
+            let words = vec![
+                token(label, 10, 10, 75),
+                token("azure", 90, 10, 40),
+                token(tail, 130 + gap, 10, 35),
+            ];
+            let hits = detect_with(&[words], 400, 60, Some(&m));
+            assert_eq!(hits.iter().any(|h| h.kind == "personal"), expected);
+        }
+        let mut hits = Vec::new();
+        m.add_retries(
+            &[
+                vec![token("azure348", 10, 10, 70)],
+                vec![token("azure347", 10, 40, 70)],
+            ],
+            300,
+            90,
+            &mut hits,
+        );
+        assert_eq!(hits.len(), 1);
+        assert!(hits[0].y >= 37);
+    }
+
+    #[test]
+    fn overlapping_punctuation_cannot_clip_a_phone() {
+        let m = Matcher::new(sample()).unwrap();
+        let row = vec![
+            token("0675550111", 10, 5, 115),
+            token(",", 121, 5, 14),
+            token("ok", 147, 5, 20),
+        ];
+        let hits = detect_with(&[row], 240, 60, Some(&m));
+        assert!(hits.iter().any(|m| m.right >= 135 && m.right < 147));
+    }
+
+    #[test]
+    fn date_needs_clock_evidence_and_does_not_override_a_saved_number() {
+        let clock = vec![token("17:25", 60, 5, 45)];
+        let duplicate = vec![token("24.07.07.2026", 10, 25, 95)];
+        let m = Matcher::new(Profile::default()).unwrap();
+        let rows = [clock, duplicate.clone()];
+        assert!(detect_with(&rows, 180, 60, Some(&m)).is_empty());
+        let joined = vec![token("17:25", 10, 10, 45), token("24.07.2026", 60, 10, 90)];
+        assert!(detect_with(&[joined], 180, 60, Some(&m)).is_empty());
+        let profile = Matcher::new(Profile {
+            phones: vec!["2407072026".into()],
+            ..Default::default()
+        })
+        .unwrap();
+        assert!(detect_with(&rows, 180, 60, Some(&profile))
+            .iter()
+            .any(|h| h.tier != "low"));
+        assert!(detect_with(&[duplicate], 180, 60, Some(&m))
+            .iter()
+            .any(|h| h.kind == "phone"));
     }
 }

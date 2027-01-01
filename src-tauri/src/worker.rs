@@ -9,6 +9,8 @@ struct Reply {
     lines: Vec<Vec<Word>>,
     #[serde(default)]
     edges: Vec<[u32; 8]>,
+    #[serde(default)]
+    profile_rows: Vec<Vec<Word>>,
     first: bool,
     setup_ms: u64,
     scan_ms: u64,
@@ -63,13 +65,21 @@ impl Scanner {
             Some(existing) => existing,
             None => Worker::start("text_people.py")?,
         };
-        // Private pipe tag for OCR without general person inference.
-        if profile.is_some_and(|p| !p.profile.general_names) {
-            png[0] = 0x88;
+        // Two independent flags. No saved values are sent to the worker.
+        if let Some(p) = profile {
+            png[0] = match (p.profile.general_names, p.needs_retries()) {
+                (false, false) => 0x88,
+                (true, false) => 0x89,
+                (false, true) => 0x8a,
+                (true, true) => 0x8b,
+            };
         }
         let reply: Reply = worker.request(png, 60)?;
         *slot = Some(worker); // On failure Drop stops the child and the next request restarts it.
         let mut masks = detect_with(&reply.lines, width, height, profile);
+        if let Some(matcher) = profile {
+            matcher.add_retries(&reply.profile_rows, width, height, &mut masks);
+        }
         crate::rules::cover_ink(&mut masks, &reply.edges, width, height);
         Ok(Scan {
             masks,

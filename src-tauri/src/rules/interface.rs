@@ -40,6 +40,57 @@ fn clock(w: &Word) -> bool {
             && a.bytes().chain(b.bytes()).all(|c| c.is_ascii_digit())
     })
 }
+// Page OCR can concatenate the final minutes of a clock with a date,
+// or read overlapping month groups on the next baseline. Require both
+// calendar structure and a neighbouring clock, never a digit count alone.
+pub(super) fn clock_date(
+    lines: &[Vec<Word>],
+    line: &super::OcrLine<'_>,
+    span: std::ops::Range<usize>,
+) -> bool {
+    use std::sync::LazyLock;
+    static DATE: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(
+        r"^(?:[0-2]?[0-9]|3[01])\s*[./-]\s*(?:0?[1-9]|1[012])\s*[./-]\s*(?:(?:0?[1-9]|1[012])\s*[./-]\s*)?(?:19|20)[0-9]{2}$"
+    ).unwrap()
+    });
+    let raw = &line.text[span.clone()];
+    if !raw.contains(['.', '/', '-']) {
+        return false;
+    }
+    if let Some(prefix) = line.text[..span.start].strip_suffix(':') {
+        let hour = prefix
+            .rsplit(|c: char| !c.is_ascii_digit())
+            .next()
+            .unwrap_or("");
+        if let Some((minutes, date)) = raw.split_once(char::is_whitespace) {
+            if hour.len() <= 2
+                && hour.parse::<u8>().is_ok_and(|v| v < 24)
+                && minutes.len() == 2
+                && minutes.parse::<u8>().is_ok_and(|v| v < 60)
+                && DATE.is_match(date.trim())
+            {
+                return true;
+            }
+        }
+    }
+    if !DATE.is_match(raw) {
+        return false;
+    }
+    let mut words = line.words_in(span);
+    let Some(first) = words.next() else {
+        return false;
+    };
+    let last = words.last().unwrap_or(first);
+    let h = height(first);
+    lines.iter().flatten().any(|w| {
+        clock(w)
+            && w.y.abs_diff(first.y) <= h * 2
+            && w.x <= last.right + h
+            && w.right + h >= first.x
+    })
+}
+
 fn date(w: &Word) -> bool {
     w.text.bytes().filter(u8::is_ascii_digit).count() >= 6
         && w.text.matches(['.', '/', '-']).count() == 2

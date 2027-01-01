@@ -242,3 +242,7 @@ The owner reported a white editor alongside a working review preview and supplie
 ## P064 | 2027-01-01 | GitHub checkpoint
 
 The owner requested a GitHub checkpoint and advice on the next milestone. No new user acceptance test or approval of a future milestone is recorded here.
+
+## P064.1 | 2027-01-01 | Context for saved values
+
+The owner identified issues in review screenshots and supplied clean originals plus another example for comparison. The owner requested general matching improvements without lost coverage. The comparison regions and interpretation were prepared by Codex. Independent human review of these results is pending.

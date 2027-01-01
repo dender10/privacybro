@@ -480,3 +480,11 @@ The preview sends a numbered notification until the editor claims the image. Byt
 ## P064 | 2027-01-01 | GitHub checkpoint
 
 The P064 checkpoint groups the Windows tray workflow, local profile matching, editor recovery and synthetic benchmarks since P053.3. Publication checks covered 360 PNG files, 18 JSON files, 12 CSV structures and syntax in 25 Python and 13 Node scripts. These checks do not measure detection accuracy.
+
+## P064.1 | 2027-01-01 | Context for saved values
+
+Running OCR on a screenshot that already contains drawn review boxes gave a misleading baseline. We compared the clean originals separately and retained a second comparison for the marked copies. The first implementation missed paired values when line numbers interrupted reading order. A second boundary check found that the OCR box for a comma overlapped the last digit of an underlined phone.
+
+The new rules require the saved pair in a filename or two complementary adjacent fields. An address to a person needs a salutation and an inflected given name from a saved Ukrainian pair. Detached cells to the left may be skipped for adjacent labelled fields only. Narrow breaks in a handle can be joined when the whole identifier agrees and a handle marker or field label is present. When masks cover the same identifier, their combined extent is preserved. Date-shaped groups require clock evidence to suppress an ambiguous phone candidate.
+
+A local OCR retry reads up to six small areas with script or field conflicts on screenshots up to six million pixels. Retries use the existing readers. The worker receives two mode flags and no saved values. Only the Rust profile matcher can accept these extra observations. A failed retry leaves the base OCR intact. Extra reads can cost time on dense mixed-script screens. No new general name model or default change.

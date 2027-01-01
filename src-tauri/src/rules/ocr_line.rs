@@ -30,6 +30,10 @@ impl<'a> OcrLine<'a> {
         Self { text: line, spans }
     }
 
+    pub fn word_range(&self, first: usize, last: usize) -> Range<usize> {
+        self.spans[first].0..self.spans[last].1
+    }
+
     pub fn words_in(&self, span: Range<usize>) -> impl Iterator<Item = &Word> {
         self.spans
             .iter()
@@ -92,6 +96,16 @@ impl<'a> OcrLine<'a> {
             // An explicit tax label keeps its original high tier.
             if word.conf < 65.0 && d.tier == "high" && kind != "tax" {
                 d.tier = "medium";
+            }
+        }
+        // When OCR separates a comma from an underlined identifier, its
+        // box can overlap (and take pixels from) the final digit.
+        if matches!(kind, "personal" | "phone") && line[span.end..].starts_with(" ,") {
+            if let Some(tail) = self.words_in(span.end..span.end + 2).next() {
+                let h = tail.bottom.saturating_sub(tail.y);
+                if tail.x < d.right.saturating_sub(4) && tail.right.saturating_sub(tail.x) <= h {
+                    d.right = d.right.max(tail.right.min(width));
+                }
             }
         }
         d

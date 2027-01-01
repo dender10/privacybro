@@ -263,3 +263,7 @@ Microsoft [WebView2 process events and recovery](https://learn.microsoft.com/en-
 ## P064 | 2027-01-01 | GitHub checkpoint
 
 Checkpoint verification used the existing Git, Python, Pillow and Node tools. The benchmark folders retain their fixture descriptions and credits. The project review used the [Infomatrix Software Development rubric](https://www.infomatrix.ro/categories/software-development.html) and [regulations](https://infomatrix.ro/regulations/).
+
+## P064.1 | 2027-01-01 | Context for saved values
+
+Reused the existing Tesseract 5.5.4 English and Ukrainian readers, OpenCV, NumPy, Rust regex and the local synthetic UI benchmark. The tests use fabricated identities. The additional evaluation was performed privately against material supplied by the owner. The inflection rules are application heuristics with limited coverage of irregular forms. No additional weights or third-party packages were introduced.

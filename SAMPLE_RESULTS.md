@@ -680,3 +680,23 @@ Before the correction a stale second editor overwrote the two-address, one-phras
 The local Windows build passed TypeScript and Vite, the browser UI checks, 28 Python tests and 130 standard Rust tests. Seven Rust tests were ignored by default. Two of the seven passed separately with `node scripts/cargo.mjs test --capture` and `node scripts/cargo.mjs test --recovery`. Five optional checks were not run.
 
 The recovery test closed the controller while retaining the native host. Separate runs terminated only the browser or only the renderer belonging to a disposable test instance with its own WebView2 data folder. Both process exits triggered replacement without restarting the Rust host. Each test checked an editable synthetic screenshot, missing-event timeout, cancellation and retry. No physical capture, personal screenshot or clipboard write was used in those tests. Production restart showed one PrivacyBro process and 12 editor buttons. These checks do not establish the original Windows failure trigger or guarantee recovery of in-memory documents.
+
+## P064.1 | 2027-01-01 | Context for saved values
+
+Compared the scanner at 43cb758 with P064.1 through local Rust scanner harnesses. Both used the same installed OCR readers, with supplemental readings enabled only in the updated scanner. The same saved profile was used with general names off. Manually chosen interior rectangles marked each occurrence of a saved value or expected structured field. A hit requires a single default-enabled mask covering the full rectangle. A partial mask counts as a miss. An unrelated box overlaps no target. Duplicate boxes covering an already covered field are counted separately.
+
+| Evaluation | P064 | P064.1 |
+|---|---:|---:|
+| Seven clean originals, covered regions | 103/111 | 111/111 |
+| Originals with every target covered | 3/7 | 7/7 |
+| Duplicate boxes on the originals | 3 | 0 |
+| Unrelated boxes on the originals | 0 | 0 |
+| Additional checkout | 17/17 | 17/17 |
+| Marked copies, covered regions | 54/111 | 58/111 |
+| Alerts on 20 clean synthetic controls | 0 | 0 |
+
+No previously covered region was lost. The 20 controls were every third file in the sorted Everyday set. These are known examples used during development. Interior rectangle coverage cannot certify every edge pixel, measure overmasking within a box or predict unseen accuracy. Review markup interfered with OCR. Scan the original whenever possible.
+
+The clean payment and clock examples already passed at this resolution. Two simulated clock/date OCR readings lost their false phone alerts. A synthetic split username gained the missing match. A different account stayed unselected and a real phone near a clock remained protected.
+
+The Windows build, the browser checks, 29 Python tests and 136 Rust tests passed. Seven optional Rust tests were skipped. No full historical benchmark or clean installer validation was performed.

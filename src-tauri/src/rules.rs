@@ -402,6 +402,12 @@ pub(crate) fn detect_with(
         candidates.collect(&ocr, &phones, field_at, width, height);
         let numbers = contacts::phones(line, &phones, &emails, field_at).filter_map(|mut hit| {
             let field = field_at(hit.span.start);
+            if hit.kind == "phone"
+                && field == Field::Unknown
+                && interface::clock_date(lines, &ocr, hit.span.clone())
+            {
+                return None;
+            }
             text_numbers::review_ocr(line, &mut hit, field);
             if hit.kind == "phone"
                 && field == Field::Unknown

@@ -110,15 +110,18 @@ def serve():
         data = stream.read(size)
         if len(data) != size:
             return
-        # 0x88 marks a personal-only PNG. Neither tag can start UTF-8 text.
-        personal = data.startswith(b"\x88PNG\r\n\x1a\n")
-        if personal:
+        # Private PNG tags cannot start UTF-8. The worker receives no profile
+        # values, only the general-name and supplemental-reading flags.
+        tag = data[0] if size and data[1:8] == b"PNG\r\n\x1a\n" else 0
+        personal = tag in (0x88, 0x8A)
+        profile_retry = tag in (0x8A, 0x8B)
+        if personal or profile_retry:
             data = b"\x89" + data[1:]
         if size == 0 or data.startswith(b"\x89PNG\r\n\x1a\n"):
             if images is None:
                 from ocr import ImageScanner
                 images = ImageScanner()
-            result = images.request(data, None if personal else model) if size else True
+            result = images.request(data, None if personal else model, profile_retry) if size else True
         elif size <= 1_200_005:
             result = text_request(model, data)
         else:

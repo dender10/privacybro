@@ -1121,6 +1121,58 @@ def ink_extensions(lines, gray):
     return result
 
 
+def profile_rereads(lines, gray, page, latin):
+    """Reread a few script conflicts. Only Rust can accept a saved value."""
+    candidates = []
+    for row in lines:
+        for i, word in enumerate(row):
+            if word["conf"] >= 75 or word.get("column"):
+                continue
+            token = word["text"]
+            if len(token) > 80 or sum(c.isalpha() for c in token) < 4:
+                continue
+            prev = row[i-1]["text"] if i else ""
+            after = row[i+1] if i+1 < len(row) else None
+            cyrillic = re.search("[А-Яа-яІіЇїЄєҐґ]", token)
+            english = re.search("[a-zA-Z]", token)
+            # A mixed-script handle or value beside a Latin field label.
+            labelled = prev.rstrip().endswith((":", "=")) and re.search("[a-zA-Z]", prev)
+            username = "@" in token or any(c.isdigit() for c in token)
+            # A corrupted street before a short number in Cyrillic prose.
+            street = (english and after and word["conf"] < 55
+                      and re.search("[А-Яа-яІіЇїЄєҐґ]", prev)
+                      and re.fullmatch(r"\d{1,6}[.,]?", after["text"]))
+            if not (street or (cyrillic and (labelled or username))
+                    or (labelled and username and english)):
+                continue
+            last = after if street else word
+            h = word["bottom"] - word["y"]
+            if not 6 <= h <= 100 or last["right"]-word["x"] > 600:
+                continue
+            if street and (last["x"]-word["right"] > h or abs(last["y"]-word["y"]) > h//2):
+                continue
+            pad = max(2, h//4)
+            x, y = max(0, word["x"]-pad), max(0, min(word["y"], last["y"])-pad)
+            right = min(gray.shape[1], last["right"]+pad)
+            bottom = min(gray.shape[0], max(word["bottom"],last["bottom"])+pad)
+            if x < right and y < bottom:
+                candidates.append((word["conf"], bool(street), x, y, right, bottom))
+    if not candidates:
+        return []
+    mode = page.GetPageSegMode()
+    output = []
+    try:
+        page.SetPageSegMode(tess.PSM.SINGLE_LINE)
+        for _, street, x, y, right, bottom in sorted(candidates)[:6]:
+            crop = gray[y:bottom, x:right]
+            if np.median(crop) < 125:
+                crop = 255 - crop
+            output.extend(read_lines(page if street else latin, crop, crop.shape, (x, y)))
+    finally:
+        page.SetPageSegMode(mode)
+    return output
+
+
 class Readers:
     def __init__(self):
         if not tess.tesseract_version().startswith("tesseract 5.5.4"):
@@ -1155,7 +1207,7 @@ class Readers:
         rows[::2], rows[1::2] = even, odd
         return rows
 
-    def scan(self, png, edges=None, warm_names=None):
+    def scan(self, png, edges=None, warm_names=None, profile_rows=None):
         rgb = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR_RGB)
         if rgb is None or rgb.shape[0] * rgb.shape[1] > 24_000_000:
             raise ValueError("Invalid screenshot")
@@ -1195,6 +1247,11 @@ class Readers:
                     row[0]["column"]="order"
         except (cv2.error, RuntimeError, ValueError, np.linalg.LinAlgError):
             pass
+        if profile_rows is not None and original.size <= 6_000_000:
+            try:
+                profile_rows.extend(profile_rereads(lines, original, self.page, self.line))
+            except (cv2.error, RuntimeError, ValueError):
+                pass
         if edges is not None:
             # An optional refinement must not discard successful OCR.
             try:
@@ -1211,7 +1268,7 @@ class ImageScanner:
         self.setup = round((perf_counter() - start) * 1000)
         self.first = True
 
-    def request(self, png, people):
+    def request(self, png, people, profile_retry=False):
         start = perf_counter()
         edges = []
         readers = self.readers
@@ -1226,8 +1283,9 @@ class ImageScanner:
                 snapshot = [[{"text": w["text"]} for w in row] for row in rows]
                 pending = pool.submit(people.score, snapshot, cache)
 
+        profile_rows = [] if profile_retry else None
         try:
-            lines = readers.scan(png, edges, warm_names if people is not None else None)
+            lines = readers.scan(png, edges, warm_names if people is not None else None, profile_rows)
         finally:
             if pending is not None:
                 pending.result()
@@ -1235,6 +1293,8 @@ class ImageScanner:
                       setup_ms=self.setup if self.first else 0,
                       scan_ms=round((perf_counter() - start) * 1000))
         status, init, inference = people.score(result["lines"], cache) if people is not None else ("idle", 0, 0)
+        if profile_rows:
+            result["profile_rows"] = profile_rows
         result.update(ner=status, ner_setup_ms=init, ner_ms=inference)
         self.first = False
         return result

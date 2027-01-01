@@ -306,3 +306,7 @@ OpenAI Codex (GPT-6) examined process metadata and the native editor and preview
 ## P064 | 2027-01-01 | GitHub checkpoint
 
 OpenAI Codex (GPT-6) reviewed the Windows checkout for the GitHub checkpoint, checked private file exclusions and validated the benchmark file formats. No new model was trained or added.
+
+## P064.1 | 2027-01-01 | Context for saved values
+
+OpenAI Codex (GPT-6) reviewed matching rules, prepared in-memory evaluation scripts, defined target regions by visual inspection, implemented the changes and wrote synthetic regression checks. The private replay used owner-supplied images and the existing local encrypted profile. No profile entries, OCR text or images were added to the repository. No new model was trained.

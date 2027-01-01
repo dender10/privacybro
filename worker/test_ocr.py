@@ -387,6 +387,28 @@ class OcrTests(unittest.TestCase):
         self.assertNotIn("person", repeated[512][0])
         self.assertEqual(model.session.run.call_count, 2)
 
+    def test_profile_rereads_are_bounded_and_do_not_mutate_the_page(self):
+        from ocr import profile_rereads
+        from unittest.mock import Mock
+        import copy
+        page, latin = Mock(), Mock()
+        gray = np.zeros((150, 250), dtype=np.uint8)
+        def word(text, x, conf):
+            return dict(text=text, x=x, right=x+60, y=20, bottom=34, conf=conf)
+        rows = [[word("Handle:", 3, 90), word("тест345", 70, 45)] for _ in range(9)]
+        saved = copy.deepcopy(rows)
+        with patch("ocr.read_lines", return_value=[]) as read:
+            profile_rereads(rows, gray, page, latin)
+            self.assertEqual(read.call_count, 6)
+            self.assertEqual(saved, rows)
+            read.reset_mock()
+            profile_rereads([[word("Hello", 4, 80), word("world", 68, 90)]], gray, page, latin)
+            read.assert_not_called()
+        with patch("ocr.read_lines", side_effect=RuntimeError("fixture")):
+            with self.assertRaises(RuntimeError):
+                profile_rereads(rows, gray, page, latin)
+        page.SetPageSegMode.assert_called_with(page.GetPageSegMode.return_value)
+
     def test_screenshot_does_not_reuse_another_requests_names(self):
         from ocr import ImageScanner
         from unittest.mock import Mock
