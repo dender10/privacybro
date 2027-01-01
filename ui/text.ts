@@ -2,7 +2,7 @@
 // boundary converts byte indices once, before selections reach the editor.
 export type Span = { start: number, end: number }
 export type Match = Span & {
-  kind: 'name' | 'email' | 'phone' | 'card' | 'iban' | 'tax' | 'passport' | 'identity'
+  kind: 'personal' | 'name' | 'email' | 'phone' | 'card' | 'iban' | 'tax' | 'passport' | 'identity'
   tier: 'high' | 'medium' | 'low'
 }
 export type Redaction = Span & {

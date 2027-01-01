@@ -1,7 +1,7 @@
 export type Box = { x: number, y: number, right: number, bottom: number }
 export type Mask = Box & {
   continuation?: Box
-  kind: 'name' | 'email' | 'phone' | 'card' | 'iban' | 'tax' | 'passport' | 'identity' | 'manual'
+  kind: 'personal' | 'name' | 'email' | 'phone' | 'card' | 'iban' | 'tax' | 'passport' | 'identity' | 'handle' | 'linkId' | 'credit' | 'manual'
   value: string
   tier: 'high' | 'medium' | 'low'
   enabled: boolean

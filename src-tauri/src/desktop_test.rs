@@ -30,8 +30,12 @@ fn native_sample() {
     let settings = std::env::temp_dir().join(format!("privacybro-ui-{}.json", std::process::id()));
     let app = tauri::Builder::default()
         .any_thread()
+        .manage(profiles::Profiles::open(Some(settings.with_extension("dpapi"))))
         .manage(Arc::new(Engines::new(Some(settings.clone()))))
         .invoke_handler(tauri::generate_handler![
+            profiles::get_profile,
+            profiles::save_profile,
+            profiles::delete_profile,
             engines::engine_mode,
             engines::set_engine_mode,
             scan,
@@ -46,6 +50,25 @@ fn native_sample() {
                   (async () => {
                     const find = s => document.querySelector(s)
                     find('#languages [lang=en]').click()
+                    const api = window.__TAURI_INTERNALS__
+                    const profile = await api.invoke('get_profile')
+                    if (profile.generalNames) throw new Error('Unexpected default')
+                    const formReady = async () => {
+                      find('#profileSettings').click()
+                      for(let i=0;i<200 && find('#saveProfile').disabled;i++) await new Promise(r=>setTimeout(r,25))
+                    }
+                    await formReady()
+                    const addresses=find('#profileForm textarea[name=addresses]')
+                    const custom=find('#profileForm textarea[name=custom]')
+                    addresses.value='15 Cedar Lane\n8 Oak Terrace'
+                    custom.value='alpine'
+                    find('#profileForm input[name=generalNames]').checked=true
+                    find('#saveProfile').click()
+                    for(let i=0;i<200 && find('#profileDialog').open;i++) await new Promise(r=>setTimeout(r,25))
+                    await formReady()
+                    const profileOK=addresses.value==='15 Cedar Lane\n8 Oak Terrace' && custom.value==='alpine'
+                    find('#cancelProfile').click()
+                    if(!profileOK) return api.invoke('finish',{success:false,emails:0,phones:0})
                     find('#sample').click()
                     while (find('#export').disabled) await new Promise(r=>setTimeout(r,100))
                     const emails = document.querySelectorAll('.row.email').length
@@ -63,6 +86,7 @@ fn native_sample() {
                       for (let i=0; i<200 && !ready(); i++) await new Promise(r=>setTimeout(r,25))
                       return ready()
                     }
+                    await api.invoke('delete_profile')
                     find('#textMode').click()
                     find('#textPaste').click()
                     await wait(()=>!find('#textScan').disabled)
@@ -100,12 +124,9 @@ fn native_sample() {
     let result = app.run_return(|_, _| {});
     let _ = finished.send(());
     watchdog.join().unwrap();
-    assert_eq!(
-        result,
-        0,
-        "WebView2 sample or mask check failed"
-    );
+    assert_eq!(result, 0, "WebView2 sample or mask check failed");
     assert!(std::fs::read(&settings).unwrap() == br#""memorySaver""#);
+    std::fs::remove_file(settings.with_extension("lock")).unwrap();
     std::fs::remove_file(settings).unwrap();
 }
 
@@ -187,4 +208,243 @@ fn memory_modes() {
     });
     assert_eq!(app.run_return(|_, _| {}), 0);
     test.join().unwrap();
+}
+
+// Run separately because WebView2 owns the Windows event loop.
+#[cfg(windows)]
+mod capture_flow {
+    use super::*;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use tauri::WebviewWindow;
+
+    #[tauri::command]
+    fn show_preview(window: WebviewWindow) {
+        window
+            .set_size(tauri::PhysicalSize::new(428u32, 374u32))
+            .unwrap();
+    }
+
+    #[tauri::command]
+    fn scan(request: Request<'_>) -> Result<serde_json::Value, &'static str> {
+        payload(&request)?;
+        Ok(
+            serde_json::json!({"masks":[{"tier":"high","kind":"email","x":10,"y":10,"right":80,"bottom":60}],"ner":"model"}),
+        )
+    }
+
+    #[tauri::command]
+    fn copy_image(
+        request: Request<'_>,
+        flag: tauri::State<'_, AtomicBool>,
+    ) -> Result<(), &'static str> {
+        let bytes = payload(&request)?;
+        let img = image::load_from_memory(&bytes).unwrap().into_rgba8();
+        assert_eq!(img.get_pixel(15, 15).0, [17, 24, 39, 255]);
+        assert_eq!(img.get_pixel(120, 15).0, [255; 4]);
+        assert!(!flag.swap(true, Ordering::SeqCst));
+        Ok(())
+    }
+
+    fn eventually(mut ready: impl FnMut() -> bool, message: &str) {
+        for _ in 0..160 {
+            if ready() {
+                return;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        panic!("{message}");
+    }
+
+    fn check(window: &WebviewWindow, script: &'static str) -> bool {
+        let (tx, rx) = std::sync::mpsc::channel();
+        window
+            .eval_with_callback(script, move |v| {
+                let _ = tx.send(v);
+            })
+            .is_ok()
+            && rx
+                .recv_timeout(Duration::from_secs(1))
+                .is_ok_and(|v| v == "true")
+    }
+
+    #[test]
+    #[ignore = "isolated WebView2 controller and preview recovery"]
+    fn recover_editor() {
+        let mut context = tauri::generate_context!();
+        context.config_mut().identifier = format!("app.privacybro.recovery{}", std::process::id());
+        context.config_mut().app.windows[0].visible = false;
+        let app = tauri::Builder::default()
+            .any_thread()
+            .setup(|app| capture::setup_with_path(app, None).map_err(Into::into))
+            .invoke_handler(tauri::generate_handler![
+                capture::capture_preferences,
+                capture::finish_capture,
+                capture::capture_region,
+                capture::edit_capture,
+                capture::take_capture,
+                capture::accept_capture,
+                show_preview,
+                scan
+            ])
+            .build(context)
+            .unwrap();
+        let handle = app.handle().clone();
+        let test = std::thread::spawn(move || {
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                eventually(
+                    || {
+                        recovery::current(&handle).is_some()
+                            && handle.tray_by_id("privacybro").is_some()
+                    },
+                    "editor not initialized",
+                );
+                let old = recovery::healthy(&handle).unwrap();
+                assert_eq!(old.label(), "main");
+                let ready = "!!document.querySelector('#captureRegion:not([hidden])')";
+                eventually(|| check(&old, ready), "editor did not start");
+                if std::env::var_os("PRIVACYBRO_TEST_EXTERNAL_EXIT").is_some() {
+                    // A separate test harness may close only this isolated test browser.
+                    println!(
+                        "Waiting for isolated WebView2 exit on test host {}",
+                        std::process::id()
+                    );
+                    eventually(
+                        || handle.get_webview_window("main").is_none(),
+                        "process failure was not handled",
+                    );
+                } else {
+                    // Leave the native host alive but disconnect its WebView.
+                    let (tx, rx) = std::sync::mpsc::channel();
+                    old.with_webview(move |view| {
+                        let _ = tx.send(unsafe { view.controller().Close() }.is_ok());
+                    })
+                    .unwrap();
+                    assert!(rx.recv_timeout(Duration::from_secs(3)).unwrap());
+                    assert!(
+                        recovery::disconnected(&old),
+                        "stale native host must fail the probe"
+                    );
+                }
+                capture::start_capture(handle.clone());
+                eventually(
+                    || {
+                        if let Some(preview) = handle.get_webview_window("capture") {
+                            return check(&preview, "!!document.querySelector('#editRegion:enabled') && (document.querySelector('#editRegion').click(), true)");
+                        }
+                        false
+                    },
+                    "test preview never became editable",
+                );
+                eventually(
+                    || handle.get_webview_window("capture").is_none(),
+                    "editor did not accept preview",
+                );
+                let new = recovery::current(&handle).unwrap();
+                assert_ne!(new.label(), old.label());
+                assert!(!new.is_visible().unwrap());
+                eventually(
+                    || {
+                        check(&new, "!!document.querySelector('#editor:not([hidden]) .row.email') && !document.querySelector('#export').disabled")
+                    },
+                    "capture did not reach replacement editor",
+                );
+                // Drop all notifications for one transfer. The preview must
+                // stay usable and the next attempt must get a fresh slot.
+                assert!(check(&new, "window.confirm = () => !!window.allowEdit; window.dispatchOriginal=window.dispatchEvent; window.dispatchEvent=e=>e.type==='edit-capture' ? false : window.dispatchOriginal(e); true"));
+                capture::start_capture(handle.clone());
+                eventually(
+                    || {
+                        handle.get_webview_window("capture").is_some_and(|preview|
+                    check(&preview, "!!document.querySelector('#copyRegion:enabled') && (document.querySelector('#editRegion').click(), true)"))
+                    },
+                    "second capture not ready",
+                );
+                let preview = handle.get_webview_window("capture").unwrap();
+                let waiting = std::time::Instant::now();
+                eventually(
+                    || {
+                        check(&preview, "!!document.querySelector('#editRegion:enabled') && !!document.querySelector('#copyRegion:enabled')")
+                    },
+                    "timeout did not restore preview",
+                );
+                assert!(waiting.elapsed() >= Duration::from_secs(9));
+                assert_eq!(new.label(), recovery::current(&handle).unwrap().label());
+                assert!(!recovery::disconnected(&new));
+                eventually(
+                    || check(&new, "window.dispatchEvent=window.dispatchOriginal; true"),
+                    "editor unresponsive after timeout",
+                );
+                assert!(check(
+                    &preview,
+                    "document.querySelector('#editRegion').click(); true"
+                ));
+                eventually(
+                    || check(&preview, "!!document.querySelector('#editRegion:enabled')"),
+                    "cancel lost preview",
+                );
+                assert!(check(&new, "window.allowEdit=true; true"));
+                assert!(check(
+                    &preview,
+                    "document.querySelector('#editRegion').click(); true"
+                ));
+                eventually(
+                    || handle.get_webview_window("capture").is_none(),
+                    "retry did not complete",
+                );
+                assert_eq!(recovery::healthy(&handle).unwrap().label(), new.label());
+                assert_eq!(handle.webview_windows().len(), 1);
+                assert!(handle.tray_by_id("privacybro").is_some());
+            }));
+            handle.exit(if result.is_ok() { 0 } else { 1 });
+        });
+        assert_eq!(app.run_return(|_, _| {}), 0);
+        test.join().unwrap();
+    }
+
+    #[test]
+    #[ignore = "isolated Windows tray and WebView2 test"]
+    fn tray_and_overlay() {
+        let mut context = tauri::generate_context!();
+        context.config_mut().app.windows[0].visible = false;
+        let app = tauri::Builder::default()
+            .any_thread()
+            .manage(AtomicBool::new(false))
+            .setup(|app| {
+                capture::setup_with_path(app, None)?;
+                assert!(app.tray_by_id("privacybro").is_some());
+                Ok(())
+            })
+            .invoke_handler(tauri::generate_handler![
+                capture::capture_preferences,
+                capture::finish_capture,
+                capture::start_capture,
+                capture::capture_region,
+                show_preview,
+                scan,
+                copy_image
+            ])
+            .build(context)
+            .unwrap();
+        let handle = app.handle().clone();
+        let test = std::thread::spawn(move || {
+            let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                std::thread::sleep(Duration::from_secs(2));
+                capture::start_capture(handle.clone());
+                for _ in 0..100 {
+                    std::thread::sleep(Duration::from_millis(250));
+                    if handle.state::<AtomicBool>().load(Ordering::SeqCst) {
+                        if handle.get_webview_window("capture").is_none() {
+                            return;
+                        }
+                    } else if handle.get_webview_window("capture").is_some() {
+                        capture::activate(&handle, true);
+                    }
+                }
+                panic!("Quick Review did not complete the simulated copy and window cleanup");
+            }));
+            handle.exit(if result.is_ok() { 0 } else { 1 });
+        });
+        assert_eq!(app.run_return(|_, _| {}), 0);
+        test.join().unwrap();
+    }
 }

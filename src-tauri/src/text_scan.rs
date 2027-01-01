@@ -58,6 +58,20 @@ impl TextScanner {
         self.scan_with(text, |hits| self.names(text, hits))
     }
 
+    pub(crate) fn scan_profile(
+        &self,
+        text: &str,
+        profile: &crate::rules::profile::Matcher,
+    ) -> Vec<TextMatch> {
+        let mut hits = if profile.profile.general_names {
+            self.scan(text).0
+        } else {
+            crate::rules::text::detect_with(text, false)
+        };
+        profile.add_text(text, &mut hits);
+        hits
+    }
+
     fn scan_with(
         &self,
         text: &str,

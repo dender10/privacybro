@@ -1,10 +1,48 @@
 # PrivacyBro
 
-A Windows desktop editor for checking screenshots and plain text before sharing. PrivacyBro looks for personal names, email addresses, phone numbers, bank cards, IBANs and labelled passport, ID card and tax numbers in English and Ukrainian. Always review the result. Detection can miss information.
+A Windows desktop editor for checking screenshots and plain text before sharing. PrivacyBro looks for saved profile entries, optional general names, email addresses, phone numbers, bank cards, IBANs and labelled passport, ID card and tax numbers in English and Ukrainian. Always review the result. Detection can miss information.
+
+## Personal protection on Windows
+
+Open **Profile** (the person icon in the header). Enter one value per line and choose **Save**. All fields are optional. Add names and alternate spellings, phone numbers, addresses, usernames or custom phrases. There is no automatic import from your Windows account, clipboard or a document. Use **Delete profile** to remove the saved file and reset general name detection to off.
+
+The editor checks the encrypted file after saving. Another open copy picks up saved changes on the next scan. If another window changed the profile while you were editing, the app keeps your draft visible and blocks a stale save or deletion. Note your pending edits, cancel and reopen Profile to review the current values. The empty adjacent lock file coordinates writers and contains no profile data.
+
+**Detect other people’s names** is off by default. Turn it on to include general name and author suggestions for documents about other people. Structured checks such as emails, phones and bank cards remain active either way. An empty profile with general detection off offers no general name protection. New scans use the latest saved settings. Existing results and pending captures keep their original masks. Reopen an image or edit and rescan text after changing settings.
+
+For a fabricated demo, save `Sofia Reed` and `Софія Рід` on separate lines. Try `SOFIA REED and Софія Рід • demo@example.org` in text and as a screenshot. Review each occurrence. Exact profile matches are preselected. An existing mask may already cover a match.
+
+- Up to 64 entries of 160 characters each. Matching ignores case, repeated horizontal spaces and common apostrophe and hyphen variations. Usernames work with or without @. Phone numbers use 7–15 digits with common separators. Ukrainian 0 and +380 forms are interchangeable for ten-digit national numbers.
+- Save a two-part name in given-name then surname order. The matcher also checks surname first, dotted initials with a full surname of four or more letters, common Ukrainian case endings and Latin or Ukrainian equivalents. Unusual spellings, long names and irregular forms may need explicit entries. Initials and transliterations can match someone else.
+- For a full name of at least nine characters, one component can have a limited reading error such as a repeated glyph or a lookalike character when the other component matches exactly. Phone digits, usernames and house numbers do not get this tolerance.
+- A street and a plain house number can change order or use a comma or house marker. A single line break can separate fields or split a phone number or username. In screenshots, adjacent rows must be close and aligned. Review both rectangles of a wrapped match. Text beyond these patterns and OCR errors can still be missed.
+- The profile is encrypted using Windows DPAPI for the current user in `%LOCALAPPDATA%\app.privacybro.desktop\profile.dpapi`. Only profile entries and the general-name switch are saved there. Anyone using your unlocked account can view the profile in the editor. This protection does not isolate secrets from software running as you. A corrupt or unreadable profile blocks scanning until restored or explicitly deleted. Deleting the profile does not erase backups or previous exports.
 
 ## Run this checkout
 
-In PowerShell at the project root, run `npm.cmd start`. The prepared checkout already has its own Python environment, weights and compiler. Keep the checkout in place. The executable depends on this folder. Close an older running copy before rebuilding.
+To launch without a terminal, double-click `src-tauri/target/debug/privacybro.exe` in File Explorer after building. To rebuild and run from PowerShell at the project root, use `npm.cmd start`. The prepared checkout already has its own Python environment, weights and compiler. Keep the checkout in place. The executable depends on this folder. Quit an older running copy from the tray before rebuilding.
+
+### Capture a region on Windows
+
+Open PrivacyBro once. Close the editor window to keep it in the notification area. Click the tray icon to reopen it, or right-click for **Capture region**, **Capture settings**, **Open PrivacyBro** and **Quit PrivacyBro**. Quitting releases the shortcut. Closing to the tray keeps your current document in memory. Clear it first if you want to discard it.
+
+If Windows loses the WebView2 editor process, PrivacyBro tries to reopen a fresh editor. A document held only in the failed process cannot be restored. If **Open editor** fails while the review preview is still available, retry from the preview. The preview closes after the editor accepts the screenshot. If the window stays blank, reopen it from the tray after a few seconds. Use **Quit PrivacyBro** and relaunch only after copying any preview you need to keep.
+
+To check recovery on Windows, build the UI with `npm run build` and run `node scripts/cargo.mjs test --recovery`. The test disconnects a hidden test controller, opens a fabricated crop in a replacement editor and checks timeout, cancellation and retry. It does not use the system clipboard.
+
+Press **Ctrl+Shift+S**, drag over the area you want and release. PrivacyBro freezes the desktop in memory at the start of selection. Drag the crosshair in any direction. The area outside the selection dims. No size label is drawn. Only the chosen rectangle from the clean frame goes to the scanner and editor. Press **Esc** or right-click to cancel before copying. If the shortcut is taken, PrivacyBro tries **Ctrl+Alt+Shift+S**. Check the active shortcut on the home screen or in Capture settings. The tray and home screen buttons also work when both combinations are taken.
+
+Use the capture icon next to the gauge or choose **Capture settings** in the tray.
+
+| Workflow | After selection |
+| --- | --- |
+| **Quick Review** (default) | Check the floating redacted preview. Low-confidence suggestions remain visible. Press the shortcut again or click **Copy redacted**. Click the image or **Open editor** to adjust the masks. |
+| **Automatic** | Copy a flattened PNG with every suggestion covered, including low-confidence matches. This can hide extra content. |
+| **Manual** | Open the selected region in the editor, scan and choose masks before copying. |
+
+Use **Ctrl+V** in your destination after confirmation. PrivacyBro never automatically pastes. If no mask is selected, scanning fails or the name pass reports missing or partial coverage, the overlay leaves copying disabled. Open the editor to check the image or draw masks. A successful scan can still miss information. Review sensitive images before sharing.
+
+The capture setting is saved separately in `capture-mode.json`. The app uses Windows hotkey registration without recording typed keys. The clean and dimmed desktop frames exist only in memory during selection and cropping. They are released on completion or cancellation. The picker supports a combined desktop of up to 64 megapixels and 32,767 pixels on each axis. The selected area is limited to 24 megapixels and 16,384 pixels on each axis. Windows clipboard history and sync can apply to the final copy. Protected windows may appear blank. Switching to the editor starts the normal editor scan again.
 
 ### Scanner settings
 
@@ -12,8 +50,8 @@ Open the gauge button next to the language switch and choose **Save**. The setti
 
 | Mode | Worker behavior |
 | --- | --- |
-| Performance | Load OCR and the local name model at launch and keep them ready until exit. |
-| Balanced (default) | Load both at launch. Release the shared worker after 15 minutes without a scan. Later scans reload what they need. |
+| Performance | Load OCR at launch and retain the worker. The optional name model loads on demand. |
+| Balanced (default) | Load OCR at launch. Release the shared worker after 15 minutes without a scan. Later scans reload what they need. |
 | Memory Saver | Start a temporary worker only when needed and release it after each scan. Frequent scans may take longer. |
 
 Text and screenshots share one local name model when the worker stays loaded. Requests to that worker run one at a time. Text-only scans on demand skip OCR initialization. See the [P053.2 measurements](PrivacyBro-Performance-P053.2/P053.2.md).
@@ -68,13 +106,13 @@ Setup uses uv to create a Python 3.12 virtual environment, installs pinned binar
 
 On this machine the Microsoft linker was absent. The included launcher detects a local WinLibs compiler in `.tools/mingw64/bin` and uses Rust's `stable-x86_64-pc-windows-gnu` toolchain instead. Both are already prepared here. On another PC this option requires that toolchain via rustup and the verified WinLibs archive from REFERENCES.md extracted inside .tools. The launcher also supports a local uv in `.tools/bin`. Tools and downloaded weights are ignored by Git. No installer is included.
 
-Run `npm.cmd test` for the TypeScript build, Python tests, isolated headless Microsoft Edge editor test and Rust tests. Windows Arial and Edge are used in testing. The Rust integration test starts the real worker twice through one persistent connection. See DEVELOPMENT_LOG.md for observed results and gaps.
+Run `node scripts/cargo.mjs test --capture` for the isolated Windows tray and hidden preview test with fabricated pixels. Run `npm.cmd test` for the TypeScript build, Python tests, isolated headless Microsoft Edge editor test and Rust tests. Windows Arial and Edge are used in testing. The Rust integration test starts the real worker twice through one persistent connection. See DEVELOPMENT_LOG.md for observed results and gaps.
 
 ## How it works
 
 - **Editor** in `ui/main.ts` routes input and shortcuts, updates the bilingual checklist and connects the screenshot modules. `ui/screenshot.ts` holds the source and selections in memory. `ui/desktop.ts` handles the four native image calls.
 - **Canvas** in `ui/canvas.ts` converts pointer positions from display coordinates to original pixels. The green outlines are review aids. Preview and export both call `paint` in `ui/image.ts`, which replaces every selected pixel with opaque dark ink. Export starts with a fresh canvas, so there is no editable overlay or source metadata in the PNG. Transparency is flattened to white.
-- **Rust** in `src-tauri/src/main.rs` receives PNG bytes and manages clipboard and save operations. `worker.rs` sends a four-byte little-endian length followed by PNG bytes through a private pipe to Python. A timeout or failed reply discards the worker. Only suggested regions, their matched strings and timing fields return to the editor. The UI embeds only ui/dist. No local web server is needed.
+- **Rust** in `src-tauri/src/main.rs` receives PNG bytes and manages clipboard and save operations. `worker.rs` sends a four-byte little-endian length followed by PNG data through a private pipe (the first byte marks OCR-only scans and is restored before decoding) to Python. A timeout or failed reply discards the worker. Only suggested regions, their matched strings and timing fields return to the editor. The UI embeds only ui/dist. No local web server is needed.
 - **Python** in `worker/ocr.py` prepares grayscale or colored backgrounds, enlarges small text, reads Tesseract TSV words and rounds their boxes outwards. It reuses a bilingual page reader and an English line reader. Retry uses two or more key/value rows, a word confidence below 80 and improved average confidence. This threshold is a first implementation choice. It needs evaluation, particularly for Cyrillic rows.
 - **Rules** in `src-tauri/src/rules.rs` coordinate detection. `rules/contacts.rs` identifies email and phone ranges in a string, including the labelled tax number case. `rules/ocr_line.rs` maps ranges to whole OCR words and pads the rectangles. A label and value in one word may share a box. Only low-confidence suggestions carry a badge and start unchecked. High and medium suggestions start checked without a badge. These tiers guide review and do not give numerical probabilities. An uncertain 9-digit number can be an ID.
 
@@ -119,9 +157,9 @@ Open the sample in English. Compare **Alice Morgan** with the signature **alice 
 
 Only high and medium names can suggest close spellings. For two or three adjacent words, one word may differ by one insertion, deletion or substitution. Two edits are allowed when both spellings of that word have at least six characters. The other words must match after normalization. All words must have 3–36 characters. The detector skips patterns with more than 64 possible spellings. A similar spelling could belong to someone else, so this rule only adds unchecked suggestions. Independent evidence such as a name label can still select a name.
 
-The Python worker loads a local quantized multilingual DistilBERT model when a line has a possible capitalized name. It scores words in groups of up to 20 with limited context. Rust combines those scores with field labels, word spacing, capitalization, common given names and Ukrainian surname and patronymic endings. It searches again for the same name with different capitalization. Each occurrence has its own checkbox. A name column in a ruled table gets whole-cell suggestions. A field label or recognized person can produce a checked mask. A weak match is shown unchecked.
+With general name detection enabled, the Python worker loads a local quantized multilingual DistilBERT model when a line has a possible capitalized name. It scores words in groups of up to 20 with limited context. Rust combines those scores with field labels, word spacing, capitalization, common given names and Ukrainian surname and patronymic endings. It searches again for the same name with different capitalization. Each occurrence has its own checkbox. A name column in a ruled table gets whole-cell suggestions. A field label or recognized person can produce a checked mask. A weak match is shown unchecked.
 
-The first scan with names includes model initialization. The worker reuses the session. Each screenshot scoring pass budgets 2,048 model tokens. On images up to six megapixels a warm model can start scoring during OCR retries. The final pass reuses scores only for unchanged groups within that image. See [screenshot timings](PrivacyBro-Performance-P053.3/P053.3.md). Unavailable models and over-budget text fall back to rules with a review notice. No input text is sent to the model host. Ukrainian was outside the fine-tuning languages. Names can be missed or confused with places and headings. Check names in both languages manually before sharing.
+The first scan with names includes model initialization. The worker reuses the session. Each screenshot scoring pass budgets 2,048 model tokens. On images up to six megapixels a warm model can start scoring during OCR retries. The final pass reuses scores only for unchanged groups within that image. Dense contact rows can use an additional English reader until the worker is released. See [screenshot timings](PrivacyBro-Performance-P053.4/P053.4.md). Unavailable models and over-budget text fall back to rules with a review notice. No input text is sent to the model host. Ukrainian was outside the fine-tuning languages. Names can be missed or confused with places and headings. Check names in both languages manually before sharing.
 
 Phone matching now excludes dotted IPv4 spans before scanning for numbers, including spaces around dots. It allows several dash styles and some OCR substitutions next to digits. A likely number continued on the next aligned line can get two rectangles under one checkbox. These corrections cannot recover digits that are entirely missing from OCR. Add manual masks for IP addresses and inspect the final digits of each number.
 

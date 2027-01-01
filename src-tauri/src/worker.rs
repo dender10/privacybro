@@ -1,5 +1,5 @@
 use crate::pipe::Worker;
-use crate::rules::{detect, Detection, Word};
+use crate::rules::{detect_with, Detection, Word};
 use serde::{Deserialize, Serialize};
 #[cfg(test)]
 use std::{path::Path, process::Command};
@@ -42,6 +42,14 @@ impl Scanner {
     }
 
     pub fn scan(&self, png: Vec<u8>) -> Result<Scan, &'static str> {
+        self.scan_profile(png, None)
+    }
+
+    pub(crate) fn scan_profile(
+        &self,
+        mut png: Vec<u8>,
+        profile: Option<&crate::rules::profile::Matcher>,
+    ) -> Result<Scan, &'static str> {
         if png.len() < 24 || png.len() > 100_000_000 || !png.starts_with(b"\x89PNG\r\n\x1a\n") {
             return Err("image");
         }
@@ -55,9 +63,13 @@ impl Scanner {
             Some(existing) => existing,
             None => Worker::start("text_people.py")?,
         };
+        // Private pipe tag for OCR without general person inference.
+        if profile.is_some_and(|p| !p.profile.general_names) {
+            png[0] = 0x88;
+        }
         let reply: Reply = worker.request(png, 60)?;
         *slot = Some(worker); // On failure Drop stops the child and the next request restarts it.
-        let mut masks = detect(&reply.lines, width, height);
+        let mut masks = detect_with(&reply.lines, width, height, profile);
         crate::rules::cover_ink(&mut masks, &reply.edges, width, height);
         Ok(Scan {
             masks,

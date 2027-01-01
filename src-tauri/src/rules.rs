@@ -1,13 +1,17 @@
 mod banking;
 mod contacts;
 mod context;
+mod interface;
+mod metrics;
 mod names;
 mod ocr_line;
+pub(crate) mod profile;
 mod repeats;
 pub(crate) mod text;
 mod text_fields;
 mod text_numbers;
 mod text_roles;
+mod web;
 
 use contacts::EMAIL;
 use context::Field;
@@ -204,6 +208,16 @@ fn wrapped_phones(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection
 }
 
 pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
+    detect_with(lines, width, height, None)
+}
+
+pub(crate) fn detect_with(
+    lines: &[Vec<Word>],
+    width: u32,
+    height: u32,
+    profile: Option<&profile::Matcher>,
+) -> Vec<Detection> {
+    let general = profile.is_none_or(|p| p.profile.general_names);
     // A single OCR line can span several windows. Never join digits across
     // a column gutter or a jump back to the left edge of a new baseline.
     let mut sections = Vec::new();
@@ -246,7 +260,9 @@ pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
             found.push(phone);
         }
     }
-    found.extend(names::detect(lines, width, height, &context));
+    if general {
+        found.extend(names::detect(lines, width, height, &context));
+    }
     let mut cells = Vec::new();
     let mut order_cells = Vec::new();
     let mut candidates = repeats::Candidates::default();
@@ -264,7 +280,7 @@ pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
                 }
                 let kind = match column.as_str() {
                     "email" => "email",
-                    "name" => "name",
+                    "name" if general => "name",
                     "phone" => "phone",
                     "tax" => "tax",
                     "passport" => "passport",
@@ -384,13 +400,38 @@ pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
             }
         }
         candidates.collect(&ocr, &phones, field_at, width, height);
-        let numbers = contacts::phones(line, &phones, &emails, field_at).map(|mut hit| {
+        let numbers = contacts::phones(line, &phones, &emails, field_at).filter_map(|mut hit| {
             let field = field_at(hit.span.start);
             text_numbers::review_ocr(line, &mut hit, field);
-            hit
+            if hit.kind == "phone"
+                && field == Field::Unknown
+                && hit.tier != "high"
+                && metrics::numeric_series(&ocr, hit.span.clone())
+            {
+                return None;
+            }
+            if hit.kind == "phone"
+                && hit.tier == "low"
+                && field == Field::Unknown
+                && !phones[hit.span.clone()].starts_with('+')
+                && (context
+                    .metrics
+                    .as_ref()
+                    .is_some_and(|grid| grid.split_reading(&ocr, hit.span.clone()))
+                    || metrics::price_and_rating(&ocr, hit.span.clone()))
+            {
+                return None;
+            }
+            Some(hit)
         });
         for contact in emails.matches().chain(numbers) {
             let mut d = ocr.contact_mask(&contact, width, height);
+            if d.kind == "phone"
+                && field_at(contact.span.start) == Field::Unknown
+                && web::link_id(&ocr, contact.span.clone())
+            {
+                d.kind = "linkId";
+            }
             if matches!(d.kind, "tax" | "identity") {
                 let digits: String = phones[contact.span]
                     .chars()
@@ -513,6 +554,18 @@ pub fn detect(lines: &[Vec<Word>], width: u32, height: u32) -> Vec<Detection> {
     }
     found.extend(cells);
     candidates.append(&mut found, &order_cells);
+    web::handles(lines, &mut found, width, height);
+    for detection in &mut found {
+        if web::credit(detection, lines) {
+            detection.kind = "credit";
+        }
+    }
+    if !general {
+        found.retain(|d| !matches!(d.kind, "name" | "credit"));
+    }
+    if let Some(profile) = profile {
+        profile.add_image(lines, width, height, &mut found);
+    }
     found.sort_by_key(|d| (d.y, d.x));
     found
 }

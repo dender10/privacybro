@@ -1,0 +1,968 @@
+[
+  {
+    "file": "001-storage-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "002-storage-uk.png",
+    "masks": [
+      {
+        "bottom": 329,
+        "kind": "name",
+        "right": 141,
+        "tier": "medium",
+        "x": 59,
+        "y": 307
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "003-storage-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "004-storage-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "005-controls-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "006-controls-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "007-controls-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "008-controls-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "009-editor-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "010-editor-uk.png",
+    "masks": [
+      {
+        "bottom": 360,
+        "kind": "name",
+        "right": 781,
+        "tier": "medium",
+        "x": 749,
+        "y": 340
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "011-editor-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "012-editor-uk.png",
+    "masks": [
+      {
+        "bottom": 469,
+        "kind": "name",
+        "right": 765,
+        "tier": "medium",
+        "x": 709,
+        "y": 447
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "013-audio-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "014-audio-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "015-audio-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "016-audio-uk.png",
+    "masks": [
+      {
+        "bottom": 79,
+        "kind": "name",
+        "right": 414,
+        "tier": "medium",
+        "x": 356,
+        "y": 47
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "017-code-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "018-code-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "019-code-en.png",
+    "masks": [
+      {
+        "bottom": 377,
+        "kind": "phone",
+        "right": 555,
+        "tier": "medium",
+        "x": 350,
+        "y": 360
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "020-code-uk.png",
+    "masks": [
+      {
+        "bottom": 72,
+        "kind": "name",
+        "right": 412,
+        "tier": "medium",
+        "x": 358,
+        "y": 54
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "021-queue-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "022-queue-uk.png",
+    "masks": [
+      {
+        "bottom": 393,
+        "kind": "name",
+        "right": 471,
+        "tier": "medium",
+        "x": 428,
+        "y": 378
+      },
+      {
+        "bottom": 462,
+        "kind": "name",
+        "right": 471,
+        "tier": "medium",
+        "x": 428,
+        "y": 447
+      },
+      {
+        "bottom": 533,
+        "kind": "name",
+        "right": 471,
+        "tier": "medium",
+        "x": 428,
+        "y": 518
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "023-queue-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "024-queue-uk.png",
+    "masks": [
+      {
+        "bottom": 396,
+        "kind": "name",
+        "right": 461,
+        "tier": "medium",
+        "x": 420,
+        "y": 382
+      },
+      {
+        "bottom": 466,
+        "kind": "name",
+        "right": 461,
+        "tier": "medium",
+        "x": 420,
+        "y": 452
+      },
+      {
+        "bottom": 536,
+        "kind": "name",
+        "right": 461,
+        "tier": "medium",
+        "x": 420,
+        "y": 522
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "025-calendar-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "026-calendar-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "027-calendar-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "028-calendar-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "029-sheet-en.png",
+    "masks": [
+      {
+        "bottom": 344,
+        "kind": "name",
+        "right": 193,
+        "tier": "medium",
+        "x": 137,
+        "y": 326
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "030-sheet-uk.png",
+    "masks": [
+      {
+        "bottom": 296,
+        "kind": "name",
+        "right": 185,
+        "tier": "medium",
+        "x": 130,
+        "y": 280
+      },
+      {
+        "bottom": 378,
+        "kind": "name",
+        "right": 188,
+        "tier": "medium",
+        "x": 131,
+        "y": 358
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "031-sheet-en.png",
+    "masks": [
+      {
+        "bottom": 424,
+        "kind": "name",
+        "right": 181,
+        "tier": "medium",
+        "x": 135,
+        "y": 406
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "032-sheet-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "033-dialog-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "034-dialog-uk.png",
+    "masks": [
+      {
+        "bottom": 431,
+        "kind": "name",
+        "right": 679,
+        "tier": "medium",
+        "x": 601,
+        "y": 408
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "035-dialog-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "036-dialog-uk.png",
+    "masks": [
+      {
+        "bottom": 302,
+        "kind": "name",
+        "right": 1035,
+        "tier": "medium",
+        "x": 970,
+        "y": 286
+      },
+      {
+        "bottom": 362,
+        "kind": "name",
+        "right": 647,
+        "tier": "medium",
+        "x": 607,
+        "y": 344
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "037-gallery-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "038-gallery-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "039-gallery-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "040-gallery-uk.png",
+    "masks": [
+      {
+        "bottom": 519,
+        "kind": "name",
+        "right": 55,
+        "tier": "medium",
+        "x": 29,
+        "y": 504
+      },
+      {
+        "bottom": 519,
+        "kind": "name",
+        "right": 381,
+        "tier": "medium",
+        "x": 341,
+        "y": 504
+      },
+      {
+        "bottom": 522,
+        "kind": "name",
+        "right": 733,
+        "tier": "medium",
+        "x": 653,
+        "y": 504
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "041-monitor-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "042-monitor-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "043-monitor-en.png",
+    "masks": [
+      {
+        "bottom": 329,
+        "kind": "name",
+        "right": 668,
+        "tier": "medium",
+        "x": 630,
+        "y": 313
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "044-monitor-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "045-launcher-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "046-launcher-uk.png",
+    "masks": [
+      {
+        "bottom": 187,
+        "kind": "name",
+        "right": 106,
+        "tier": "medium",
+        "x": 34,
+        "y": 167
+      },
+      {
+        "bottom": 364,
+        "kind": "name",
+        "right": 117,
+        "tier": "medium",
+        "x": 60,
+        "y": 345
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "047-launcher-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "048-launcher-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "049-chat-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "050-chat-uk.png",
+    "masks": [
+      {
+        "bottom": 199,
+        "kind": "name",
+        "right": 460,
+        "tier": "high",
+        "x": 375,
+        "y": 163
+      },
+      {
+        "bottom": 261,
+        "kind": "name",
+        "right": 1113,
+        "tier": "medium",
+        "x": 1082,
+        "y": 246
+      },
+      {
+        "bottom": 490,
+        "kind": "name",
+        "right": 475,
+        "tier": "medium",
+        "x": 443,
+        "y": 472
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "051-chat-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "052-chat-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "053-search-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "054-search-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "055-search-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "056-search-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "057-video-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "058-video-uk.png",
+    "masks": [
+      {
+        "bottom": 561,
+        "kind": "name",
+        "right": 1075,
+        "tier": "medium",
+        "x": 1001,
+        "y": 538
+      },
+      {
+        "bottom": 710,
+        "kind": "name",
+        "right": 1117,
+        "tier": "medium",
+        "x": 1081,
+        "y": 692
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "059-video-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "060-video-uk.png",
+    "masks": [
+      {
+        "bottom": 289,
+        "kind": "name",
+        "right": 1070,
+        "tier": "medium",
+        "x": 1035,
+        "y": 274
+      },
+      {
+        "bottom": 606,
+        "kind": "name",
+        "right": 1070,
+        "tier": "medium",
+        "x": 1039,
+        "y": 588
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "061-market-en.png",
+    "masks": [
+      {
+        "bottom": 28,
+        "kind": "name",
+        "right": 1164,
+        "tier": "low",
+        "x": 1111,
+        "y": 14
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "062-market-uk.png",
+    "masks": [
+      {
+        "bottom": 345,
+        "kind": "name",
+        "right": 641,
+        "tier": "medium",
+        "x": 587,
+        "y": 326
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "063-market-en.png",
+    "masks": [
+      {
+        "bottom": 583,
+        "kind": "name",
+        "right": 419,
+        "tier": "high",
+        "x": 353,
+        "y": 560
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "064-market-uk.png",
+    "masks": [
+      {
+        "bottom": 286,
+        "kind": "name",
+        "right": 101,
+        "tier": "medium",
+        "x": 61,
+        "y": 268
+      },
+      {
+        "bottom": 338,
+        "kind": "name",
+        "right": 653,
+        "tier": "medium",
+        "x": 611,
+        "y": 322
+      },
+      {
+        "bottom": 372,
+        "kind": "name",
+        "right": 97,
+        "tier": "medium",
+        "x": 61,
+        "y": 356
+      },
+      {
+        "bottom": 567,
+        "kind": "name",
+        "right": 687,
+        "tier": "medium",
+        "x": 611,
+        "y": 548
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "065-article-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "066-article-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "067-article-en.png",
+    "masks": [
+      {
+        "bottom": 29,
+        "kind": "name",
+        "right": 1037,
+        "tier": "low",
+        "x": 981,
+        "y": 14
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "068-article-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "069-stats-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "070-stats-uk.png",
+    "masks": [
+      {
+        "bottom": 489,
+        "kind": "name",
+        "right": 241,
+        "tier": "high",
+        "x": 157,
+        "y": 470
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "071-stats-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "072-stats-uk.png",
+    "masks": [
+      {
+        "bottom": 360,
+        "kind": "name",
+        "right": 219,
+        "tier": "medium",
+        "x": 180,
+        "y": 345
+      },
+      {
+        "bottom": 498,
+        "kind": "name",
+        "right": 226,
+        "tier": "medium",
+        "x": 181,
+        "y": 479
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "073-learning-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "074-learning-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "075-learning-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "076-learning-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "077-booking-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "078-booking-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "079-booking-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "080-booking-uk.png",
+    "masks": [
+      {
+        "bottom": 468,
+        "kind": "name",
+        "right": 156,
+        "tier": "low",
+        "x": 77,
+        "y": 446
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "081-forum-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "082-forum-uk.png",
+    "masks": [
+      {
+        "bottom": 251,
+        "kind": "name",
+        "right": 414,
+        "tier": "medium",
+        "x": 355,
+        "y": 229
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "083-forum-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "084-forum-uk.png",
+    "masks": [
+      {
+        "bottom": 245,
+        "kind": "name",
+        "right": 524,
+        "tier": "medium",
+        "x": 486,
+        "y": 230
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "085-menu-en.png",
+    "masks": [
+      {
+        "bottom": 321,
+        "kind": "name",
+        "right": 867,
+        "tier": "low",
+        "x": 725,
+        "y": 298
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "086-menu-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "087-menu-en.png",
+    "masks": [
+      {
+        "bottom": 455,
+        "kind": "name",
+        "right": 870,
+        "tier": "medium",
+        "x": 759,
+        "y": 432
+      },
+      {
+        "bottom": 589,
+        "kind": "name",
+        "right": 874,
+        "tier": "high",
+        "x": 759,
+        "y": 567
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "088-menu-uk.png",
+    "masks": [
+      {
+        "bottom": 33,
+        "kind": "name",
+        "right": 108,
+        "tier": "high",
+        "x": 29,
+        "y": 11
+      },
+      {
+        "bottom": 465,
+        "kind": "name",
+        "right": 225,
+        "tier": "medium",
+        "x": 120,
+        "y": 427
+      },
+      {
+        "bottom": 464,
+        "kind": "name",
+        "right": 735,
+        "tier": "medium",
+        "x": 668,
+        "y": 427
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "089-status-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "090-status-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "091-status-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "092-status-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "093-product-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "094-product-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "095-product-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "096-product-uk.png",
+    "masks": [
+      {
+        "bottom": 373,
+        "kind": "name",
+        "right": 728,
+        "tier": "high",
+        "x": 625,
+        "y": 345
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "097-schedule-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "098-schedule-uk.png",
+    "masks": [
+      {
+        "bottom": 202,
+        "kind": "name",
+        "right": 113,
+        "tier": "medium",
+        "x": 51,
+        "y": 173
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "099-schedule-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "100-schedule-uk.png",
+    "masks": [],
+    "ner": "model"
+  }
+]

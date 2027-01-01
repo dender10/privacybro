@@ -936,3 +936,628 @@ fn international_fields_keep_the_whole_name_and_stop_at_gutters() {
         .iter()
         .all(|d| d.x > 200 || d.right < 200));
 }
+
+mod performance_tables {
+    use super::*;
+
+    fn cell(text: &str, x: u32, right: u32, y: u32) -> Word {
+        Word {
+            text: text.into(),
+            conf: 90.,
+            column: None,
+            person: None,
+            x,
+            right,
+            y,
+            bottom: y + 14,
+        }
+    }
+
+    fn table() -> Vec<Vec<Word>> {
+        vec![
+            vec![
+                cell("12%", 370, 400, 100),
+                cell("7%", 480, 500, 100),
+                cell("0%", 580, 600, 100),
+            ],
+            vec![cell("Name", 10, 48, 130)],
+            // The layout can reach the detector in column order.
+            vec![cell("0", 540, 550, 410), cell("MB/s", 555, 600, 410)],
+            vec![cell("5", 540, 550, 200), cell("МБ/с", 555, 600, 200)],
+        ]
+    }
+
+    #[test]
+    fn performance_table_controls_are_not_people() {
+        let mut rows = table();
+        let mut heading = cell("Utilities", 10, 95, 160);
+        heading.person = Some(0.999);
+        rows.push(vec![heading, cell("(27)", 100, 130, 160)]);
+        let mut toggle = cell("Compact", 36, 96, 467);
+        toggle.person = Some(0.92);
+        let mut icon = cell("7", 3, 30, 460);
+        icon.bottom = 485;
+        rows.push(vec![icon, toggle]);
+        assert!(detect(&rows, 720, 520).is_empty());
+        rows.drain(..4);
+        assert_eq!(
+            detect(&rows, 720, 520)
+                .iter()
+                .filter(|d| d.kind == "name")
+                .count(),
+            2
+        );
+    }
+
+    #[test]
+    fn performance_table_keeps_personal_data() {
+        let mut rows = table();
+        let mut name = cell("Anna", 10, 58, 160);
+        name.person = Some(0.99);
+        rows.push(vec![name, cell("(3)", 63, 90, 160)]);
+        rows.push(vec![
+            cell("Phone:", 348, 400, 285),
+            cell("1876566", 427, 500, 285),
+            cell("45", 523, 542, 285),
+            cell("MB/s", 547, 600, 285),
+        ]);
+        rows.push(vec![
+            cell("+12025550123", 385, 500, 330),
+            cell("MB/s", 506, 550, 330),
+        ]);
+        let hits = detect(&rows, 720, 520);
+        assert!(hits
+            .iter()
+            .any(|d| d.kind == "name" && d.y <= 160 && d.bottom >= 174));
+        for y in [285, 330] {
+            assert!(
+                hits.iter()
+                    .any(|d| d.kind == "phone" && d.y <= y && d.bottom >= y + 14),
+                "missing phone at y={y}"
+            );
+        }
+    }
+
+    #[test]
+    fn only_suppress_weak_numbers_split_across_aligned_metric_columns() {
+        let mut rows = table();
+        rows.push(vec![
+            cell("1876566", 427, 500, 260),
+            cell("45", 523, 542, 260),
+            cell("MB/s", 547, 600, 260),
+        ]);
+        assert!(detect(&rows, 720, 520).is_empty());
+        let standalone = detect(&rows[4..], 720, 520);
+        assert!(standalone
+            .iter()
+            .any(|d| d.kind == "phone" && d.tier == "low"));
+        rows[4][2].right -= 12;
+        assert!(detect(&rows, 720, 520).iter().any(|d| d.kind == "phone"));
+    }
+}
+
+mod interface_roles {
+    use super::*;
+
+    fn token(s: &str, x: u32, y: u32, score: f32) -> Word {
+        Word {
+            text: s.into(),
+            x,
+            y,
+            right: x + 7 * s.chars().count() as u32,
+            bottom: y + 14,
+            column: None,
+            person: Some(score),
+            conf: 96.,
+        }
+    }
+
+    fn name_at(rows: &[Vec<Word>], x: u32, y: u32) -> bool {
+        detect(rows, 960, 540)
+            .iter()
+            .any(|m| m.kind == "name" && m.x <= x && m.right > x && m.y <= y && m.bottom >= y + 14)
+    }
+
+    #[test]
+    fn role_comes_from_layout_not_a_word_blacklist() {
+        let mut rows = vec![
+            vec![token("Hour", 30, 50, 0.)],
+            vec![token("Juno", 250, 50, 0.99)],
+            vec![token("Gate", 520, 50, 0.)],
+        ];
+        assert!(name_at(&rows, 250, 50));
+        for y in [100, 150, 200, 250] {
+            rows.push(vec![token("11:45", 30, y, 0.)]);
+            rows.push(vec![token("B7", 520, y, 0.)]);
+            rows.push(vec![token("R5", 250, y, 0.)]);
+        }
+        rows.reverse();
+        assert!(!name_at(&rows, 250, 50));
+        assert!(name_at(
+            &[vec![
+                token("Patient:", 8, 22, 0.),
+                token("Juno", 72, 22, 0.99)
+            ]],
+            72,
+            22
+        ));
+        // A person's name inside a scheduled row stays eligible.
+        rows.push(vec![
+            token("11:57", 30, 300, 0.),
+            token("Juno", 250, 300, 0.99),
+        ]);
+        assert!(name_at(&rows, 250, 300));
+    }
+
+    #[test]
+    fn repeated_names_need_stronger_evidence_than_repetition_alone() {
+        let mut rows = vec![];
+        for y in [115, 235, 355] {
+            rows.push(vec![token("Zahira", 30, y, 0.99)]);
+        }
+        assert!(name_at(&rows, 30, 235));
+        for y in [115, 235, 355] {
+            for x in [330, 630] {
+                rows.push(vec![token("Zahira", x, y, 0.99)]);
+            }
+        }
+        // Participant headers and mailboxes override apparent badge geometry.
+        rows.push(vec![token("Participant", 30, 70, 0.)]);
+        rows.push(vec![token("test@example.org", 735, 235, 0.)]);
+        assert!(name_at(&rows, 30, 115));
+        assert!(name_at(&rows, 630, 235));
+    }
+
+    #[test]
+    fn high_score_badges_do_not_seed_lowercase_repeats() {
+        let mut rows = vec![];
+        for y in [90, 235] {
+            for x in [45, 345, 645] {
+                rows.push(vec![token("Planning", x, y, 0.998)]);
+            }
+        }
+        rows.push(vec![token("planning", 40, 450, 0.01)]);
+        assert!(!name_at(&rows, 45, 90));
+        assert!(!name_at(&rows, 40, 450));
+        rows.push(vec![
+            token("Yara", 45, 125, 0.99),
+            token("Haddad", 82, 125, 0.99),
+        ]);
+        rows.push(vec![token("1/5", 55, 165, 0.)]);
+        assert!(name_at(&rows, 45, 125));
+    }
+
+    #[test]
+    fn review_count_needs_both_currency_and_a_rating() {
+        let is_price = |t: &str| {
+            let words = words(t, 90.);
+            let line = OcrLine::from_words(&words);
+            metrics::price_and_rating(&line, 0..line.text.len())
+        };
+        assert!(is_price("€79,95 4,8 (315)"));
+        assert!(!is_price("7995 4.8 (315)"));
+        assert!(!is_price("$79.95 48 (315)"));
+        assert!(!is_price("$79.95 4.8 315"));
+        assert!(scan("Tel: +380 67 555 0123")
+            .iter()
+            .any(|m| m.kind == "phone"));
+    }
+}
+
+mod browser_context {
+    use super::*;
+
+    fn line(text: &str, start: u32, y: u32, score: f32) -> Vec<Word> {
+        let mut x = start;
+        text.split_whitespace()
+            .map(|s| {
+                let left = x;
+                x += 8 * s.chars().count() as u32 + 6;
+                Word {
+                    column: None,
+                    person: Some(score),
+                    text: s.into(),
+                    conf: 92.,
+                    x: left,
+                    y,
+                    right: x - 6,
+                    bottom: y + 16,
+                }
+            })
+            .collect()
+    }
+    fn detect_page(rows: &[Vec<Word>]) -> Vec<Detection> {
+        detect(rows, 1200, 760)
+    }
+
+    #[test]
+    fn acronyms_in_controls_do_not_seed_repeats() {
+        for caption in [
+            "Режим ШІ",
+            "Огляд від ШІ",
+            "AI Mode",
+            "CPU Overview",
+            "Режим VR",
+        ] {
+            let rows = [line(caption, 100, 160, 0.99), line(caption, 100, 310, 0.99)];
+            assert!(detect_page(&rows).is_empty(), "unexpected control mask");
+        }
+        let author = detect_page(&[line("Overview by SAM", 20, 100, 0.99)]);
+        assert!(author.iter().any(|d| d.kind == "name" && d.right > 132));
+        let contact = detect_page(&[line("From: LI", 20, 100, 0.99)]);
+        assert!(contact.iter().any(|d| d.kind == "name" && d.tier != "low"));
+    }
+
+    #[test]
+    fn toolbar_actions_need_window_controls() {
+        let row = line("Ask Aurora", 875, 10, 0.99);
+        assert!(!detect_page(std::slice::from_ref(&row)).is_empty());
+        let controls = [
+            row,
+            line("−", 1040, 12, 0.),
+            line("□", 1090, 10, 0.),
+            line("×", 1140, 12, 0.),
+        ];
+        assert!(detect_page(&controls).is_empty());
+        let mut lookup = controls.clone();
+        lookup[0] = line("Ask Soraya Patel", 875, 10, 0.99);
+        assert!(detect_page(&lookup)
+            .iter()
+            .any(|m| m.kind == "name" && m.x <= lookup[0][1].x && m.right >= lookup[0][2].right));
+        assert!(detect_page(&[
+            line("Anna Müller", 875, 10, 0.99),
+            line("− □ ×", 1040, 10, 0.)
+        ])
+        .iter()
+        .any(|m| m.kind == "name"));
+    }
+
+    #[test]
+    fn social_handles_keep_account_mail_distinct() {
+        let rows = [
+            line("@example_reader 3 hours ago", 30, 60, 0.),
+            line("@літо-123 2 години тому", 30, 110, 0.),
+            line("Author: @garden.news", 30, 160, 0.),
+            line("test@example.org", 30, 220, 0.),
+            line("https://social.example/@test", 30, 260, 0.),
+            line("Sample @example.org", 30, 300, 0.),
+            line("Noted @someone", 30, 340, 0.),
+        ];
+        let found = detect_page(&rows);
+        assert_eq!(
+            found
+                .iter()
+                .filter(|m| m.kind == "handle" && m.tier == "medium")
+                .count(),
+            3
+        );
+        assert_eq!(
+            found
+                .iter()
+                .filter(|m| m.kind == "handle" && m.tier == "low")
+                .count(),
+            1
+        );
+        assert!(found
+            .iter()
+            .any(|m| m.kind == "email" && m.y < 220 && m.bottom > 234));
+    }
+
+    #[test]
+    fn chat_identifiers_are_not_phone_numbers() {
+        let found = detect_page(&[
+            line("chat.example/app/#-1001234567890", 50, 45, 0.),
+            line("Phone: +380675550123", 50, 110, 0.),
+        ]);
+        assert!(found
+            .iter()
+            .any(|d| d.kind == "linkId" && d.y < 45 && d.bottom > 60));
+        assert!(found
+            .iter()
+            .any(|d| d.kind == "phone" && d.tier == "high" && d.y < 110 && d.bottom > 124));
+    }
+
+    #[test]
+    fn overlapping_ocr_crops_keep_the_full_name() {
+        let rows = [
+            line("Nord", 45, 102, 0.99),
+            line("Nordström", 52, 100, 0.99),
+            line("Amara", 200, 101, 0.99),
+        ];
+        let found = detect_page(&rows);
+        assert_eq!(found.len(), 2);
+        assert!(found
+            .iter()
+            .any(|d| d.x <= 42 && d.right >= 127 && d.tier != "low"));
+    }
+
+    #[test]
+    fn publication_credits_keep_their_protection() {
+        let rows = [
+            line("Weekend cycling guide", 450, 100, 0.),
+            line("Robin Park", 450, 127, 0.99),
+            line("256 views 2 days ago", 450, 152, 0.),
+        ];
+        let found = detect_page(&rows);
+        assert!(found.iter().any(|d| d.kind == "credit" && d.tier == "high"));
+        let plain = detect_page(&rows[1..2]);
+        assert!(plain.iter().any(|d| d.kind == "name" && d.tier == "high"));
+    }
+
+    #[test]
+    fn product_ratings_require_repetition_and_preserve_identity_cues() {
+        let mut rows = Vec::new();
+        for x in [45, 345, 645] {
+            rows.push(line("4.8 (582)", x, 172, 0.));
+        }
+        rows.push(line("Ocean Mist", 45, 145, 0.98));
+        rows.push(line("Anna Berg", 345, 145, 0.98));
+        rows.push(line("Soraya Patel", 645, 145, 0.98));
+        rows.push(line("Author", 645, 115, 0.));
+        let out = detect_page(&rows);
+        let covered = |x| {
+            out.iter()
+                .any(|d| d.kind == "name" && d.x <= x && d.right > x && d.tier != "low")
+        };
+        assert!(!covered(45));
+        assert!(covered(345) && covered(645));
+        assert!(detect_page(&[rows[0].clone(), rows[3].clone()])
+            .iter()
+            .any(|d| d.kind == "name"));
+    }
+
+    #[test]
+    fn menu_units_do_not_cancel_a_contact_or_a_name_field() {
+        let mut rows = vec![
+            line("Fresh Mint", 60, 100, 0.95),
+            line("160 ml", 60, 128, 0.),
+            line("Mirjam", 60, 240, 0.96),
+            line("220 ml", 60, 268, 0.),
+            line("mirjam@example.org", 310, 240, 0.),
+        ];
+        let out = detect_page(&rows);
+        assert!(out.iter().any(|d| d.kind == "email"));
+        assert!(out.iter().any(|d| d.kind == "name" && d.y > 200));
+        assert!(!out.iter().any(|d| d.kind == "name" && d.y < 200));
+        rows.push(line("Customer", 60, 70, 0.));
+        assert!(detect_page(&rows)
+            .iter()
+            .any(|d| d.kind == "name" && d.y < 150 && d.bottom > 100));
+    }
+
+    #[test]
+    fn repeated_transfer_states_need_bytes_and_a_separator() {
+        for (unit, expected) in [("GB", false), ("visits", true)] {
+            let rows = [130, 200, 270].map(|y| line(&format!("42 {unit} • Finished"), 30, y, 0.99));
+            assert_eq!(
+                detect_page(&rows)
+                    .iter()
+                    .any(|d| d.kind == "name" && d.right > 130),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn overlapping_mode_boxes_and_missing_controls() {
+        let mut row = line("Режим VR", 50, 230, 0.99);
+        row[0].right = row[1].x + 8;
+        assert!(detect_page(&[row]).is_empty());
+        let mut rows = vec![line("Ask Nova", 850, 15, 0.99), line("×", 1100, 15, 0.)];
+        assert!(!detect_page(&rows).is_empty());
+        rows.push(line("docs.example/view", 120, 65, 0.));
+        assert!(detect_page(&rows).is_empty());
+    }
+
+    #[test]
+    fn numeric_series_needs_both_regular_steps_and_comment_context() {
+        for (s, expected) in [
+            ("#0149 16 25 36 49", false),
+            ("// 14 22 30 38 46", false),
+            ("// 04 12 20 28 36", true),
+            ("#0149 16 25 34 49", true),
+            ("0149 16 25 36 49", true),
+            ("Phone: 0149 16 25 36 49", true),
+        ] {
+            assert_eq!(
+                detect_page(&[line(s, 50, 60, 0.)])
+                    .iter()
+                    .any(|d| d.kind == "phone"),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn update_time_alone_does_not_hide_an_author() {
+        let mut rows = vec![
+            line("Soraya", 350, 210, 0.98),
+            line("Updated 3 hours ago", 700, 210, 0.),
+        ];
+        assert!(detect_page(&rows).iter().any(|d| d.kind == "name"));
+        rows.push(line("Science", 490, 210, 0.95));
+        rows.push(line("2 answers", 350, 268, 0.));
+        assert!(!detect_page(&rows).iter().any(|d| d.kind == "name"));
+        rows.push(line("Participant", 350, 180, 0.));
+        assert!(detect_page(&rows)
+            .iter()
+            .any(|d| d.kind == "name" && d.x <= 350 && d.right > 350));
+    }
+
+    #[test]
+    fn repeated_area_codes_are_not_catalog_ratings() {
+        let mut rows = Vec::new();
+        for (x, name) in [(50, "Zoya Rana"), (380, "Keiko Mori"), (710, "Ravi Nath")] {
+            rows.push(line(name, x, 100, 0.98));
+            rows.push(line("+380 (00) 123-45-67", x, 142, 0.));
+        }
+        let found = detect_page(&rows);
+        assert_eq!(found.iter().filter(|m| m.kind == "name").count(), 3);
+        assert_eq!(found.iter().filter(|m| m.kind == "phone").count(), 3);
+    }
+
+    #[test]
+    fn account_context_preserves_digit_heavy_handles() {
+        let rows = [
+            line("User: @1234x5678", 40, 60, 0.),
+            line("@1234x5678 2 hours ago", 40, 120, 0.),
+            line("Phone: @1234x5678", 40, 180, 0.),
+        ];
+        let found = detect_page(&rows);
+        assert_eq!(
+            found
+                .iter()
+                .filter(|m| m.kind == "handle" && m.tier == "medium")
+                .count(),
+            2
+        );
+        assert!(!found.iter().any(|m| m.y > 160));
+    }
+
+    #[test]
+    fn stacked_contact_takes_priority_over_price_like_metadata() {
+        let mut rows = vec![
+            line("Elif Deniz", 55, 120, 0.99),
+            line("elif@example.org", 55, 147, 0.),
+        ];
+        for x in [55, 355, 655] {
+            rows.push(line("4.2 (48)", x, 174, 0.));
+        }
+        let out = detect_page(&rows);
+        assert!(out
+            .iter()
+            .any(|m| m.kind == "name" && m.x <= 55 && m.tier == "high"));
+        assert!(out.iter().any(|m| m.kind == "email"));
+    }
+
+    #[test]
+    fn repeated_title_requires_an_address_and_navigation() {
+        let mut rows = vec![
+            line("Harbor", 36, 14, 0.99),
+            line("Harbor", 42, 110, 0.99),
+            line("Home", 260, 110, 0.),
+            line("Explore", 350, 110, 0.),
+        ];
+        let named = |rows: &[Vec<Word>]| {
+            detect_page(rows)
+                .iter()
+                .filter(|m| m.kind == "name" && m.x < 80)
+                .count()
+        };
+        assert_eq!(named(&rows), 2);
+        rows.push(line("guide.example/explore", 200, 62, 0.));
+        assert_eq!(named(&rows), 0);
+        rows.push(line("hello@example.org", 540, 110, 0.));
+        assert!(named(&rows) >= 1);
+    }
+
+    #[test]
+    fn clock_column_does_not_exclude_people_or_flight_contacts() {
+        let mut rows = vec![line("Destination", 400, 70, 0.)];
+        for (j, title) in ["Firenze", "Napoli", "Padova"].iter().enumerate() {
+            let y = 116 + 48 * j as u32;
+            rows.push(line("11:45", 60, y, 0.));
+            rows.push(line(title, 400, y, 0.99));
+            rows.push(line("Ravi", 710, y, 0.99));
+        }
+        let out = detect_page(&rows);
+        assert!(!out
+            .iter()
+            .any(|m| m.kind == "name" && (390..410).contains(&m.x) && m.y > 95));
+        assert_eq!(
+            out.iter().filter(|m| m.kind == "name" && m.x > 680).count(),
+            3
+        );
+        rows[0] = line("Participant", 400, 70, 0.);
+        assert!(detect_page(&rows)
+            .iter()
+            .any(|m| m.x > 390 && m.x < 410 && m.y > 95));
+    }
+
+    #[test]
+    fn swatches_require_matching_codes_and_preserve_labeled_contacts() {
+        let mut rows = Vec::new();
+        for (j, text) in ["Indigo", "Marigold", "Lavender", "Lilac"]
+            .iter()
+            .enumerate()
+        {
+            let x = 32 + 240 * j as u32;
+            rows.push(line(text, x, 310, 0.99));
+            rows.push(line("#A357BC", x, 348, 0.));
+        }
+        assert!(!detect_page(&rows).iter().any(|m| m.kind == "name"));
+        rows.push(line("User", 32, 276, 0.));
+        rows.push(line("lavender@example.org", 512, 330, 0.));
+        let out = detect_page(&rows);
+        assert!(out
+            .iter()
+            .any(|m| m.kind == "name" && m.x < 35 && m.bottom > 310));
+        assert!(out
+            .iter()
+            .any(|m| m.kind == "name" && m.x > 500 && m.bottom > 310));
+    }
+
+    #[test]
+    fn repeated_measurements_need_context_and_keep_contacts() {
+        let mut rows = Vec::new();
+        for (j, text) in ["Fern", "Poppy", "Clover", "Aster"].iter().enumerate() {
+            let x = 32 + 220 * j as u32;
+            rows.push(line(text, x, 305, 0.99));
+            rows.push(line("120 ml", x, 343, 0.));
+        }
+        assert!(!detect_page(&rows).iter().any(|m| m.kind == "name"));
+        rows.push(line("User", 32, 271, 0.));
+        rows.push(line("clover@example.org", 472, 322, 0.));
+        let contacts = detect_page(&rows);
+        assert!(contacts
+            .iter()
+            .any(|m| m.kind == "name" && m.x < 35 && m.bottom > 305));
+        assert!(contacts
+            .iter()
+            .any(|m| m.kind == "name" && m.x > 460 && m.bottom > 305));
+        let isolated = &rows[..2];
+        assert!(detect_page(isolated).iter().any(|m| m.kind == "name"));
+    }
+
+    #[test]
+    fn map_list_needs_several_distances_and_respects_identity_fields() {
+        let mut rows = vec![];
+        for (j, place) in ["Sunset", "Harbour", "Highlands", "Lakeside"]
+            .iter()
+            .enumerate()
+        {
+            let y = 105 + 48 * j as u32;
+            rows.push(line(place, 80, y, 0.98));
+            rows.push(line("2.4 km", 520, y, 0.));
+        }
+        assert!(!detect_page(&rows).iter().any(|m| m.kind == "name"));
+        rows.push(line("Participant", 80, 60, 0.));
+        assert_eq!(
+            detect_page(&rows)
+                .iter()
+                .filter(|m| m.kind == "name" && m.y > 85)
+                .count(),
+            4
+        );
+    }
+
+    #[test]
+    fn track_times_do_not_suppress_a_byline() {
+        let mut rows = vec![
+            line("Queue", 700, 60, 0.),
+            line("Twilight echoes", 50, 230, 0.98),
+            line("01:22", 50, 270, 0.),
+            line("04:51", 250, 270, 0.),
+        ];
+        for y in [100, 150, 200, 250] {
+            rows.push(line("03:55", 900, y, 0.));
+        }
+        assert!(!detect_page(&rows)
+            .iter()
+            .any(|m| m.kind == "name" && m.y > 210 && m.x < 100));
+        rows[1] = line("Author: Mirjam", 50, 230, 0.98);
+        assert!(detect_page(&rows)
+            .iter()
+            .any(|m| m.kind == "name" && m.y > 210 && m.right > 125));
+    }
+}

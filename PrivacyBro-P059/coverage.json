@@ -1,0 +1,30 @@
+{
+  "screens": [
+    {
+      "full": 784,
+      "extra": 0,
+      "targets": 829,
+      "controls": 337,
+      "clear": 337
+    },
+    {
+      "full": 829,
+      "extra": 27,
+      "targets": 829,
+      "controls": 337,
+      "clear": 311
+    }
+  ],
+  "texts": [
+    {
+      "full": 1039,
+      "targets": 1080,
+      "hits": 1041
+    },
+    {
+      "full": 1064,
+      "targets": 1080,
+      "hits": 1130
+    }
+  ]
+}

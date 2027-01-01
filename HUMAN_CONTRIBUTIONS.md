@@ -158,3 +158,87 @@ The user requested lower memory across all three modes with unchanged speed and 
 ## P053.3 · Screenshot latency
 
 The user prioritized reducing screenshot latency. Codex selected the scheduling changes and verification method. No human timing or visual review of this revision is recorded.
+
+## P053.4 · Screenshot speed
+
+The user requested a GitHub checkpoint first, set the sub-second median target and required unchanged coverage on 153 screenshots. Codex selected the input method and scheduling changes. No human inspection of this revision or timing review was recorded.
+
+## P054 · Windows region capture
+
+The user proposed a two-press workflow with ordinary paste and requested a Windows tray, global shortcuts, region capture, floating preview and three workflows with Quick Review as default. Codex chose the conflict fallback, cancellation behavior and handling of optional suggestions. No human review of the live desktop interaction has been recorded.
+
+## P054.1 · Windows startup
+
+The user requested startup without a terminal. No human verification is recorded.
+
+## P054.2 · Clean region selection
+
+The user identified the size marker and green lines in the output and asked for smoother capture with the existing shortcut. Codex selected the frozen-frame design and temporary memory tradeoff. No human review of the updated build has been recorded.
+
+## P054.3 · False positives in performance tables
+
+The user supplied a marked screenshot and identified ordinary interface text and numbers as false positives. Codex diagnosed the issue, chose the layout checks and verified the development build with automated tests. Human review of this build is pending.
+
+## P054.4 · Empty table cells in screenshots
+
+The user supplied the marked screenshot, confirmed the false detections and requested a restart. Codex investigated the duplicate highlights, chose the matching conditions and ran verification. No human assessment of the new build is recorded.
+
+## P055 · Everyday screens without private data
+
+The user requested new screenshots of everyday apps and websites without private data to measure false detections. Codex chose the sample size, languages, interface categories, examples and scoring method. No human validation of the generated corpus or annotations is recorded.
+
+## P056 · Distinguishing interface labels from people
+
+The user proposed using the role of a headline or interface label to distinguish it from a person's name, and requested retaining prior coverage. Codex chose the geometric and contextual checks and ran the automated verification. No human assessment of the new detections is recorded.
+
+## P057 · Browser controls and social context
+
+The user shared five field-test examples and asked for contextual fixes with a focused check. Codex chose the safeguards for handles, link identifiers and publication credits. No human review of the P057 build is recorded.
+
+## P057 fresh benchmark of 100 screenshots (2026-12-31)
+
+The project owner requested 100 new realistic app and website screenshots without private information to evaluate P057. Codex created the fixtures, executed the benchmark and checked the report. No human review of this new batch has been recorded.
+
+## P058 | Context for everyday screenshots (2026-12-31)
+
+The project owner chose the P058 objective, requested a direct comparison and raised the risk of endless tuning. Codex implemented the rules, automated tests, scanner comparisons and local report. No human review of the revised build or of the results is recorded here.
+
+## P059 | New UI layouts and independent checks (2026-12-31)
+
+The project owner questioned whether coverage alone captured improvements and requested a fresh screenshot batch with broader reporting. Codex chose the sample split, authored the synthetic layouts and tests, implemented the changes, and ran the checks. No manual review by the project owner is claimed.
+
+## P060 | Offline contextual features and training data (2026-12-31)
+
+The owner chose to build local contextual features and training data, prioritized speed and coverage, and asked about CPU and token costs. Codex designed the split, implemented the extractors and checks, and generated the dataset. No human label review, classifier training or user testing of P060 has been recorded.
+
+## P061 | 2026-12-31 | Local name classifiers
+
+The project owner requested a three-model local comparison, prioritized preserving coverage and asked for a plain-language explanation. Codex implemented and tested the experiment. No human verification of labels, deployment approval or human performance measurements are recorded for P061.
+
+## P062 | 2026-12-31 | Frozen ensemble evaluation
+
+The project owner specified the new batch size and required a comparison of false alarms, coverage, speed and RAM. Codex created and tested the fixtures. No new human label review or field testing recorded.
+
+## P063 | 2027-01-01 | Personal protection
+
+The project owner proposed voluntary local enrollment of personal names and selected other details, keeping broad structured checks and making general name detection opt-in. Codex implemented the feature and ran automated checks. A human usability review, real personal enrollment and independent evaluation have not been recorded.
+
+## P063 | 2027-01-01 | Local profile behavior check
+
+The project owner supplied the settings and requested ten screenshot and fifty text checks. Codex generated and scored the examples. No independent human review was recorded.
+
+## P064 | 2027-01-01 | Personal matching variants
+
+The owner selected the personal protection features and requested a comparison on the previous profile cases. Codex designed the matching rules and executed the checks. No independent human evaluation or change to the saved profile is recorded.
+
+## P064 | 2027-01-01 | Profile save correction
+
+The owner reported missing settings after an explicit save. Codex reproduced one way a stale instance could undo a successful save and verified the fix. No edit history exists to establish the precise sequence of the original event. No subsequent human validation is recorded.
+
+## P064 | 2027-01-01 | Windows editor recovery
+
+The owner reported a white editor alongside a working review preview and supplied a screenshot. That observation led to separate checks of the two windows. Codex implemented and tested the recovery. Human verification of the repaired build is still pending.
+
+## P064 | 2027-01-01 | GitHub checkpoint
+
+The owner requested a GitHub checkpoint and advice on the next milestone. No new user acceptance test or approval of a future milestone is recorded here.

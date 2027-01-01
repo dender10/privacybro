@@ -214,7 +214,7 @@ fn load(path: &Path) -> Mode {
         .unwrap_or_default()
 }
 
-fn persist(path: &Path, mode: Mode) -> std::io::Result<()> {
+pub(crate) fn persist(path: &Path, mode: impl Serialize) -> std::io::Result<()> {
     fs::create_dir_all(path.parent().unwrap())?;
     let tmp = path.with_extension(format!("{}.tmp", std::process::id()));
     fs::write(&tmp, serde_json::to_vec(&mode)?)?;

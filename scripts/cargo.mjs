@@ -13,6 +13,8 @@ if (existsSync(resolve(bin, 'gcc.exe'))) {
 if (process.argv[2] === 'test') {
   process.env.RUST_MIN_STACK ??= '8388608'
   args.push('--', '--test-threads=1')
+  if (process.argv.includes('--capture')) args.push('--ignored', '--exact', 'desktop_test::capture_flow::tray_and_overlay')
+  if (process.argv.includes('--recovery')) args.push('--ignored', '--exact', 'desktop_test::capture_flow::recover_editor')
   if (process.argv.includes('--memory')) args.push('--ignored', '--exact', 'desktop_test::memory_modes')
 }
 const result = spawnSync('cargo', args, { stdio: 'inherit' })

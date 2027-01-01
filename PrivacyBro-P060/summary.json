@@ -1,0 +1,238 @@
+{
+  "version": "P060",
+  "screens": {
+    "excluded": {
+      "unverified": 2104,
+      "partial_or_other": 25
+    },
+    "features": [
+      "aspect",
+      "capitals",
+      "column_peers",
+      "confidence_min",
+      "given_tokens",
+      "initials",
+      "joined",
+      "letters",
+      "lowercase_repeats",
+      "nearby_amount",
+      "nearby_email",
+      "nearby_handle",
+      "nearby_icons",
+      "nearby_label",
+      "nearby_link",
+      "nearby_numbers",
+      "nearby_percent",
+      "nearby_phone",
+      "nearby_time",
+      "numeric_below",
+      "numeric_peers",
+      "person_max",
+      "person_mean",
+      "preceding_colon",
+      "relative_height",
+      "repeated",
+      "same_row",
+      "short_peers",
+      "similar_width_peers",
+      "surname_tokens",
+      "upper_tokens",
+      "words"
+    ],
+    "splits": {
+      "train": {
+        "sources": 245,
+        "represented": 219,
+        "groups": [
+          "Challenge",
+          "Complex",
+          "Context",
+          "Holdout",
+          "Identity",
+          "Probes",
+          "Samples",
+          "Scenes",
+          "board",
+          "calendar",
+          "chat",
+          "clock",
+          "code",
+          "editor",
+          "files",
+          "fonts",
+          "forum",
+          "gallery",
+          "guide",
+          "launcher",
+          "learning",
+          "map",
+          "palette",
+          "plans",
+          "plants",
+          "search",
+          "status",
+          "translation",
+          "video",
+          "weather"
+        ],
+        "rows": 2826,
+        "names": 161,
+        "non_names": 2665,
+        "evidence": {
+          "ink": 161,
+          "control": 5,
+          "clean": 2660
+        },
+        "active_names": 160,
+        "active_non_names": 0,
+        "historical_negatives": 103
+      },
+      "validation": {
+        "sources": 80,
+        "represented": 80,
+        "groups": [
+          "Stress",
+          "Unseen",
+          "article",
+          "audio",
+          "metrics",
+          "settings"
+        ],
+        "rows": 1179,
+        "names": 37,
+        "non_names": 1142,
+        "evidence": {
+          "ink": 37,
+          "control": 2,
+          "clean": 1140
+        },
+        "active_names": 37,
+        "active_non_names": 0,
+        "historical_negatives": 27
+      },
+      "test": {
+        "sources": 88,
+        "represented": 83,
+        "groups": [
+          "Finale",
+          "Frontier",
+          "catalog",
+          "converter",
+          "departures",
+          "events"
+        ],
+        "rows": 1040,
+        "names": 45,
+        "non_names": 995,
+        "evidence": {
+          "ink": 45,
+          "clean": 995
+        },
+        "active_names": 45,
+        "active_non_names": 8,
+        "historical_negatives": 42
+      }
+    }
+  },
+  "text": {
+    "excluded": {
+      "unverified": 1958,
+      "partial_or_other": 191
+    },
+    "features": [
+      "capitals",
+      "followed_by_colon",
+      "greeting",
+      "in_quotes",
+      "initials",
+      "joined",
+      "letters",
+      "line_end",
+      "line_start",
+      "lowercase_repeats",
+      "nearby_amount",
+      "nearby_email",
+      "nearby_handle",
+      "nearby_label",
+      "nearby_link",
+      "nearby_numbers",
+      "nearby_percent",
+      "nearby_phone",
+      "nearby_time",
+      "numeric_peers",
+      "preceding_colon",
+      "repeated",
+      "row_separators",
+      "same_row",
+      "short_peers",
+      "upper_tokens",
+      "words"
+    ],
+    "splits": {
+      "train": {
+        "sources": 300,
+        "represented": 246,
+        "groups": [
+          "P039",
+          "P040",
+          "P041",
+          "P044"
+        ],
+        "rows": 471,
+        "names": 272,
+        "non_names": 199,
+        "evidence": {
+          "exact": 272,
+          "control": 195,
+          "extra": 4
+        },
+        "active_names": 264,
+        "active_non_names": 21,
+        "historical_negatives": 0
+      },
+      "validation": {
+        "sources": 120,
+        "represented": 95,
+        "groups": [
+          "P043"
+        ],
+        "rows": 190,
+        "names": 102,
+        "non_names": 88,
+        "evidence": {
+          "exact": 102,
+          "control": 86,
+          "extra": 2
+        },
+        "active_names": 100,
+        "active_non_names": 15,
+        "historical_negatives": 0
+      },
+      "test": {
+        "sources": 120,
+        "represented": 72,
+        "groups": [
+          "P050"
+        ],
+        "rows": 226,
+        "names": 75,
+        "non_names": 151,
+        "evidence": {
+          "exact": 75,
+          "control": 151
+        },
+        "active_names": 75,
+        "active_non_names": 0,
+        "historical_negatives": 0
+      }
+    }
+  },
+  "offline_ms": {
+    "median": 0.1344,
+    "p95": 0.4519799999999997
+  },
+  "verified": {
+    "screens": 413,
+    "texts": 540
+  }
+}

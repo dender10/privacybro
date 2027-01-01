@@ -8,8 +8,9 @@ import sys
 
 from p052 import prepare, work, root, cargo, env
 
-old = root / ".checks/p0533"
-output = root / "PrivacyBro-Performance-P053.3"
+revision = "4" if "--p0534" in sys.argv else "3"
+old = root / f".checks/p053{revision}"
+output = root / f"PrivacyBro-Performance-P053.{revision}"
 
 
 def build():
@@ -86,7 +87,7 @@ def report():
     sample = rng.integers(153, size=(10000,153))
     diffs = (after[sample].sum(axis=1)/before[sample].sum(axis=1)-1)*100
     low, high = np.percentile(diffs,[2.5,97.5])
-    lines = ["# P053.3 · Warm screenshot latency", "",
+    lines = [f"# P053.{revision} · Warm screenshot latency", "",
              "Both scanners produced the saved P053.2 masks for all 153 synthetic screenshots. "
              "This includes coordinates, categories, review tiers and continuation boxes. "
              "The original pixel scores therefore remain 784/829 default and 829/829 with suggestions, "
@@ -98,6 +99,8 @@ def report():
                          ("Slowest ms",max)]:
         a,b = metric(before), metric(after)
         lines.append(f"| {name} | {a:.2f} | {b:.2f} | {100*(b/a-1):+.1f}% |")
+    scoring_note = ("Some scoring now overlaps OCR retries, so the individual stage timers have changed meaning. "
+                    if revision == "3" else "Both versions overlap name scoring with OCR retries. ")
     lines.extend(["",f"{faster} of 153 screenshots were faster. The paired bootstrap 95% interval for "
                   f"total time change was {low:+.1f}% to {high:+.1f}% (10,000 resamples, seed 533). "
                   "It describes document variation within one run. Machine load and temperature were uncontrolled.",
@@ -106,12 +109,24 @@ def report():
                   "The release Rust scanner alternated which version went first for each image. "
                   "Each worker scanned one extra warm-up image. Timings include IPC, decoding, OCR, "
                   "name scoring and mask generation. They exclude file reads, app startup, rendering and export. "
-                  "Some scoring now overlaps OCR retries, so the individual stage timers have changed meaning. "
-                  "The timings measure one scan at a time and do not predict concurrent throughput.", "",
+                  + scoring_note + "The timings measure one scan at a time and do not predict concurrent throughput.", "",
                   "Run `scripts/p0533.py --snapshot` with the prepared Python environment before editing the worker. "
                   "Run `scripts/p0533.py` afterwards. The snapshot under `.checks` contains only worker source. "
                   "Use `--report` to summarize the saved timings. See [P053.2](../PrivacyBro-Performance-P053.2/P053.2.md) for the pixel scoring baseline."])
-    (output/"P053.3.md").write_text("\n".join(lines)+"\n",encoding="utf8",newline="\n")
+    if revision == "4":
+        position = lines.index("## Method")
+        lines[position:position] = [
+            f"{sum(before < 1000)} of 153 scans finished under one second before and "
+            f"{sum(after < 1000)} afterwards.", "",
+            "P053.3 had a 1,400 ms median in a previous session. Both versions ran faster here. "
+            "Only the alternating comparison above estimates the effect of this change. "
+            "On dense contact images the new worker can keep an extra English reader in memory. "
+            "This run did not benchmark memory or startup.", ""]
+        lines[-1] = ("The baseline was commit `222e8cc`. Use `scripts/p0533.py --p0534 --snapshot` with the "
+                     "P053.3 worker files before applying the changes. Then run `scripts/p0533.py --p0534` "
+                     "with P053.4. Add `--report` to read saved timings. The snapshot includes only worker "
+                     "source. See [P053.2](../PrivacyBro-Performance-P053.2/P053.2.md) for pixel scores.")
+    (output/f"P053.{revision}.md").write_text("\n".join(lines)+"\n",encoding="utf8",newline="\n")
     print("\n".join(lines[4:12]))
 
 

@@ -110,13 +110,15 @@ def serve():
         data = stream.read(size)
         if len(data) != size:
             return
+        # 0x88 marks a personal-only PNG. Neither tag can start UTF-8 text.
+        personal = data.startswith(b"\x88PNG\r\n\x1a\n")
+        if personal:
+            data = b"\x89" + data[1:]
         if size == 0 or data.startswith(b"\x89PNG\r\n\x1a\n"):
-            if not size and model.session is None:
-                model.load(threads=text_threads())
             if images is None:
                 from ocr import ImageScanner
                 images = ImageScanner()
-            result = images.request(data, model) if size else True
+            result = images.request(data, None if personal else model) if size else True
         elif size <= 1_200_005:
             result = text_request(model, data)
         else:

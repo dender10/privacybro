@@ -21,11 +21,62 @@
     <button data-paste><i data-lucide="clipboard"></i><span data-t="paste"></span></button>
   </div>
   <span class="local"><i data-lucide="lock-keyhole"></i><span data-t="local"></span></span>
+  <button id="profileSettings" data-title="profileTitle" aria-haspopup="dialog" aria-controls="profileDialog">
+    <i data-lucide="user-round"></i><span data-t="profileButton"></span>
+  </button>
+  <button id="captureSettings" data-title="captureTitle" aria-haspopup="dialog" aria-controls="workflowDialog" hidden>
+    <i data-lucide="scan"></i><span id="workflowLabel"></span>
+  </button>
   <button id="engineSettings" data-title="engineSettings" aria-haspopup="dialog" aria-controls="engineDialog">
     <i data-lucide="gauge"></i><span id="modeLabel"></span>
   </button>
   <div class="switch" id="languages"><button lang="en">EN</button><button lang="uk">УКР</button></div>
 </header>
+<dialog id="profileDialog" aria-labelledby="profileTitle">
+  <form id="profileForm" autocomplete="off" spellcheck="false">
+    <h2 id="profileTitle"><i data-lucide="lock-keyhole"></i><span data-t="profileTitle"></span></h2>
+    <p data-t="profileIntro"></p>
+    <div class="profileGrid">
+      <label><span data-t="profileNames"></span><textarea name="names" rows="2"></textarea></label>
+      <label><span data-t="profilePhones"></span><textarea name="phones" rows="2"></textarea></label>
+      <label class="wide"><span data-t="profileAddresses"></span><textarea name="addresses" rows="2"></textarea></label>
+      <label><span data-t="profileHandles"></span><textarea name="usernames" rows="2"></textarea></label>
+      <label><span data-t="profileCustom"></span><textarea name="custom" rows="2"></textarea></label>
+    </div>
+    <label class="profileToggle">
+      <input type="checkbox" name="generalNames">
+      <span><strong data-t="generalNames"></strong><small data-t="generalHint"></small></span>
+    </label>
+    <small data-t="profileScope"></small>
+    <p id="profileError" role="alert" hidden></p>
+    <div class="modeActions">
+      <button type="button" id="deleteProfile" data-t="deleteProfile"></button>
+      <button type="button" id="cancelProfile" data-t="cancel"></button>
+      <button class="primary" id="saveProfile" data-t="saveMode"></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="workflowDialog" aria-labelledby="workflowTitle">
+  <form id="workflowForm">
+    <h2 id="workflowTitle" data-t="captureTitle"></h2>
+    <div class="shortcutLine"><span data-t="captureRegion"></span><kbd id="shortcutLabel"></kbd></div>
+    <small id="shortcutConflict" data-t="shortcutConflict" hidden></small>
+    <fieldset aria-labelledby="workflowTitle">
+      <label><input type="radio" name="workflow" value="quickReview" checked>
+        <span><strong data-t="quickReview"></strong><em data-t="modeDefault"></em><small data-t="quickDetails"></small></span></label>
+      <label><input type="radio" name="workflow" value="automatic">
+        <span><strong data-t="automatic"></strong><small data-t="autoDetails"></small></span></label>
+      <label><input type="radio" name="workflow" value="manual">
+        <span><strong data-t="manualWorkflow"></strong><small data-t="manualDetails"></small></span></label>
+    </fieldset>
+    <small data-t="trayHint"></small>
+    <p id="workflowError" role="alert" data-t="modeError" hidden></p>
+    <div class="modeActions">
+      <button type="button" id="cancelWorkflow" data-t="cancel"></button>
+      <button class="primary" id="saveWorkflow" data-t="saveMode"></button>
+    </div>
+  </form>
+</dialog>
 <dialog id="engineDialog" aria-labelledby="engineTitle">
   <form id="engineForm">
     <h2 id="engineTitle" data-t="engineSettings"></h2>
@@ -55,6 +106,7 @@
       <button class="primary" data-open><i data-lucide="folder-open"></i><span data-t="openImage"></span></button>
       <button data-paste><i data-lucide="clipboard"></i><span data-t="paste"></span><kbd>Ctrl V</kbd></button>
     </div>
+    <button id="captureRegion" class="link" hidden><i data-lucide="scan"></i><span data-t="captureRegion"></span><kbd id="captureKey"></kbd></button>
     <div class="formats">PNG <b>·</b> JPG <b>·</b> WebP</div>
     <div class="examples">
       <button class="link" id="sample"><i data-lucide="image"></i><span data-t="sample"></span></button>
@@ -128,6 +180,6 @@
   </aside>
 </main>
 <div id="toast" role="alert" hidden></div>
-<script type="module" src="/main.ts"></script>
+<script type="module" src="/entry.ts"></script>
 </body>
 </html>

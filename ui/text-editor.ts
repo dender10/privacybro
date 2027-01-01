@@ -263,7 +263,8 @@ export function attachTextEditor(toast: (key: Key) => void) {
       if (atStart !== revision) return
       items = selections(text,matches)
       failed = false
-    } catch {
+    } catch (error) {
+      if (error === 'profile') toast('profileLocked')
       if (atStart !== revision) return
       items = []
       failed = true

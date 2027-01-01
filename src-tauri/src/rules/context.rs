@@ -408,6 +408,7 @@ pub(super) fn measurement(label: &str) -> bool {
 }
 
 pub(super) struct Context<'a> {
+    pub metrics: Option<super::metrics::Grid>,
     captions: Vec<(&'a Word, &'a Word, Field, bool)>,
     words: Vec<&'a Word>,
     headings: Vec<(&'a Word, &'a Word, Field)>,
@@ -449,6 +450,7 @@ impl<'a> Context<'a> {
             })
             .collect();
         Self {
+            metrics: super::metrics::Grid::find(sections),
             captions,
             headings,
             words: sections

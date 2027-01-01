@@ -1,0 +1,668 @@
+[
+  {
+    "file": "01-processes-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "01-processes-uk.png",
+    "masks": [
+      {
+        "bottom": 169,
+        "kind": "name",
+        "right": 744,
+        "tier": "medium",
+        "x": 706,
+        "y": 151
+      },
+      {
+        "bottom": 170,
+        "kind": "name",
+        "right": 881,
+        "tier": "medium",
+        "x": 822,
+        "y": 151
+      },
+      {
+        "bottom": 225,
+        "kind": "name",
+        "right": 122,
+        "tier": "medium",
+        "x": 29,
+        "y": 201
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "02-resources-en.png",
+    "masks": [
+      {
+        "bottom": 226,
+        "kind": "name",
+        "right": 134,
+        "tier": "high",
+        "x": 29,
+        "y": 199
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "02-resources-uk.png",
+    "masks": [
+      {
+        "bottom": 169,
+        "kind": "name",
+        "right": 744,
+        "tier": "medium",
+        "x": 706,
+        "y": 151
+      },
+      {
+        "bottom": 170,
+        "kind": "name",
+        "right": 881,
+        "tier": "medium",
+        "x": 822,
+        "y": 151
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "03-sound-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "03-sound-uk.png",
+    "masks": [
+      {
+        "bottom": 325,
+        "kind": "name",
+        "right": 353,
+        "tier": "medium",
+        "x": 317,
+        "y": 302
+      },
+      {
+        "bottom": 320,
+        "kind": "name",
+        "right": 887,
+        "tier": "medium",
+        "x": 814,
+        "y": 302
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "04-display-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "04-display-uk.png",
+    "masks": [
+      {
+        "bottom": 39,
+        "kind": "name",
+        "right": 119,
+        "tier": "medium",
+        "x": 52,
+        "y": 17
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "05-files-en.png",
+    "masks": [
+      {
+        "bottom": 174,
+        "kind": "name",
+        "right": 672,
+        "tier": "high",
+        "x": 614,
+        "y": 159
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "05-files-uk.png",
+    "masks": [
+      {
+        "bottom": 260,
+        "kind": "name",
+        "right": 410,
+        "tier": "medium",
+        "x": 346,
+        "y": 245
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "06-archive-en.png",
+    "masks": [
+      {
+        "bottom": 176,
+        "kind": "name",
+        "right": 665,
+        "tier": "high",
+        "x": 605,
+        "y": 158
+      },
+      {
+        "bottom": 438,
+        "kind": "name",
+        "right": 879,
+        "tier": "medium",
+        "x": 851,
+        "y": 420
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "06-archive-uk.png",
+    "masks": [
+      {
+        "bottom": 222,
+        "kind": "name",
+        "right": 395,
+        "tier": "high",
+        "x": 317,
+        "y": 200
+      },
+      {
+        "bottom": 438,
+        "kind": "name",
+        "right": 901,
+        "tier": "medium",
+        "x": 873,
+        "y": 420
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "07-board-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "07-board-uk.png",
+    "masks": [
+      {
+        "bottom": 118,
+        "kind": "name",
+        "right": 132,
+        "tier": "medium",
+        "x": 27,
+        "y": 81
+      },
+      {
+        "bottom": 156,
+        "kind": "name",
+        "right": 426,
+        "tier": "medium",
+        "x": 354,
+        "y": 133
+      },
+      {
+        "bottom": 150,
+        "kind": "name",
+        "right": 740,
+        "tier": "medium",
+        "x": 681,
+        "y": 134
+      },
+      {
+        "bottom": 212,
+        "kind": "name",
+        "right": 113,
+        "tier": "medium",
+        "x": 60,
+        "y": 194
+      },
+      {
+        "bottom": 212,
+        "kind": "name",
+        "right": 439,
+        "tier": "medium",
+        "x": 387,
+        "y": 194
+      },
+      {
+        "bottom": 212,
+        "kind": "name",
+        "right": 766,
+        "tier": "medium",
+        "x": 713,
+        "y": 194
+      },
+      {
+        "bottom": 395,
+        "kind": "name",
+        "right": 113,
+        "tier": "medium",
+        "x": 60,
+        "y": 377
+      },
+      {
+        "bottom": 395,
+        "kind": "name",
+        "right": 439,
+        "tier": "medium",
+        "x": 387,
+        "y": 377
+      },
+      {
+        "bottom": 395,
+        "kind": "name",
+        "right": 766,
+        "tier": "medium",
+        "x": 713,
+        "y": 377
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "08-study-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "08-study-uk.png",
+    "masks": [
+      {
+        "bottom": 156,
+        "kind": "name",
+        "right": 426,
+        "tier": "medium",
+        "x": 354,
+        "y": 133
+      },
+      {
+        "bottom": 150,
+        "kind": "name",
+        "right": 740,
+        "tier": "medium",
+        "x": 682,
+        "y": 134
+      },
+      {
+        "bottom": 267,
+        "kind": "name",
+        "right": 439,
+        "tier": "medium",
+        "x": 373,
+        "y": 239
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "09-music-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "09-music-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "10-sounds-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "10-sounds-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "11-translation-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "11-translation-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "12-dictionary-en.png",
+    "masks": [
+      {
+        "bottom": 327,
+        "kind": "name",
+        "right": 107,
+        "tier": "medium",
+        "x": 47,
+        "y": 303
+      },
+      {
+        "bottom": 327,
+        "kind": "name",
+        "right": 575,
+        "tier": "medium",
+        "x": 515,
+        "y": 303
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "12-dictionary-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "13-timer-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "13-timer-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "14-focus-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "14-focus-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "15-assistant-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "15-assistant-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "16-comparison-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "16-comparison-uk.png",
+    "masks": [
+      {
+        "bottom": 278,
+        "kind": "name",
+        "right": 522,
+        "tier": "medium",
+        "x": 481,
+        "y": 255
+      },
+      {
+        "bottom": 368,
+        "kind": "name",
+        "right": 167,
+        "tier": "medium",
+        "x": 91,
+        "y": 348
+      },
+      {
+        "bottom": 422,
+        "kind": "name",
+        "right": 170,
+        "tier": "medium",
+        "x": 90,
+        "y": 395
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "17-shop-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "17-shop-uk.png",
+    "masks": [
+      {
+        "bottom": 539,
+        "kind": "name",
+        "right": 465,
+        "tier": "medium",
+        "x": 404,
+        "y": 516
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "18-catalog-en.png",
+    "masks": [
+      {
+        "bottom": 561,
+        "kind": "phone",
+        "right": 174,
+        "tier": "low",
+        "x": 46,
+        "y": 541
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "18-catalog-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "19-search-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "19-search-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "20-help-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "20-help-uk.png",
+    "masks": [
+      {
+        "bottom": 93,
+        "kind": "name",
+        "right": 145,
+        "tier": "medium",
+        "x": 69,
+        "y": 69
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "21-recipe-en.png",
+    "masks": [
+      {
+        "bottom": 456,
+        "kind": "name",
+        "right": 149,
+        "tier": "medium",
+        "x": 79,
+        "y": 436
+      },
+      {
+        "bottom": 506,
+        "kind": "name",
+        "right": 531,
+        "tier": "medium",
+        "x": 460,
+        "y": 479
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "21-recipe-uk.png",
+    "masks": [
+      {
+        "bottom": 462,
+        "kind": "name",
+        "right": 155,
+        "tier": "medium",
+        "x": 79,
+        "y": 435
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "22-tutorial-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "22-tutorial-uk.png",
+    "masks": [
+      {
+        "bottom": 462,
+        "kind": "name",
+        "right": 127,
+        "tier": "medium",
+        "x": 78,
+        "y": 433
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "23-transit-en.png",
+    "masks": [
+      {
+        "bottom": 325,
+        "kind": "name",
+        "right": 943,
+        "tier": "medium",
+        "x": 882,
+        "y": 302
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "23-transit-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "24-flights-en.png",
+    "masks": [
+      {
+        "bottom": 311,
+        "kind": "name",
+        "right": 893,
+        "tier": "medium",
+        "x": 833,
+        "y": 288
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "24-flights-uk.png",
+    "masks": [
+      {
+        "bottom": 212,
+        "kind": "name",
+        "right": 71,
+        "tier": "medium",
+        "x": 41,
+        "y": 196
+      },
+      {
+        "bottom": 212,
+        "kind": "name",
+        "right": 235,
+        "tier": "medium",
+        "x": 199,
+        "y": 196
+      }
+    ],
+    "ner": "model"
+  },
+  {
+    "file": "25-weather-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "25-weather-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "26-forecast-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "26-forecast-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "27-docs-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "27-docs-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "28-reference-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "28-reference-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "29-pricing-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "29-pricing-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "30-internet-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "30-internet-uk.png",
+    "masks": [],
+    "ner": "model"
+  }
+]

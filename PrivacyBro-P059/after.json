@@ -1,0 +1,876 @@
+{
+  "machine": "Windows 10, Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "cold": 3645.0586,
+  "rows": [
+    {
+      "file": "001-weather-en.png",
+      "masks": [],
+      "ms": 516.1323,
+      "ner": "model",
+      "rules": 1.2695,
+      "rss": 267.99609375
+    },
+    {
+      "file": "002-weather-uk.png",
+      "masks": [],
+      "ms": 730.0107999999999,
+      "ner": "model",
+      "rules": 1.6116,
+      "rss": 263.5390625
+    },
+    {
+      "file": "003-weather-en.png",
+      "masks": [],
+      "ms": 588.6256,
+      "ner": "model",
+      "rules": 1.4156,
+      "rss": 264.48046875
+    },
+    {
+      "file": "004-weather-uk.png",
+      "masks": [],
+      "ms": 716.8938,
+      "ner": "model",
+      "rules": 1.4119,
+      "rss": 267.09765625
+    },
+    {
+      "file": "005-weather-en.png",
+      "masks": [],
+      "ms": 694.2169,
+      "ner": "model",
+      "rules": 1.4766,
+      "rss": 265.34765625
+    },
+    {
+      "file": "006-paths-uk.png",
+      "masks": [],
+      "ms": 631.4806,
+      "ner": "model",
+      "rules": 1.5995,
+      "rss": 269.98828125
+    },
+    {
+      "file": "007-paths-en.png",
+      "masks": [],
+      "ms": 615.8505,
+      "ner": "model",
+      "rules": 0.7771,
+      "rss": 273.2890625
+    },
+    {
+      "file": "008-paths-uk.png",
+      "masks": [],
+      "ms": 636.8703,
+      "ner": "model",
+      "rules": 0.9666,
+      "rss": 265.80859375
+    },
+    {
+      "file": "009-paths-en.png",
+      "masks": [],
+      "ms": 573.855,
+      "ner": "model",
+      "rules": 0.8953,
+      "rss": 265.66796875
+    },
+    {
+      "file": "010-paths-uk.png",
+      "masks": [],
+      "ms": 633.051,
+      "ner": "model",
+      "rules": 1.9451,
+      "rss": 274.18359375
+    },
+    {
+      "file": "011-timer-en.png",
+      "masks": [],
+      "ms": 219.2869,
+      "ner": "model",
+      "rules": 1.1235,
+      "rss": 267.859375
+    },
+    {
+      "file": "012-timer-uk.png",
+      "masks": [],
+      "ms": 376.4853,
+      "ner": "model",
+      "rules": 1.3034999999999999,
+      "rss": 267.359375
+    },
+    {
+      "file": "013-timer-en.png",
+      "masks": [],
+      "ms": 283.7778,
+      "ner": "model",
+      "rules": 1.8423999999999998,
+      "rss": 267.30078125
+    },
+    {
+      "file": "014-timer-uk.png",
+      "masks": [],
+      "ms": 430.9717,
+      "ner": "model",
+      "rules": 1.2692,
+      "rss": 274.046875
+    },
+    {
+      "file": "015-timer-en.png",
+      "masks": [],
+      "ms": 161.5268,
+      "ner": "model",
+      "rules": 0.5223,
+      "rss": 270.45703125
+    },
+    {
+      "file": "016-flights-uk.png",
+      "masks": [],
+      "ms": 1041.4859000000001,
+      "ner": "model",
+      "rules": 3.3527,
+      "rss": 267.59375
+    },
+    {
+      "file": "017-flights-en.png",
+      "masks": [],
+      "ms": 875.1371999999999,
+      "ner": "model",
+      "rules": 20.180400000000002,
+      "rss": 268.8671875
+    },
+    {
+      "file": "018-flights-uk.png",
+      "masks": [],
+      "ms": 1199.2413,
+      "ner": "model",
+      "rules": 2.81,
+      "rss": 268.96484375
+    },
+    {
+      "file": "019-flights-en.png",
+      "masks": [],
+      "ms": 1504.0778,
+      "ner": "model",
+      "rules": 3.2661000000000002,
+      "rss": 269.0390625
+    },
+    {
+      "file": "020-flights-uk.png",
+      "masks": [],
+      "ms": 1289.7275000000002,
+      "ner": "model",
+      "rules": 3.6656000000000004,
+      "rss": 269.25390625
+    },
+    {
+      "file": "021-fonts-en.png",
+      "masks": [],
+      "ms": 652.4862999999999,
+      "ner": "model",
+      "rules": 1.7423,
+      "rss": 273.53125
+    },
+    {
+      "file": "022-fonts-uk.png",
+      "masks": [],
+      "ms": 867.2227,
+      "ner": "model",
+      "rules": 4.7979,
+      "rss": 269.26953125
+    },
+    {
+      "file": "023-fonts-en.png",
+      "masks": [],
+      "ms": 1164.6884,
+      "ner": "model",
+      "rules": 1.4966000000000002,
+      "rss": 277.49609375
+    },
+    {
+      "file": "024-fonts-uk.png",
+      "masks": [],
+      "ms": 1157.2404000000001,
+      "ner": "model",
+      "rules": 2.5956,
+      "rss": 277.20703125
+    },
+    {
+      "file": "025-fonts-en.png",
+      "masks": [],
+      "ms": 671.3919999999999,
+      "ner": "model",
+      "rules": 1.4157,
+      "rss": 271.02734375
+    },
+    {
+      "file": "026-help-uk.png",
+      "masks": [],
+      "ms": 1621.1704,
+      "ner": "model",
+      "rules": 5.404800000000001,
+      "rss": 270.28125
+    },
+    {
+      "file": "027-help-en.png",
+      "masks": [],
+      "ms": 1206.0049999999999,
+      "ner": "model",
+      "rules": 1.8869,
+      "rss": 273.21484375
+    },
+    {
+      "file": "028-help-uk.png",
+      "masks": [],
+      "ms": 1454.5076999999999,
+      "ner": "model",
+      "rules": 2.9895,
+      "rss": 270.33984375
+    },
+    {
+      "file": "029-help-en.png",
+      "masks": [],
+      "ms": 1701.974,
+      "ner": "model",
+      "rules": 1.9724,
+      "rss": 275.1015625
+    },
+    {
+      "file": "030-help-uk.png",
+      "masks": [],
+      "ms": 1077.2518,
+      "ner": "model",
+      "rules": 1.8523999999999998,
+      "rss": 270.25390625
+    },
+    {
+      "file": "031-palette-en.png",
+      "masks": [],
+      "ms": 616.4031,
+      "ner": "model",
+      "rules": 3.3974,
+      "rss": 270.72265625
+    },
+    {
+      "file": "032-palette-uk.png",
+      "masks": [],
+      "ms": 558.0188,
+      "ner": "model",
+      "rules": 1.5483,
+      "rss": 270.875
+    },
+    {
+      "file": "033-palette-en.png",
+      "masks": [],
+      "ms": 588.6276,
+      "ner": "model",
+      "rules": 0.9648,
+      "rss": 270.87890625
+    },
+    {
+      "file": "034-palette-uk.png",
+      "masks": [],
+      "ms": 563.2613,
+      "ner": "model",
+      "rules": 0.8986000000000001,
+      "rss": 270.91015625
+    },
+    {
+      "file": "035-palette-en.png",
+      "masks": [],
+      "ms": 491.43690000000004,
+      "ner": "model",
+      "rules": 0.5416000000000001,
+      "rss": 270.9921875
+    },
+    {
+      "file": "036-classes-uk.png",
+      "masks": [],
+      "ms": 1321.3796,
+      "ner": "model",
+      "rules": 2.3308,
+      "rss": 271.3359375
+    },
+    {
+      "file": "037-classes-en.png",
+      "masks": [],
+      "ms": 545.618,
+      "ner": "model",
+      "rules": 1.2848,
+      "rss": 271.39453125
+    },
+    {
+      "file": "038-classes-uk.png",
+      "masks": [],
+      "ms": 565.4803,
+      "ner": "model",
+      "rules": 2.7047999999999996,
+      "rss": 270.77734375
+    },
+    {
+      "file": "039-classes-en.png",
+      "masks": [],
+      "ms": 1136.8917999999999,
+      "ner": "model",
+      "rules": 1.048,
+      "rss": 270.94140625
+    },
+    {
+      "file": "040-classes-uk.png",
+      "masks": [],
+      "ms": 1218.7583,
+      "ner": "model",
+      "rules": 1.8844,
+      "rss": 271.50390625
+    },
+    {
+      "file": "041-files-en.png",
+      "masks": [],
+      "ms": 534.5244,
+      "ner": "model",
+      "rules": 0.9236,
+      "rss": 273.75390625
+    },
+    {
+      "file": "042-files-uk.png",
+      "masks": [],
+      "ms": 523.7415,
+      "ner": "model",
+      "rules": 1.163,
+      "rss": 272.1484375
+    },
+    {
+      "file": "043-files-en.png",
+      "masks": [],
+      "ms": 697.4987,
+      "ner": "model",
+      "rules": 1.1134000000000002,
+      "rss": 278.203125
+    },
+    {
+      "file": "044-files-uk.png",
+      "masks": [],
+      "ms": 576.991,
+      "ner": "model",
+      "rules": 1.6679,
+      "rss": 271.609375
+    },
+    {
+      "file": "045-files-en.png",
+      "masks": [],
+      "ms": 539.8674,
+      "ner": "model",
+      "rules": 1.5449000000000002,
+      "rss": 274.0234375
+    },
+    {
+      "file": "046-plants-uk.png",
+      "masks": [],
+      "ms": 768.8502000000001,
+      "ner": "model",
+      "rules": 4.6076,
+      "rss": 279.125
+    },
+    {
+      "file": "047-plants-en.png",
+      "masks": [],
+      "ms": 697.6573999999999,
+      "ner": "model",
+      "rules": 1.9713999999999998,
+      "rss": 272.1640625
+    },
+    {
+      "file": "048-plants-uk.png",
+      "masks": [],
+      "ms": 1218.7465,
+      "ner": "model",
+      "rules": 2.9518999999999997,
+      "rss": 278.95703125
+    },
+    {
+      "file": "049-plants-en.png",
+      "masks": [],
+      "ms": 1018.4541,
+      "ner": "model",
+      "rules": 2.7469,
+      "rss": 278.8046875
+    },
+    {
+      "file": "050-plants-uk.png",
+      "masks": [],
+      "ms": 786.2253000000001,
+      "ner": "model",
+      "rules": 3.4021,
+      "rss": 271.171875
+    },
+    {
+      "file": "051-devices-en.png",
+      "masks": [],
+      "ms": 553.543,
+      "ner": "model",
+      "rules": 1.2604,
+      "rss": 271.0546875
+    },
+    {
+      "file": "052-devices-uk.png",
+      "masks": [],
+      "ms": 631.8493,
+      "ner": "model",
+      "rules": 2.1117000000000004,
+      "rss": 278.87890625
+    },
+    {
+      "file": "053-devices-en.png",
+      "masks": [],
+      "ms": 642.5046,
+      "ner": "model",
+      "rules": 1.7012,
+      "rss": 280.18359375
+    },
+    {
+      "file": "054-devices-uk.png",
+      "masks": [],
+      "ms": 913.1316,
+      "ner": "model",
+      "rules": 2.7472999999999996,
+      "rss": 272.37890625
+    },
+    {
+      "file": "055-devices-en.png",
+      "masks": [],
+      "ms": 734.9413000000001,
+      "ner": "model",
+      "rules": 3.9132000000000002,
+      "rss": 280.05078125
+    },
+    {
+      "file": "056-cinema-uk.png",
+      "masks": [],
+      "ms": 1312.4496,
+      "ner": "model",
+      "rules": 3.0112,
+      "rss": 271.1640625
+    },
+    {
+      "file": "057-cinema-en.png",
+      "masks": [],
+      "ms": 927.6152,
+      "ner": "model",
+      "rules": 2.9114,
+      "rss": 276.91015625
+    },
+    {
+      "file": "058-cinema-uk.png",
+      "masks": [],
+      "ms": 948.8001,
+      "ner": "model",
+      "rules": 3.1588,
+      "rss": 270.88671875
+    },
+    {
+      "file": "059-cinema-en.png",
+      "masks": [],
+      "ms": 862.4782,
+      "ner": "model",
+      "rules": 1.1203,
+      "rss": 275.94140625
+    },
+    {
+      "file": "060-cinema-uk.png",
+      "masks": [],
+      "ms": 812.8847999999999,
+      "ner": "model",
+      "rules": 1.5269000000000001,
+      "rss": 271.5625
+    },
+    {
+      "file": "061-backups-en.png",
+      "masks": [],
+      "ms": 613.6409000000001,
+      "ner": "model",
+      "rules": 1.0151999999999999,
+      "rss": 271.69921875
+    },
+    {
+      "file": "062-backups-uk.png",
+      "masks": [],
+      "ms": 848.9398,
+      "ner": "model",
+      "rules": 1.5881,
+      "rss": 270.86328125
+    },
+    {
+      "file": "063-backups-en.png",
+      "masks": [],
+      "ms": 572.9743000000001,
+      "ner": "model",
+      "rules": 2.1712,
+      "rss": 279.62109375
+    },
+    {
+      "file": "064-backups-uk.png",
+      "masks": [],
+      "ms": 678.3245,
+      "ner": "model",
+      "rules": 1.4083999999999999,
+      "rss": 271.98828125
+    },
+    {
+      "file": "065-backups-en.png",
+      "masks": [],
+      "ms": 666.0186,
+      "ner": "model",
+      "rules": 0.9222,
+      "rss": 271.98046875
+    },
+    {
+      "file": "066-news-uk.png",
+      "masks": [],
+      "ms": 722.4254,
+      "ner": "model",
+      "rules": 1.7627000000000002,
+      "rss": 271.59375
+    },
+    {
+      "file": "067-news-en.png",
+      "masks": [],
+      "ms": 680.9378,
+      "ner": "model",
+      "rules": 0.833,
+      "rss": 271.84765625
+    },
+    {
+      "file": "068-news-uk.png",
+      "masks": [],
+      "ms": 529.7526,
+      "ner": "model",
+      "rules": 2.0917000000000003,
+      "rss": 271.83984375
+    },
+    {
+      "file": "069-news-en.png",
+      "masks": [],
+      "ms": 614.1028,
+      "ner": "model",
+      "rules": 0.8141999999999999,
+      "rss": 281.30859375
+    },
+    {
+      "file": "070-news-uk.png",
+      "masks": [],
+      "ms": 653.4096999999999,
+      "ner": "model",
+      "rules": 2.3013,
+      "rss": 271.66796875
+    },
+    {
+      "file": "071-tracks-en.png",
+      "masks": [],
+      "ms": 443.0132,
+      "ner": "model",
+      "rules": 1.1735,
+      "rss": 280.109375
+    },
+    {
+      "file": "072-tracks-uk.png",
+      "masks": [],
+      "ms": 385.5705,
+      "ner": "model",
+      "rules": 1.2428000000000001,
+      "rss": 272.1171875
+    },
+    {
+      "file": "073-tracks-en.png",
+      "masks": [],
+      "ms": 472.3367,
+      "ner": "model",
+      "rules": 2.8433,
+      "rss": 279.796875
+    },
+    {
+      "file": "074-tracks-uk.png",
+      "masks": [],
+      "ms": 823.1559000000001,
+      "ner": "model",
+      "rules": 2.3912999999999998,
+      "rss": 272.609375
+    },
+    {
+      "file": "075-tracks-en.png",
+      "masks": [],
+      "ms": 333.8933,
+      "ner": "model",
+      "rules": 0.7011,
+      "rss": 271.50390625
+    },
+    {
+      "file": "076-bike-uk.png",
+      "masks": [],
+      "ms": 581.4998,
+      "ner": "model",
+      "rules": 1.1953,
+      "rss": 272.39453125
+    },
+    {
+      "file": "077-bike-en.png",
+      "masks": [],
+      "ms": 552.1741,
+      "ner": "model",
+      "rules": 1.1307,
+      "rss": 271.6328125
+    },
+    {
+      "file": "078-bike-uk.png",
+      "masks": [],
+      "ms": 646.0206,
+      "ner": "model",
+      "rules": 3.3021000000000003,
+      "rss": 271.91796875
+    },
+    {
+      "file": "079-bike-en.png",
+      "masks": [],
+      "ms": 615.4164,
+      "ner": "model",
+      "rules": 1.5740999999999998,
+      "rss": 271.4921875
+    },
+    {
+      "file": "080-bike-uk.png",
+      "masks": [],
+      "ms": 743.7963,
+      "ner": "model",
+      "rules": 3.2843,
+      "rss": 271.62890625
+    },
+    {
+      "file": "081-converter-en.png",
+      "masks": [],
+      "ms": 174.289,
+      "ner": "model",
+      "rules": 0.8461000000000001,
+      "rss": 274.34375
+    },
+    {
+      "file": "082-converter-uk.png",
+      "masks": [
+        {
+          "bottom": 40,
+          "kind": "name",
+          "right": 153,
+          "tier": "medium",
+          "x": 60,
+          "y": 16
+        }
+      ],
+      "ms": 217.6731,
+      "ner": "model",
+      "rules": 0.8281000000000001,
+      "rss": 275.203125
+    },
+    {
+      "file": "083-converter-en.png",
+      "masks": [],
+      "ms": 427.5008,
+      "ner": "model",
+      "rules": 1.0164,
+      "rss": 271.65234375
+    },
+    {
+      "file": "084-converter-uk.png",
+      "masks": [],
+      "ms": 404.4787,
+      "ner": "model",
+      "rules": 1.3288,
+      "rss": 271.65234375
+    },
+    {
+      "file": "085-converter-en.png",
+      "masks": [],
+      "ms": 334.2614,
+      "ner": "model",
+      "rules": 0.5896,
+      "rss": 276.98046875
+    },
+    {
+      "file": "086-events-uk.png",
+      "masks": [],
+      "ms": 626.0270999999999,
+      "ner": "model",
+      "rules": 1.6322999999999999,
+      "rss": 280.9296875
+    },
+    {
+      "file": "087-events-en.png",
+      "masks": [],
+      "ms": 1034.2703,
+      "ner": "model",
+      "rules": 1.1927999999999999,
+      "rss": 271.8984375
+    },
+    {
+      "file": "088-events-uk.png",
+      "masks": [],
+      "ms": 1131.2008,
+      "ner": "model",
+      "rules": 4.0171,
+      "rss": 271.78125
+    },
+    {
+      "file": "089-events-en.png",
+      "masks": [],
+      "ms": 858.9339,
+      "ner": "model",
+      "rules": 2.4543999999999997,
+      "rss": 276.75
+    },
+    {
+      "file": "090-events-uk.png",
+      "masks": [],
+      "ms": 718.3838000000001,
+      "ner": "model",
+      "rules": 3.5641000000000003,
+      "rss": 271.859375
+    },
+    {
+      "file": "091-reader-en.png",
+      "masks": [],
+      "ms": 738.3543,
+      "ner": "model",
+      "rules": 1.9562999999999997,
+      "rss": 271.7890625
+    },
+    {
+      "file": "092-reader-uk.png",
+      "masks": [],
+      "ms": 627.3965999999999,
+      "ner": "model",
+      "rules": 2.3977,
+      "rss": 281.015625
+    },
+    {
+      "file": "093-reader-en.png",
+      "masks": [],
+      "ms": 913.9426000000001,
+      "ner": "model",
+      "rules": 4.4157,
+      "rss": 272.5078125
+    },
+    {
+      "file": "094-reader-uk.png",
+      "masks": [],
+      "ms": 965.3822,
+      "ner": "model",
+      "rules": 2.2195,
+      "rss": 271.85546875
+    },
+    {
+      "file": "095-reader-en.png",
+      "masks": [],
+      "ms": 635.7748,
+      "ner": "model",
+      "rules": 1.1843,
+      "rss": 279.41015625
+    },
+    {
+      "file": "096-basket-uk.png",
+      "masks": [
+        {
+          "bottom": 35,
+          "kind": "name",
+          "right": 103,
+          "tier": "medium",
+          "x": 52,
+          "y": 16
+        },
+        {
+          "bottom": 129,
+          "kind": "name",
+          "right": 122,
+          "tier": "medium",
+          "x": 59,
+          "y": 110
+        }
+      ],
+      "ms": 1218.0979,
+      "ner": "model",
+      "rules": 3.1465,
+      "rss": 273.16015625
+    },
+    {
+      "file": "097-basket-en.png",
+      "masks": [
+        {
+          "bottom": 415,
+          "kind": "name",
+          "right": 200,
+          "tier": "low",
+          "x": 123,
+          "y": 395
+        }
+      ],
+      "ms": 724.7887,
+      "ner": "model",
+      "rules": 1.0973000000000002,
+      "rss": 275.71484375
+    },
+    {
+      "file": "098-basket-uk.png",
+      "masks": [
+        {
+          "bottom": 552,
+          "kind": "name",
+          "right": 176,
+          "tier": "medium",
+          "x": 122,
+          "y": 530
+        }
+      ],
+      "ms": 874.9572,
+      "ner": "model",
+      "rules": 1.8016,
+      "rss": 272.98828125
+    },
+    {
+      "file": "099-basket-en.png",
+      "masks": [
+        {
+          "bottom": 286,
+          "kind": "name",
+          "right": 222,
+          "tier": "low",
+          "x": 124,
+          "y": 263
+        }
+      ],
+      "ms": 1180.9486,
+      "ner": "model",
+      "rules": 1.8077,
+      "rss": 272.1328125
+    },
+    {
+      "file": "100-basket-uk.png",
+      "masks": [
+        {
+          "bottom": 210,
+          "kind": "name",
+          "right": 203,
+          "tier": "medium",
+          "x": 69,
+          "y": 172
+        },
+        {
+          "bottom": 416,
+          "kind": "name",
+          "right": 217,
+          "tier": "medium",
+          "x": 162,
+          "y": 394
+        }
+      ],
+      "ms": 1040.4714,
+      "ner": "model",
+      "rules": 1.6313,
+      "rss": 274.078125
+    }
+  ]
+}

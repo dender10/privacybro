@@ -179,3 +179,87 @@ P053.2 reuses the credited local ONNX Runtime, tokenizer, multilingual DistilBER
 ## P053.3 · Screenshot latency
 
 P053.3 reuses the P053.2 synthetic screenshot annotations, Tesseract and multilingual DistilBERT dependencies and existing Python concurrent.futures, OpenCV and NumPy installations. The comparison uses both worker revisions with the same pinned weights. No new dependencies or datasets.
+
+## P053.4 · Screenshot speed
+
+P053.4 compares against GitHub commit 222e8cc. It uses the same local Tesseract 5.5.4 readers and language data, tesserocr SetImageBytes and SetSourceResolution, OpenCV, Python concurrent.futures and the P053.2 synthetic mask snapshot. The Pillow path remains a test reference. No new packages, models or licenses.
+
+## P054 · Windows region capture
+
+Used the existing locked Tauri 2.13.1 with its tray-icon feature, [tray-icon 0.27.0](https://github.com/tauri-apps/tray-icon) and [windows-sys 0.61.2](https://github.com/microsoft/windows-rs) for Win32 hotkeys, GDI and desktop composition. Both crate manifests list MIT OR Apache-2.0. The repository icon, Lucide icons, local OCR models and image redaction code are reused. No installer or new model was distributed. Review notices before packaging.
+
+## P054.1 · Windows startup
+
+Used the Rust windows_subsystem attribute and the local Windows PE optional header. No new dependencies.
+
+## P054.2 · Clean region selection
+
+Reuses windows-sys 0.61.2 with the System LibraryLoader feature, Win32 GDI bitmap operations and the Tauri async runtime. The Windows snipping shortcut was a usability reference. The picker and tests were implemented locally. No new model, asset or crate was added.
+
+## P054.3 · False positives in performance tables
+
+The existing local OCR and person model, the P051 text predictions and the P053.2 screenshot mask baseline were reused. The reported screenshot was inspected locally and excluded from the test corpus. Regression tests use fabricated OCR tokens. No new model, library or redistributed asset was added.
+
+## P054.4 · Empty table cells in screenshots
+
+Reused the existing bilingual OCR reader, local person model, P051 predictions and P053.2 mask baseline. The image was processed locally in memory. The regression tests use fabricated inputs. No new external model, library or dataset was introduced.
+
+## P055 · Everyday screens without private data
+
+The [Everyday fixtures](PrivacyBro-Everyday/README.md) use original HTML and CSS, Microsoft Edge via the existing playwright-core 1.57.0 (Apache-2.0) and Lucide 0.577.0 ([ISC and MIT notices](PrivacyBro-Everyday/Lucide-LICENSE.txt)). The system fonts are rendered locally. No third-party screenshots, site assets or accounts were used. The benchmark reuses scripts/p052.py and the existing credited Tesseract and multilingual DistilBERT dependencies and licenses. No new pretrained weights or packages were added.
+
+## P056 · Distinguishing interface labels from people
+
+Reused the [P055 screens and saved detections](PrivacyBro-Everyday/README.md), the P051 text predictions, the P053.2 screenshot mask baseline and the existing P052 Rust/Python test adapter. The P056 gallery uses the existing local Edge, Playwright and Lucide resources credited above. No new third-party component, external dataset or pretrained model was introduced.
+
+## P057 · Browser controls and social context
+
+P057 uses the project's credited Tesseract reader, multilingual person model, OpenCV and NumPy, plus the existing Lucide icons. The clipped-word test renders a fabricated example with Pillow and a local Windows font. No new dependency or font redistribution. Regression checks reuse the P053.2 mask reference and selected P055 fixtures.
+
+## P057 fresh benchmark of 100 screenshots (2026-12-31)
+
+The fabricated scenes and procedural illustrations extend the local Everyday benchmark. Rendering used installed Microsoft Edge with [Playwright Core 1.57.0](https://www.npmjs.com/package/playwright-core/v/1.57.0) (Apache-2.0) and [Lucide 0.577.0](https://www.npmjs.com/package/lucide/v/0.577.0) icons ([ISC and MIT notices](PrivacyBro-P057/Lucide-LICENSE.txt)). The scanner reused the project's existing local OCR and multilingual person model documented above. No live account content, external screenshots, new model or new dependency was used.
+
+## P058 | Context for everyday screenshots (2026-12-31)
+
+P058 reuses the P057 original synthetic scenes, Lucide icons with the existing notice, Playwright Core 1.57.0 and offline Microsoft Edge. The existing OCR, local multilingual name model and dependencies were reused without training, downloads or changes to model files. The comparison uses the existing P053 pixel and text scorers and P051 text predictions. The same Infomatrix Software Development rubric and competition regulations apply. No new external dataset or new runtime dependency was added.
+
+## P059 | New UI layouts and independent checks (2026-12-31)
+
+This benchmark reuses the local P057 CSS and icon helpers, the P058 offline viewer and the project’s P052, P053 and P056 scanner and scoring tools. The original scenes use Playwright Core 1.57.0 (Apache-2.0) with installed Edge and Lucide 0.577.0 ([ISC and MIT notices](PrivacyBro-P059/Lucide-LICENSE.txt)). Existing OCR and multilingual person models retain their previously recorded versions and licenses. No new dependencies, external datasets or model weights were introduced. The [Infomatrix software rubric](https://www.infomatrix.ro/categories/software-development.html) and [regulations](https://www.infomatrix.ro/regulations/) were consulted.
+
+## P060 | Offline contextual features and training data (2026-12-31)
+
+P060 reuses the documented local OCR and multilingual person model, the Rust P052 benchmark adapter, P053 value-pixel scorers, P058 and P059 mask references, historical Everyday and P057 clean sets, and P039, P040, P041, P043, P044 and P050 synthetic texts with P051 predictions. It uses existing NumPy, Python 3.12, Rust and Node tooling. No new third-party dependency, model, online training API or external dataset was introduced. See the [software development rubric](https://www.infomatrix.ro/categories/software-development.html) and [regulations](https://www.infomatrix.ro/regulations/) for contest documentation requirements.
+
+## P061 | 2026-12-31 | Local name classifiers
+
+[P060](PrivacyBro-P060/README.md) supplied the synthetic numeric examples and existing feature definitions. The [training environment](scripts/requirements-p061.txt) used CPython 3.12.16 (PSF license), [scikit-learn 1.7.2](https://pypi.org/project/scikit-learn/1.7.2/) (BSD-3-Clause) for Logistic Regression and Random Forest, and [Microsoft LightGBM 4.6.0](https://pypi.org/project/lightgbm/4.6.0/) (MIT) for boosted trees. NumPy 2.2.6, SciPy 1.15.3, joblib 1.5.2 and threadpoolctl 3.6.0 use BSD-3-Clause project licenses. Wheels can include additional third-party notices. These packages and locally fitted models are for offline experiments only. No redistribution assessment or bundling was performed. Windows working set measurements reuse scripts/p052.py. The [Infomatrix rubric](https://www.infomatrix.ro/categories/software-development.html) and [regulations](https://infomatrix.ro/regulations/) were consulted for documentation.
+
+## P062 | 2026-12-31 | Frozen ensemble evaluation
+
+Reused P052 scanner instrumentation, P057 layout helpers, P060 numeric features and the three locally fitted P061 screen models with their pinned dependencies. Synthetic layouts were rendered locally in Microsoft Edge via playwright-core 1.57.0 (Apache-2.0) with Lucide 0.577.0 ([ISC and MIT notices](PrivacyBro-P062/Lucide-LICENSE.txt)). OpenCV and NumPy compared visible and hidden synthetic text renders. No third-party screenshots or new pretrained weights.
+
+## P063 | 2027-01-01 | Personal protection
+
+Microsoft [CryptProtectData](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) and [CryptUnprotectData](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata) document DPAPI scope, integrity checking and buffer management. The existing windows-sys 0.61.2 dependency (MIT OR Apache-2.0) now enables Win32_Security_Cryptography. User-scoped encryption is provided by Windows. No cryptographic primitives, pretrained models or dependencies were added to the distribution. The existing OCR and optional DistilBERT resources and their prior credits still apply.
+
+## P063 | 2027-01-01 | Local profile behavior check
+
+The local behavior check reused the P063 Rust detector and existing OCR dependencies. Pillow with installed Windows fonts and NumPy generated and measured synthetic layouts in memory. No fonts, test inputs or profile values were redistributed.
+
+## P064 | 2027-01-01 | Personal matching variants
+
+The comparison key for cross-script names uses the Ukrainian Cabinet of Ministers Resolution No. 55 (2010) [romanization table](https://dpss.gov.ua/storage/app/sites/12/uploaded-files/sertifikati-na-eksport-z-ukrayini/table-transliteration.pdf), including initial and internal vowel forms. It compares names in Latin script without claiming a unique reverse spelling. Case endings and reading-error checks are local heuristics. Existing Rust regex, OCR assets, Pillow and NumPy were reused. No new libraries, external inference services or weights were added.
+
+## P064 | 2027-01-01 | Profile save correction
+
+Existing Windows DPAPI storage and Rust standard library file locking are used for the save correction. No new dependencies or model weights. The regression uses the existing native WebView2 and headless Edge harnesses and synthetic profile values.
+
+## P064 | 2027-01-01 | Windows editor recovery
+
+Microsoft [WebView2 process events and recovery](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/process-related-events) describes browser and renderer exits and how to recreate affected views. Windows builds now directly use [webview2-com 0.39.1](https://docs.rs/webview2-com/0.39.1/webview2_com/) (MIT), already in the Tauri dependency graph. The Windows runtime remains a separate prerequisite. The diagnostic and regression checks use Tauri, Rust, WebView2 and the existing local Playwright harness. No installer was produced or redistribution audit performed.
+
+## P064 | 2027-01-01 | GitHub checkpoint
+
+Checkpoint verification used the existing Git, Python, Pillow and Node tools. The benchmark folders retain their fixture descriptions and credits. The project review used the [Infomatrix Software Development rubric](https://www.infomatrix.ro/categories/software-development.html) and [regulations](https://infomatrix.ro/regulations/).

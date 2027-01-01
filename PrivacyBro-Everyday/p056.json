@@ -1,0 +1,302 @@
+[
+  {
+    "file": "01-processes-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "01-processes-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "02-resources-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "02-resources-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "03-sound-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "03-sound-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "04-display-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "04-display-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "05-files-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "05-files-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "06-archive-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "06-archive-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "07-board-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "07-board-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "08-study-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "08-study-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "09-music-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "09-music-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "10-sounds-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "10-sounds-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "11-translation-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "11-translation-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "12-dictionary-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "12-dictionary-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "13-timer-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "13-timer-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "14-focus-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "14-focus-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "15-assistant-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "15-assistant-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "16-comparison-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "16-comparison-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "17-shop-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "17-shop-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "18-catalog-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "18-catalog-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "19-search-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "19-search-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "20-help-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "20-help-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "21-recipe-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "21-recipe-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "22-tutorial-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "22-tutorial-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "23-transit-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "23-transit-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "24-flights-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "24-flights-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "25-weather-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "25-weather-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "26-forecast-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "26-forecast-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "27-docs-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "27-docs-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "28-reference-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "28-reference-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "29-pricing-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "29-pricing-uk.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "30-internet-en.png",
+    "masks": [],
+    "ner": "model"
+  },
+  {
+    "file": "30-internet-uk.png",
+    "masks": [],
+    "ner": "model"
+  }
+]

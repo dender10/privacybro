@@ -350,3 +350,133 @@ The frontend build, 23 OCR tests and Edge settings and editor checks passed. Aft
 A small thread-limit experiment was inconclusive. Kept the original OCR settings. For images up to six megapixels the existing background thread prepares spreadsheet, note and contact geometry while Tesseract reads the page. Once page text is available, a warm model can score an isolated snapshot while OCR checks small regions. Only identical word groups reuse scores within that request. Each scoring pass has a 2,048-token limit, so changed groups can add work. Reader order, final token accounting and mask rules remain unchanged.
 
 The preloaded scanner processed 153 synthetic screenshots in 230.34 seconds, down from 262.07 seconds (12.1%). Median time fell from 1,532 to 1,400 ms and P95 from 4,004 to 3,227 ms. 119 images were faster. Every mask matched P053.2. The same pixel scores apply, with 784/829 default targets, 829/829 with suggestions, zero default extras and 27 optional extras. [Matched timing report](PrivacyBro-Performance-P053.3/P053.3.md). All 25 OCR tests and 5 text worker tests passed, including checks for changed context, token limits and separation between requests. No new desktop memory or cold-start measurement.
+
+## P053.4 · Screenshot speed
+
+Published and verified P053.3 at 222e8cc before starting. The goal was a warm median below one second with identical masks. Disabling inversion changed full-page recognition on six of 16 probes, so automatic inversion stayed enabled. Direct grayscale input with an explicit 96 DPI matched those probes. The previous raw-byte experiment in P053 had changed results. This time the release scanner checked every mask before accepting the change.
+
+At four or more selected contact crops, a second English reader can help on the existing layout thread. Selection order, retry limits and merge order are unchanged. A busy thread can leave the original reader to finish the work. The optional reader can add memory until worker eviction. For document labels the English fallback can run alongside the bilingual read, with the bilingual result retaining priority.
+
+In an alternating run of 153 synthetic screenshots, the preloaded median changed from 521.34 to 512.71 ms and P95 from 1,525.06 to 1,443.21 ms. Total time fell from 102.86 to 98.39 seconds. The slowest scan increased from 2,481 to 2,536 ms. 122 scans were under one second before and 128 afterwards. All mask locations, categories, tiers and continuation boxes matched the saved baseline. [Full timing report](PrivacyBro-Performance-P053.4/P053.4.md). All 27 OCR and 5 text worker tests passed. No new memory, startup or installer test.
+
+## P054 · Windows region capture
+
+The aim was to make protected capture available while another app is open. Rust registers one available Windows shortcut and hosts the tray. A disposable transparent WebView converts a drag in either direction to fractions of its viewport. The backend maps them to physical screen coordinates, hides the overlay, waits for the compositor and reads the selected pixels into a top-down bitmap. Capture is limited to 24 megapixels and 16,384 pixels on each axis. The capture remains in memory.
+
+Quick Review starts with the existing default checks. Automatic covers all suggestions. Incomplete model checks, scan errors and zero selected masks require editor review. Manual and Open editor transfer the PNG in memory to the existing editor for a fresh scan. The previous window can regain focus when copying completes. The scanner preference and the new workflow preference remain independent. The tray menu is English. The settings, picker and preview support English and Ukrainian.
+
+Verified the frontend build, 27 OCR tests, Edge settings, capture and both editor suites. The Rust suite passed 86 tests with six ignored. The isolated Windows tray and WebView2 capture test passed separately. It used a synthetic region and intercepted final copy. A separate GDI test used a memory bitmap. Physical key presses, real desktop capture, clipboard replacement, focus restoration and mixed-DPI monitor layouts still need live review. No fresh installation or packaging was tested.
+
+## P054.1 · Windows startup
+
+The development binary had the Windows console subsystem (3). The rebuilt executable uses the GUI subsystem (2), verified in the PE header. Rust test binaries retain console output. No interactive launch was performed.
+
+## P054.2 · Clean region selection
+
+The previous picker hid its WebView and then sampled the live desktop. The user reported that the measured dimensions and green selection edges appeared in the image. The new picker takes a clean in-memory frame before any selection UI appears. It draws a crosshair, a dimmed exterior and a thin white guide outside the crop. Mouse moves invalidate the strips swept by the two moving edges. The original bitmap is the only source of pixels for the PNG.
+
+A dedicated thread runs the Windows picker while a hidden preview WebView initializes. A one-shot handoff sends the selected PNG, an error or cancellation. Full desktop frames are never sent to the WebView or OCR worker. Two temporary 32-bit surfaces need about 16 MiB at 1080p and 63 MiB at 4K, before crop and encoding buffers. Losing focus or changing display configuration cancels the selection. The shortcut, workflow choices and detection logic remain unchanged.
+
+## P054.3 · False positives in performance tables
+
+The person model assigned high scores to two interface labels. A separate experiment showed that joining short numbers across aligned columns could produce a phone suggestion. The new screenshot rule requires a row of at least three percentages and repeated aligned rates below it. It checks the shape of a group heading with a count or a footer toggle with an icon. It also skips weak unlabelled phone candidates that span two matching columns next to a rate unit. No application or label blacklist is needed.
+
+The rule can miss cropped tables or unfamiliar units. An unfamiliar single name with a count in a similar layout could still be mistaken for a heading. Keep reviewing captures. OCR settings, pasted text and the model are unchanged.
+
+## P054.4 · Empty table cells in screenshots
+
+Bilingual OCR switched scripts in a results column. The local model scored one cell as a person, and the repeat pass propagated that decision to another row. The screenshot name detector now excludes isolated English and Ukrainian missing-value labels before matching names or repeats. A small set of Cyrillic OCR substitutions is accepted only when a neighboring row in that column confirms the placeholder spelling. Multiword names stay eligible. A crop without a clear reference cell can still produce an incorrect suggestion. A standalone name identical to a placeholder may be missed. Text mode and the model are unchanged.
+
+Two Windows instances were active. The requested restart closed both and launched one rebuilt instance. The build and regular tests used the existing project tools.
+
+## P055 · Everyday screens without private data
+
+Measure unwanted masks on ordinary interfaces independently of recall on sensitive examples. The Everyday suite contains 15 layout families with two tasks each, rendered in English and Ukrainian. The app and website groups each contain 30 screens. The suite includes light and dark themes. Authored content and reserved example domains keep the test offline. Every expected target list is empty. PNG hashes freeze the exact test inputs.
+
+The draft run had 40 detections. A review found misaligned column headers in the resource tables. The final renderer aligns the columns and disables GPU rendering. The final images were scanned twice with the same detector. The two runs matched exactly. Results retain only file identifiers, model status, mask geometry, types and tiers. Quick Review selects high and medium confidence masks by default. Automatic includes low confidence suggestions. Neither the product nor the original 153 positive test images changed.
+
+The interactive gallery supports filtering by surface, language and detection status, viewing original images and zooming in on overlays. A headless Edge check verified offline loading of all 60 images, filters, overlays, zoom, Escape, the close button and narrow-screen width. Related examples share layouts, so comparisons are descriptive.
+
+## P056 · Distinguishing interface labels from people
+
+The user suggested distinguishing UI headlines from names. On the P055 screens the model sometimes assigned near-certain person scores to labels. Exact repeats could then propagate an error across several cards. Raising the global threshold would also affect real people.
+
+The screenshot detector now checks surrounding cells before a single token can seed repeated names. It uses local text height to compare row and column alignment. Examples include dates with file sizes, a time column with status values, numerical comparisons, repeated badges, checklists and settings controls. The rules preserve separate evidence such as inline labels, participant headings, recognized name forms and adjacent email addresses. A generic Name heading in a file or resource table can describe items. A currency amount with a decimal rating and a parenthesized review count is excluded from weak unlabelled phone matches.
+
+The targeted replay initially removed 33 of 43 masks. Handling OCR gutters, damaged icons and missing table cells removed the remaining ten. The full check then rescanned all input images. The new tests include the same token as a timetable heading, a labelled person and an entry in a scheduled row. The tests also cover repeated names near participant labels, a full name on a card and numeric lookalikes.
+
+The negative set guided development. The results measure regression behavior on these fixtures. Unfamiliar single names in strongly structured layouts can still be missed. Cropped headers may leave too little context. The pasted-text rules, OCR defaults and pretrained models did not change.
+
+## P057 · Browser controls and social context
+
+The user's field test exposed false names in browser controls and incomplete or duplicate boxes. The screenshot name pass now treats an action beside window controls and an acronym next to a mode selector as interface evidence before exact repeats. A real byline can contain initials, so summary attribution requires additional evidence. An action followed by a full name stays eligible for protection.
+
+The editor distinguishes usernames, numeric link fragments and publication credits. Timestamped or labelled handles are selected by default. Ambiguous standalone mentions are suggestions. A matched numeric conversation link retains its protection level under Link ID. Publication metadata can identify an author or channel without establishing whether a person's identity is safe to disclose. Existing byline masks keep their confidence level.
+
+Overlapping OCR readings of names on one line use the union of their bounds with the stronger tier. The OCR edge check can follow closely spaced uppercase strokes after a clipped word until a gap. It cannot recover a completely missed name and may overextend if spaces are unusually narrow. Search titles, avatars and public figures are not automatically exempt. No pasted-text or model changes were made.
+
+## P057 fresh benchmark of 100 screenshots (2026-12-31)
+
+The goal was to measure nuisance masks on new everyday screens after P057. Four different tasks per layout provided 50 app and 50 website scenes, split evenly between English and Ukrainian in each group. The renderer checked layout and froze PNG hashes before scanning. No PNG hash was duplicated internally or shared with the previous 60 fixtures. Only the new set was scanned. The benchmark retained category, confidence tier, geometry, fixture ID and model status. Recognized text stayed in memory.
+
+The unchanged local scanner found 54 masks on 34 screens, with 50 masks selected on 30 screens in Quick Review. An independent recount agreed. Spot checks showed product and filter labels on a Ukrainian storefront marked as names and a sequence of squares in a code comment marked as a phone number. Offline Edge checks covered 100 loaded images, filters, zoom, overlay visibility, Escape and narrow layout. See [the frozen report](PrivacyBro-P057/README.md).
+
+## P058 | Context for everyday screenshots (2026-12-31)
+
+P057 marked 53 ordinary labels as names and one numerical example as a phone number. The screenshot rules now check nearby metadata before accepting a candidate as a source of repeated names. Repeated item ratings, units, navigation groups, column headings, timestamps and form controls can explain why a capitalized label appears. Person fields, recognizable name forms and neighboring contact information take priority. A regular sequence of small numbers in a code comment can be excluded from weak phone candidates. A numeric placeholder after a phone or ID label no longer creates a second username box. A recovered phone expands to cover both previous rectangles.
+
+The first focused pass removed 35 of 54 false positives. A subsequent full run left two shopping labels and dropped one real name on a synthetic dispatch board. The country and area codes resembled review metadata. The final version distinguishes phone punctuation from ratings and protects a name above an aligned email. Added Rust counterexamples include contacts, menu items, numerical series, mode selectors, usernames, area codes and forum metadata. These changes affect screenshots only. The Windows development build succeeded. No running instance was restarted.
+
+The same 100 screens were used for development and regression. The next generalization check should reserve previously unseen layouts and pair clean examples with versions containing synthetic personal data. Investigate recurring patterns before changing the detector.
+
+## P059 | New UI layouts and independent checks (2026-12-31)
+
+The owner asked to track precision, recall, F1, speed and memory while reducing false positives on fresh screenshots. The generator produced 20 layout families with five variants each. The 80 development screens included dashboards, flight boards and color palettes. Four whole layouts were reserved for the first evaluation after tuning. The fixed PNGs were checked for duplicate hashes against both previous clean sets. No private values or OCR transcripts are stored in the results.
+
+P058 produced 53 false positives on the 80 development screenshots. A first replay removed 47 of them. Further tests used repeated sample text, OCR errors in short units, and alignment between headings and values to resolve the six remaining cases. The new Rust checks look for supporting interface structure before a candidate can seed repeated name masks. For example, a destination column requires aligned clock rows and a matching header. Identity cues, including participant fields and email addresses, retain priority. Detection thresholds for pasted text and the OCR models did not change.
+
+Held-out errors decreased from ten to eight. The same six screenshots still triggered flags. The next independent test should use new layout families with paired positive examples. The remaining converter and basket issues are documented for later review. [Inspect both runs](PrivacyBro-P059/index.html).
+
+## P060 | Offline contextual features and training data (2026-12-31)
+
+Earlier improvements removed many interface mistakes, leaving few hard negatives in current predictions. P060 therefore samples ordinary title-case and person-like spans as well as current suggestions. The Rust adapter runs after final mask generation in a temporary scanner copy. Its 32 features describe casing, model confidence, repetition, nearby contact details and table geometry in relative units. A separate text extractor computes 27 features with bounded context and UTF-16 range matching. Personal strings, token identifiers and image pixels are excluded from the exported tables. Geometry and numeric feature rows are cached privately under .checks.
+
+Input labels are not features. Overlaps with other private categories, partial names and ambiguous spans are excluded. Audit metadata is separated from numeric matrices. Screenshot groups are split by original suite or layout family and text groups by generation suite with a check for identical normalized templates. The loader can select a challenge subset containing names and current or historical false alarms. Some prior examples were used to develop P059, so future generalization checks need additional independent data.
+
+The application and worker sources were unchanged throughout the run. No runtime inference or training was added. The next milestone can train a small local classifier on the training partition. Future decisions require active false alarms in validation and shadow testing before any automatic filtering.
+
+## P061 | 2026-12-31 | Local name classifiers
+
+Compared Logistic Regression, Random Forest and LightGBM for names separately on screenshots and text. For every fit we kept all validation names, then tested those fixed cutoffs. Each model missed one of 45 held-out screenshot names. All retained 75 text names, but active text negatives were absent. The next evaluation needs fresh layouts with labeled true names and active false alerts. No changes to the scanner, OCR, app dependencies or masking. See the [P061 report](PrivacyBro-P061/README.md).
+
+## P062 | 2026-12-31 | Frozen ensemble evaluation
+
+The P061 any-model rule was tested on 100 new synthetic screens. Default false alarms fell from 96 to 60 with unchanged ink coverage, but two templates supplied 27 removals. The separate Python scorer added 114.7 MiB. Kept the experiment offline. [Report](PrivacyBro-P062/README.md).
+
+## P063 | 2027-01-01 | Personal protection
+
+Following P062, the project owner prioritized explicitly saved personal details. We kept the scanner, editor and capture workflows. The app starts with general names off, skips general name inference in both input paths and still checks structured fields. A per-scan snapshot keeps decisions consistent during edits. The Rust matcher works on UTF-16 editor ranges and OCR word geometry. DPAPI protects the versioned profile before file replacement. A failed read blocks scans, and an explicit reset is available. See [profile instructions](README.md#personal-protection-on-windows). The historical no-profile benchmark functions still exercise broad detection. Future accuracy reports must identify the profile and name mode. No new accuracy or speed claim.
+
+## P063 | 2027-01-01 | Local profile behavior check
+
+A local behavior check with general person detection off exposed failures when names were reversed or abbreviated, addresses were reformatted and fields were split across lines. No detector changes were made.
+
+## P064 | 2027-01-01 | Personal matching variants
+
+Added two-part name order and initial handling, paired Ukrainian case endings, comparison across scripts, constrained OCR errors, street and number variants and matches across adjacent lines. Dotted initials require a complete surname of at least four characters. General name detection remains off by default. Two-line image matches retain separate rectangles. An existing repetition test caught an overlapping reversed pair across two identical consecutive names. Consuming each matched pair once preserves separate masks.
+
+## P064 | 2027-01-01 | Profile save correction
+
+A second instance could keep its old matcher and save the stale profile over a newer file. The store now compares encrypted revisions at each scan and form open. Scans reuse compiled matchers until the revision changes. Saving and deleting require the revision seen by the editor. A file lock serializes writers and encrypted read-back verifies success. Test cases include reopening the real form in WebView2 and a stale second editor. No change to the profile format or detector rules.
+
+## P064 | 2027-01-01 | Windows editor recovery
+
+A responsive native window could remain after losing the WebView2 page that supplied the editor controls. Showing that window again could leave it blank. The original trigger is unknown. The old preview treated an enqueued JavaScript event as a completed image transfer. An undelivered event could also occupy the transfer slot indefinitely.
+
+A closed test controller still returned its cached URL. A no-op script submission returned ERROR_INVALID_STATE. The app now checks the controller on focus and open, listens for browser and main renderer exits, and builds a replacement before retiring the failed editor. It preserves the tray, shortcut and Rust state. A retry delay limits repeated failure loops. A slow response alone does not discard the document.
+
+The preview sends a numbered notification until the editor claims the image. Bytes are transferred once per attempt. The editor confirms after decoding and installing the image, before OCR completes. A rejection or ten-second timeout releases the slot and leaves the live preview available for retry. Losing the entire shared browser can still lose both windows' in-memory data.
+
+## P064 | 2027-01-01 | GitHub checkpoint
+
+The P064 checkpoint groups the Windows tray workflow, local profile matching, editor recovery and synthetic benchmarks since P053.3. Publication checks covered 360 PNG files, 18 JSON files, 12 CSV structures and syntax in 25 Python and 13 Node scripts. These checks do not measure detection accuracy.

@@ -23,6 +23,19 @@ try {
   })
   await page.addInitScript(() => {
     window.__TAURI_INTERNALS__ = { invoke:async (cmd, data) => {
+      if (cmd==='get_profile') return window.profile ?? {names:[],phones:[],addresses:[],usernames:[],custom:[],generalNames:false}
+      if (cmd==='save_profile') {
+        if (window.failSettings) throw 'profile_changed'
+        window.profile = data.profile
+        return
+      }
+      if (cmd==='delete_profile') { delete window.profile; return }
+      if (cmd==='capture_preferences') return {mode:window.workflow??'quickReview', shortcut:'Ctrl+Shift+S',uk:false}
+      if (cmd==='set_workflow') {
+        if (window.failSettings) throw 'settings'
+        window.workflow = data.mode
+        return
+      }
       if (cmd==='engine_mode') return window.engineMode || 'balanced'
       if (cmd==='set_engine_mode') {
         if (window.failSettings) throw 'settings'
@@ -72,7 +85,10 @@ try {
     const {checkTextOutputs} = await import(['--p041','--p043','--p044','--p050'].some(flag=>process.argv.includes(flag)) ? './check_p041.mjs' : './check_text_benchmark.mjs')
     await checkTextOutputs(page)
   } else {
+    await checkProfile(page)
     await checkModes(page)
+    const {checkCapture} = await import('./check_capture.mjs')
+    await checkCapture(browser, page, urls)
     await checkEditor(page)
     const {checkText} = await import('./check_text.mjs')
     await checkText(page)
@@ -80,6 +96,49 @@ try {
   assert.equal(pageErrors,0,'Unexpected editor error')
 } finally {
   await browser.close()
+}
+
+async function checkProfile(page) {
+  await page.click('#languages [lang=en]')
+  await page.click('#profileSettings')
+  const names = '#profileForm textarea[name=names]'
+  const general = '#profileForm input[name=generalNames]'
+  await page.waitForFunction(()=>!document.querySelector('#saveProfile').disabled)
+  assert.equal(await page.isChecked(general),false)
+  assert(await page.evaluate(()=>document.querySelector('#profileForm textarea').dispatchEvent(new Event('paste',{bubbles:true,cancelable:true}))))
+  await page.fill(names,'  Sofia Reed  \nСофія Рід\nSofia Reed')
+  const addresses = '#profileForm textarea[name=addresses]'
+  const custom = '#profileForm textarea[name=custom]'
+  await page.fill(addresses,'15 Cedar Lane\n8 Oak Terrace')
+  await page.fill(custom,'alpine')
+  await page.check(general)
+  await page.click('#saveProfile')
+  await page.waitForSelector('#profileDialog',{state:'hidden'})
+  await page.waitForFunction(()=>document.querySelector('#profileForm textarea').value==='')
+  await page.click('#profileSettings')
+  await page.waitForFunction(()=>!document.querySelector('#saveProfile').disabled)
+  assert.equal(await page.inputValue(names),'Sofia Reed\nСофія Рід')
+  assert(await page.isChecked(general))
+  assert.equal(await page.inputValue(addresses),'15 Cedar Lane\n8 Oak Terrace')
+  assert.equal(await page.inputValue(custom),'alpine')
+  await page.fill(names,'unsaved')
+  await page.evaluate(()=>window.failSettings=true)
+  await page.click('#saveProfile')
+  await page.waitForSelector('#profileError')
+  assert.match(await page.textContent('#profileError'), /Another window/)
+  assert.equal(await page.inputValue(names),'unsaved')
+  await page.click('#cancelProfile')
+  await page.evaluate(()=>window.failSettings=false)
+  await page.click('#languages [lang=uk]')
+  await page.click('#profileSettings')
+  await page.waitForFunction(()=>!document.querySelector('#saveProfile').disabled)
+  assert.match(await page.textContent('#profileTitle'),/Профіль/)
+  assert.equal(await page.inputValue(names),'Sofia Reed\nСофія Рід')
+  await page.click('#deleteProfile')
+  await page.waitForSelector('#profileDialog',{state:'hidden'})
+  assert.equal(await page.evaluate(()=>window.profile),undefined)
+  await page.reload()
+  console.log('Profile settings passed: defaults, edit, reset, failed save, Ukrainian and delete.')
 }
 
 async function checkEditor(page) {

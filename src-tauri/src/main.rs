@@ -1,10 +1,19 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
 
+#[cfg(windows)]
+mod capture;
 #[cfg(test)]
 mod desktop_test;
 mod engines;
+#[cfg(windows)]
+mod picker;
 mod pipe;
+mod profiles;
 mod rules;
+#[cfg(windows)]
+mod recovery;
+#[cfg(windows)]
+mod screen;
 mod text_commands;
 mod text_scan;
 mod worker;
@@ -31,13 +40,17 @@ fn payload(request: &Request<'_>) -> Result<Vec<u8>, &'static str> {
 #[tauri::command]
 async fn scan(
     request: Request<'_>,
+    profiles: tauri::State<'_, profiles::Profiles>,
     state: tauri::State<'_, Arc<Engines>>,
 ) -> Result<Scan, &'static str> {
     let data = payload(&request)?;
+    let profile = profiles.snapshot()?;
     let scanner = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || scanner.scan(|workers| workers.image.scan(data)))
-        .await
-        .map_err(|_| "worker")?
+    tauri::async_runtime::spawn_blocking(move || {
+        scanner.scan(|workers| workers.image.scan_profile(data, Some(&profile)))
+    })
+    .await
+    .map_err(|_| "worker")?
 }
 
 #[tauri::command]
@@ -100,10 +113,39 @@ fn main() {
                 .app_config_dir()
                 .ok()
                 .map(|p| p.join("engine-mode.json"));
+            app.manage(profiles::Profiles::open(
+                app.path()
+                    .app_local_data_dir()
+                    .ok()
+                    .map(|p| p.join("profile.dpapi")),
+            ));
             app.manage(Arc::new(Engines::new(path)));
+            #[cfg(windows)]
+            capture::setup(app)?;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            #[cfg(windows)]
+            capture::capture_preferences,
+            #[cfg(windows)]
+            capture::set_workflow,
+            #[cfg(windows)]
+            capture::start_capture,
+            #[cfg(windows)]
+            capture::capture_region,
+            #[cfg(windows)]
+            capture::show_preview,
+            #[cfg(windows)]
+            capture::finish_capture,
+            #[cfg(windows)]
+            capture::edit_capture,
+            #[cfg(windows)]
+            capture::take_capture,
+            #[cfg(windows)]
+            capture::accept_capture,
+            profiles::get_profile,
+            profiles::save_profile,
+            profiles::delete_profile,
             engines::engine_mode,
             engines::set_engine_mode,
             scan,

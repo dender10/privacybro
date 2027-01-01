@@ -1,0 +1,1342 @@
+{
+  "machine": "Windows 10, Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "cold": 12169.9179,
+  "rows": [
+    {
+      "file": "001-weather-en.png",
+      "masks": [],
+      "ms": 700.8099,
+      "ner": "model",
+      "rules": 1.0171,
+      "rss": 266.46875
+    },
+    {
+      "file": "002-weather-uk.png",
+      "masks": [
+        {
+          "bottom": 548,
+          "kind": "name",
+          "right": 951,
+          "tier": "medium",
+          "x": 913,
+          "y": 528
+        }
+      ],
+      "ms": 1306.0187,
+      "ner": "model",
+      "rules": 2.7243,
+      "rss": 264.296875
+    },
+    {
+      "file": "003-weather-en.png",
+      "masks": [],
+      "ms": 1031.3992,
+      "ner": "model",
+      "rules": 5.6502,
+      "rss": 265.0
+    },
+    {
+      "file": "004-weather-uk.png",
+      "masks": [
+        {
+          "bottom": 521,
+          "kind": "name",
+          "right": 418,
+          "tier": "medium",
+          "x": 378,
+          "y": 501
+        }
+      ],
+      "ms": 1200.0214,
+      "ner": "model",
+      "rules": 5.4128,
+      "rss": 266.66796875
+    },
+    {
+      "file": "005-weather-en.png",
+      "masks": [],
+      "ms": 1314.3586,
+      "ner": "model",
+      "rules": 3.1328,
+      "rss": 266.14453125
+    },
+    {
+      "file": "006-paths-uk.png",
+      "masks": [
+        {
+          "bottom": 37,
+          "kind": "name",
+          "right": 118,
+          "tier": "medium",
+          "x": 53,
+          "y": 17
+        },
+        {
+          "bottom": 134,
+          "kind": "name",
+          "right": 143,
+          "tier": "medium",
+          "x": 59,
+          "y": 110
+        }
+      ],
+      "ms": 901.6682999999999,
+      "ner": "model",
+      "rules": 1.6247,
+      "rss": 266.21484375
+    },
+    {
+      "file": "007-paths-en.png",
+      "masks": [],
+      "ms": 1184.0556,
+      "ner": "model",
+      "rules": 1.5769,
+      "rss": 266.82421875
+    },
+    {
+      "file": "008-paths-uk.png",
+      "masks": [
+        {
+          "bottom": 332,
+          "kind": "name",
+          "right": 193,
+          "tier": "medium",
+          "x": 115,
+          "y": 310
+        }
+      ],
+      "ms": 916.0034,
+      "ner": "model",
+      "rules": 1.3503,
+      "rss": 266.20703125
+    },
+    {
+      "file": "009-paths-en.png",
+      "masks": [],
+      "ms": 692.8546,
+      "ner": "model",
+      "rules": 0.9219999999999999,
+      "rss": 268.203125
+    },
+    {
+      "file": "010-paths-uk.png",
+      "masks": [
+        {
+          "bottom": 39,
+          "kind": "name",
+          "right": 119,
+          "tier": "medium",
+          "x": 52,
+          "y": 16
+        },
+        {
+          "bottom": 139,
+          "kind": "name",
+          "right": 140,
+          "tier": "medium",
+          "x": 59,
+          "y": 106
+        },
+        {
+          "bottom": 493,
+          "kind": "name",
+          "right": 153,
+          "tier": "medium",
+          "x": 75,
+          "y": 470
+        }
+      ],
+      "ms": 1055.3330999999998,
+      "ner": "model",
+      "rules": 2.6678,
+      "rss": 268.46875
+    },
+    {
+      "file": "011-timer-en.png",
+      "masks": [],
+      "ms": 371.7362,
+      "ner": "model",
+      "rules": 1.289,
+      "rss": 267.8125
+    },
+    {
+      "file": "012-timer-uk.png",
+      "masks": [],
+      "ms": 629.3054,
+      "ner": "model",
+      "rules": 1.2341,
+      "rss": 268.01171875
+    },
+    {
+      "file": "013-timer-en.png",
+      "masks": [],
+      "ms": 305.1739,
+      "ner": "model",
+      "rules": 1.7276,
+      "rss": 274.796875
+    },
+    {
+      "file": "014-timer-uk.png",
+      "masks": [],
+      "ms": 344.6048,
+      "ner": "model",
+      "rules": 2.2494,
+      "rss": 275.36328125
+    },
+    {
+      "file": "015-timer-en.png",
+      "masks": [],
+      "ms": 342.31620000000004,
+      "ner": "model",
+      "rules": 1.1796,
+      "rss": 270.4765625
+    },
+    {
+      "file": "016-flights-uk.png",
+      "masks": [
+        {
+          "bottom": 33,
+          "kind": "name",
+          "right": 115,
+          "tier": "medium",
+          "x": 53,
+          "y": 17
+        },
+        {
+          "bottom": 127,
+          "kind": "name",
+          "right": 140,
+          "tier": "medium",
+          "x": 59,
+          "y": 108
+        },
+        {
+          "bottom": 451,
+          "kind": "name",
+          "right": 508,
+          "tier": "medium",
+          "x": 452,
+          "y": 431
+        }
+      ],
+      "ms": 1261.2486000000001,
+      "ner": "model",
+      "rules": 5.756,
+      "rss": 268.31640625
+    },
+    {
+      "file": "017-flights-en.png",
+      "masks": [],
+      "ms": 969.2191,
+      "ner": "model",
+      "rules": 20.351399999999998,
+      "rss": 273.453125
+    },
+    {
+      "file": "018-flights-uk.png",
+      "masks": [
+        {
+          "bottom": 372,
+          "kind": "name",
+          "right": 412,
+          "tier": "medium",
+          "x": 355,
+          "y": 348
+        }
+      ],
+      "ms": 986.7324,
+      "ner": "model",
+      "rules": 3.7442,
+      "rss": 269.6953125
+    },
+    {
+      "file": "019-flights-en.png",
+      "masks": [],
+      "ms": 1250.1,
+      "ner": "model",
+      "rules": 2.5788,
+      "rss": 269.859375
+    },
+    {
+      "file": "020-flights-uk.png",
+      "masks": [
+        {
+          "bottom": 593,
+          "kind": "name",
+          "right": 435,
+          "tier": "medium",
+          "x": 377,
+          "y": 566
+        }
+      ],
+      "ms": 937.0792,
+      "ner": "model",
+      "rules": 3.7843,
+      "rss": 276.56640625
+    },
+    {
+      "file": "021-fonts-en.png",
+      "masks": [
+        {
+          "bottom": 33,
+          "kind": "name",
+          "right": 103,
+          "tier": "medium",
+          "x": 59,
+          "y": 14
+        }
+      ],
+      "ms": 516.9131,
+      "ner": "model",
+      "rules": 2.7251,
+      "rss": 271.0
+    },
+    {
+      "file": "022-fonts-uk.png",
+      "masks": [
+        {
+          "bottom": 41,
+          "kind": "name",
+          "right": 134,
+          "tier": "medium",
+          "x": 20,
+          "y": 11
+        },
+        {
+          "bottom": 261,
+          "kind": "name",
+          "right": 366,
+          "tier": "medium",
+          "x": 305,
+          "y": 241
+        },
+        {
+          "bottom": 315,
+          "kind": "name",
+          "right": 358,
+          "tier": "medium",
+          "x": 306,
+          "y": 295
+        }
+      ],
+      "ms": 594.5266,
+      "ner": "model",
+      "rules": 5.5636,
+      "rss": 270.30859375
+    },
+    {
+      "file": "023-fonts-en.png",
+      "masks": [],
+      "ms": 701.0355000000001,
+      "ner": "model",
+      "rules": 2.0333,
+      "rss": 277.12109375
+    },
+    {
+      "file": "024-fonts-uk.png",
+      "masks": [
+        {
+          "bottom": 213,
+          "kind": "name",
+          "right": 391,
+          "tier": "medium",
+          "x": 324,
+          "y": 190
+        },
+        {
+          "bottom": 378,
+          "kind": "name",
+          "right": 787,
+          "tier": "medium",
+          "x": 697,
+          "y": 345
+        },
+        {
+          "bottom": 428,
+          "kind": "name",
+          "right": 399,
+          "tier": "medium",
+          "x": 323,
+          "y": 401
+        }
+      ],
+      "ms": 640.0981999999999,
+      "ner": "model",
+      "rules": 2.0216000000000003,
+      "rss": 277.46484375
+    },
+    {
+      "file": "025-fonts-en.png",
+      "masks": [],
+      "ms": 562.4306,
+      "ner": "model",
+      "rules": 1.8476000000000001,
+      "rss": 271.328125
+    },
+    {
+      "file": "026-help-uk.png",
+      "masks": [],
+      "ms": 746.6508,
+      "ner": "model",
+      "rules": 4.3986,
+      "rss": 270.26171875
+    },
+    {
+      "file": "027-help-en.png",
+      "masks": [],
+      "ms": 1004.3626999999999,
+      "ner": "model",
+      "rules": 1.9147,
+      "rss": 270.97265625
+    },
+    {
+      "file": "028-help-uk.png",
+      "masks": [
+        {
+          "bottom": 37,
+          "kind": "name",
+          "right": 108,
+          "tier": "medium",
+          "x": 51,
+          "y": 19
+        },
+        {
+          "bottom": 133,
+          "kind": "name",
+          "right": 127,
+          "tier": "medium",
+          "x": 58,
+          "y": 110
+        }
+      ],
+      "ms": 898.1655,
+      "ner": "model",
+      "rules": 2.3513,
+      "rss": 270.46484375
+    },
+    {
+      "file": "029-help-en.png",
+      "masks": [],
+      "ms": 713.8077000000001,
+      "ner": "model",
+      "rules": 1.1476,
+      "rss": 271.48828125
+    },
+    {
+      "file": "030-help-uk.png",
+      "masks": [
+        {
+          "bottom": 38,
+          "kind": "name",
+          "right": 112,
+          "tier": "medium",
+          "x": 51,
+          "y": 16
+        },
+        {
+          "bottom": 142,
+          "kind": "name",
+          "right": 132,
+          "tier": "medium",
+          "x": 57,
+          "y": 106
+        }
+      ],
+      "ms": 907.7610000000001,
+      "ner": "model",
+      "rules": 3.3045,
+      "rss": 270.67578125
+    },
+    {
+      "file": "031-palette-en.png",
+      "masks": [],
+      "ms": 692.1387,
+      "ner": "model",
+      "rules": 0.8439,
+      "rss": 279.39453125
+    },
+    {
+      "file": "032-palette-uk.png",
+      "masks": [
+        {
+          "bottom": 450,
+          "kind": "name",
+          "right": 963,
+          "tier": "medium",
+          "x": 906,
+          "y": 423
+        },
+        {
+          "bottom": 444,
+          "kind": "name",
+          "right": 119,
+          "tier": "medium",
+          "x": 49,
+          "y": 424
+        },
+        {
+          "bottom": 444,
+          "kind": "name",
+          "right": 744,
+          "tier": "medium",
+          "x": 692,
+          "y": 426
+        }
+      ],
+      "ms": 548.9952999999999,
+      "ner": "model",
+      "rules": 2.1799,
+      "rss": 279.64453125
+    },
+    {
+      "file": "033-palette-en.png",
+      "masks": [
+        {
+          "bottom": 450,
+          "kind": "name",
+          "right": 133,
+          "tier": "medium",
+          "x": 89,
+          "y": 419
+        }
+      ],
+      "ms": 542.8678,
+      "ner": "model",
+      "rules": 1.7588000000000001,
+      "rss": 271.30859375
+    },
+    {
+      "file": "034-palette-uk.png",
+      "masks": [
+        {
+          "bottom": 431,
+          "kind": "name",
+          "right": 313,
+          "tier": "medium",
+          "x": 255,
+          "y": 412
+        },
+        {
+          "bottom": 435,
+          "kind": "name",
+          "right": 527,
+          "tier": "medium",
+          "x": 461,
+          "y": 412
+        },
+        {
+          "bottom": 431,
+          "kind": "name",
+          "right": 747,
+          "tier": "medium",
+          "x": 669,
+          "y": 412
+        }
+      ],
+      "ms": 590.6086,
+      "ner": "model",
+      "rules": 1.358,
+      "rss": 271.40625
+    },
+    {
+      "file": "035-palette-en.png",
+      "masks": [
+        {
+          "bottom": 448,
+          "kind": "name",
+          "right": 87,
+          "tier": "medium",
+          "x": 48,
+          "y": 425
+        }
+      ],
+      "ms": 546.9726,
+      "ner": "model",
+      "rules": 0.5931000000000001,
+      "rss": 271.890625
+    },
+    {
+      "file": "036-classes-uk.png",
+      "masks": [],
+      "ms": 1437.7941999999998,
+      "ner": "model",
+      "rules": 6.6,
+      "rss": 271.2109375
+    },
+    {
+      "file": "037-classes-en.png",
+      "masks": [],
+      "ms": 611.2699,
+      "ner": "model",
+      "rules": 1.1818,
+      "rss": 272.5703125
+    },
+    {
+      "file": "038-classes-uk.png",
+      "masks": [],
+      "ms": 546.2084,
+      "ner": "model",
+      "rules": 1.8242,
+      "rss": 271.44921875
+    },
+    {
+      "file": "039-classes-en.png",
+      "masks": [],
+      "ms": 1115.5797,
+      "ner": "model",
+      "rules": 1.0167,
+      "rss": 271.58984375
+    },
+    {
+      "file": "040-classes-uk.png",
+      "masks": [],
+      "ms": 1030.6171,
+      "ner": "model",
+      "rules": 1.5981999999999998,
+      "rss": 271.70703125
+    },
+    {
+      "file": "041-files-en.png",
+      "masks": [],
+      "ms": 672.4572,
+      "ner": "model",
+      "rules": 0.7607999999999999,
+      "rss": 272.46875
+    },
+    {
+      "file": "042-files-uk.png",
+      "masks": [],
+      "ms": 609.4713,
+      "ner": "model",
+      "rules": 1.2408000000000001,
+      "rss": 271.8359375
+    },
+    {
+      "file": "043-files-en.png",
+      "masks": [],
+      "ms": 684.7659,
+      "ner": "model",
+      "rules": 1.3456,
+      "rss": 279.41015625
+    },
+    {
+      "file": "044-files-uk.png",
+      "masks": [],
+      "ms": 532.7649,
+      "ner": "model",
+      "rules": 1.1933,
+      "rss": 272.4921875
+    },
+    {
+      "file": "045-files-en.png",
+      "masks": [],
+      "ms": 517.8679000000001,
+      "ner": "model",
+      "rules": 0.8569,
+      "rss": 272.5859375
+    },
+    {
+      "file": "046-plants-uk.png",
+      "masks": [
+        {
+          "bottom": 410,
+          "kind": "name",
+          "right": 557,
+          "tier": "medium",
+          "x": 461,
+          "y": 382
+        },
+        {
+          "bottom": 410,
+          "kind": "name",
+          "right": 763,
+          "tier": "medium",
+          "x": 668,
+          "y": 382
+        },
+        {
+          "bottom": 405,
+          "kind": "name",
+          "right": 105,
+          "tier": "medium",
+          "x": 49,
+          "y": 383
+        },
+        {
+          "bottom": 405,
+          "kind": "name",
+          "right": 333,
+          "tier": "medium",
+          "x": 255,
+          "y": 383
+        }
+      ],
+      "ms": 813.3249999999999,
+      "ner": "model",
+      "rules": 6.4113,
+      "rss": 271.20703125
+    },
+    {
+      "file": "047-plants-en.png",
+      "masks": [
+        {
+          "bottom": 431,
+          "kind": "name",
+          "right": 316,
+          "tier": "medium",
+          "x": 244,
+          "y": 402
+        },
+        {
+          "bottom": 425,
+          "kind": "name",
+          "right": 94,
+          "tier": "medium",
+          "x": 50,
+          "y": 403
+        },
+        {
+          "bottom": 431,
+          "kind": "name",
+          "right": 540,
+          "tier": "medium",
+          "x": 447,
+          "y": 403
+        }
+      ],
+      "ms": 656.2183,
+      "ner": "model",
+      "rules": 1.6172,
+      "rss": 271.7578125
+    },
+    {
+      "file": "048-plants-uk.png",
+      "masks": [
+        {
+          "bottom": 428,
+          "kind": "name",
+          "right": 143,
+          "tier": "medium",
+          "x": 49,
+          "y": 400
+        },
+        {
+          "bottom": 428,
+          "kind": "name",
+          "right": 375,
+          "tier": "medium",
+          "x": 279,
+          "y": 400
+        },
+        {
+          "bottom": 423,
+          "kind": "name",
+          "right": 1045,
+          "tier": "medium",
+          "x": 971,
+          "y": 400
+        },
+        {
+          "bottom": 421,
+          "kind": "name",
+          "right": 797,
+          "tier": "medium",
+          "x": 741,
+          "y": 401
+        }
+      ],
+      "ms": 988.1035999999999,
+      "ner": "model",
+      "rules": 4.3523,
+      "rss": 271.765625
+    },
+    {
+      "file": "049-plants-en.png",
+      "masks": [
+        {
+          "bottom": 420,
+          "kind": "name",
+          "right": 159,
+          "tier": "medium",
+          "x": 49,
+          "y": 383
+        },
+        {
+          "bottom": 420,
+          "kind": "name",
+          "right": 747,
+          "tier": "medium",
+          "x": 693,
+          "y": 383
+        },
+        {
+          "bottom": 416,
+          "kind": "name",
+          "right": 339,
+          "tier": "medium",
+          "x": 262,
+          "y": 387
+        },
+        {
+          "bottom": 416,
+          "kind": "name",
+          "right": 990,
+          "tier": "medium",
+          "x": 907,
+          "y": 387
+        }
+      ],
+      "ms": 704.6529,
+      "ner": "model",
+      "rules": 1.6280000000000001,
+      "rss": 279.078125
+    },
+    {
+      "file": "050-plants-uk.png",
+      "masks": [
+        {
+          "bottom": 433,
+          "kind": "name",
+          "right": 879,
+          "tier": "medium",
+          "x": 781,
+          "y": 402
+        },
+        {
+          "bottom": 433,
+          "kind": "name",
+          "right": 1108,
+          "tier": "medium",
+          "x": 1011,
+          "y": 402
+        }
+      ],
+      "ms": 632.4972,
+      "ner": "model",
+      "rules": 1.9861000000000002,
+      "rss": 271.7734375
+    },
+    {
+      "file": "051-devices-en.png",
+      "masks": [],
+      "ms": 566.8001,
+      "ner": "model",
+      "rules": 1.3868,
+      "rss": 279.9453125
+    },
+    {
+      "file": "052-devices-uk.png",
+      "masks": [],
+      "ms": 731.0065999999999,
+      "ner": "model",
+      "rules": 2.3731999999999998,
+      "rss": 271.9765625
+    },
+    {
+      "file": "053-devices-en.png",
+      "masks": [],
+      "ms": 558.003,
+      "ner": "model",
+      "rules": 1.5634,
+      "rss": 279.48046875
+    },
+    {
+      "file": "054-devices-uk.png",
+      "masks": [],
+      "ms": 751.3611999999999,
+      "ner": "model",
+      "rules": 1.4465999999999999,
+      "rss": 273.05859375
+    },
+    {
+      "file": "055-devices-en.png",
+      "masks": [],
+      "ms": 568.2378,
+      "ner": "model",
+      "rules": 1.5442,
+      "rss": 272.3671875
+    },
+    {
+      "file": "056-cinema-uk.png",
+      "masks": [],
+      "ms": 1343.3679,
+      "ner": "model",
+      "rules": 2.9884,
+      "rss": 272.52734375
+    },
+    {
+      "file": "057-cinema-en.png",
+      "masks": [],
+      "ms": 988.1836000000001,
+      "ner": "model",
+      "rules": 1.3117,
+      "rss": 272.22265625
+    },
+    {
+      "file": "058-cinema-uk.png",
+      "masks": [],
+      "ms": 913.7124,
+      "ner": "model",
+      "rules": 1.9488,
+      "rss": 272.390625
+    },
+    {
+      "file": "059-cinema-en.png",
+      "masks": [],
+      "ms": 1063.8828,
+      "ner": "model",
+      "rules": 1.5666,
+      "rss": 276.12890625
+    },
+    {
+      "file": "060-cinema-uk.png",
+      "masks": [],
+      "ms": 853.2094,
+      "ner": "model",
+      "rules": 1.5996000000000001,
+      "rss": 278.04296875
+    },
+    {
+      "file": "061-backups-en.png",
+      "masks": [],
+      "ms": 479.1432,
+      "ner": "model",
+      "rules": 0.7813,
+      "rss": 272.53515625
+    },
+    {
+      "file": "062-backups-uk.png",
+      "masks": [],
+      "ms": 1089.0686999999998,
+      "ner": "model",
+      "rules": 2.7076000000000002,
+      "rss": 273.63671875
+    },
+    {
+      "file": "063-backups-en.png",
+      "masks": [],
+      "ms": 484.2088,
+      "ner": "model",
+      "rules": 0.9861,
+      "rss": 272.23828125
+    },
+    {
+      "file": "064-backups-uk.png",
+      "masks": [],
+      "ms": 677.3673,
+      "ner": "model",
+      "rules": 1.4392999999999998,
+      "rss": 280.859375
+    },
+    {
+      "file": "065-backups-en.png",
+      "masks": [],
+      "ms": 746.3704,
+      "ner": "model",
+      "rules": 1.1628999999999998,
+      "rss": 273.0234375
+    },
+    {
+      "file": "066-news-uk.png",
+      "masks": [],
+      "ms": 648.9414999999999,
+      "ner": "model",
+      "rules": 1.4967,
+      "rss": 272.55859375
+    },
+    {
+      "file": "067-news-en.png",
+      "masks": [],
+      "ms": 983.6083,
+      "ner": "model",
+      "rules": 1.0201,
+      "rss": 272.60546875
+    },
+    {
+      "file": "068-news-uk.png",
+      "masks": [],
+      "ms": 720.1185,
+      "ner": "model",
+      "rules": 1.6499,
+      "rss": 272.3515625
+    },
+    {
+      "file": "069-news-en.png",
+      "masks": [],
+      "ms": 672.5666,
+      "ner": "model",
+      "rules": 1.267,
+      "rss": 272.31640625
+    },
+    {
+      "file": "070-news-uk.png",
+      "masks": [
+        {
+          "bottom": 38,
+          "kind": "name",
+          "right": 145,
+          "tier": "medium",
+          "x": 52,
+          "y": 16
+        }
+      ],
+      "ms": 824.5902000000001,
+      "ner": "model",
+      "rules": 1.7334,
+      "rss": 280.74609375
+    },
+    {
+      "file": "071-tracks-en.png",
+      "masks": [],
+      "ms": 428.0818,
+      "ner": "model",
+      "rules": 3.0544000000000002,
+      "rss": 272.4296875
+    },
+    {
+      "file": "072-tracks-uk.png",
+      "masks": [],
+      "ms": 448.869,
+      "ner": "model",
+      "rules": 1.1911999999999998,
+      "rss": 280.4453125
+    },
+    {
+      "file": "073-tracks-en.png",
+      "masks": [],
+      "ms": 463.54040000000003,
+      "ner": "model",
+      "rules": 0.9129999999999999,
+      "rss": 272.88671875
+    },
+    {
+      "file": "074-tracks-uk.png",
+      "masks": [
+        {
+          "bottom": 347,
+          "kind": "name",
+          "right": 149,
+          "tier": "medium",
+          "x": 49,
+          "y": 323
+        }
+      ],
+      "ms": 520.5917,
+      "ner": "model",
+      "rules": 1.3395,
+      "rss": 272.609375
+    },
+    {
+      "file": "075-tracks-en.png",
+      "masks": [],
+      "ms": 407.0358,
+      "ner": "model",
+      "rules": 1.2590999999999999,
+      "rss": 271.9765625
+    },
+    {
+      "file": "076-bike-uk.png",
+      "masks": [
+        {
+          "bottom": 269,
+          "kind": "name",
+          "right": 620,
+          "tier": "medium",
+          "x": 552,
+          "y": 250
+        }
+      ],
+      "ms": 550.6599,
+      "ner": "model",
+      "rules": 2.9556999999999998,
+      "rss": 280.203125
+    },
+    {
+      "file": "077-bike-en.png",
+      "masks": [],
+      "ms": 644.4616,
+      "ner": "model",
+      "rules": 1.5505,
+      "rss": 277.625
+    },
+    {
+      "file": "078-bike-uk.png",
+      "masks": [],
+      "ms": 714.1092,
+      "ner": "model",
+      "rules": 1.4426,
+      "rss": 273.53515625
+    },
+    {
+      "file": "079-bike-en.png",
+      "masks": [],
+      "ms": 736.0412,
+      "ner": "model",
+      "rules": 1.5417,
+      "rss": 274.43359375
+    },
+    {
+      "file": "080-bike-uk.png",
+      "masks": [
+        {
+          "bottom": 332,
+          "kind": "name",
+          "right": 641,
+          "tier": "medium",
+          "x": 573,
+          "y": 316
+        }
+      ],
+      "ms": 1030.6980999999998,
+      "ner": "model",
+      "rules": 2.2274,
+      "rss": 272.9375
+    },
+    {
+      "file": "081-converter-en.png",
+      "masks": [],
+      "ms": 289.9921,
+      "ner": "model",
+      "rules": 1.1245,
+      "rss": 272.41015625
+    },
+    {
+      "file": "082-converter-uk.png",
+      "masks": [
+        {
+          "bottom": 40,
+          "kind": "name",
+          "right": 153,
+          "tier": "medium",
+          "x": 60,
+          "y": 16
+        }
+      ],
+      "ms": 336.3138,
+      "ner": "model",
+      "rules": 0.8439,
+      "rss": 273.33984375
+    },
+    {
+      "file": "083-converter-en.png",
+      "masks": [],
+      "ms": 466.79330000000004,
+      "ner": "model",
+      "rules": 0.6497,
+      "rss": 272.17578125
+    },
+    {
+      "file": "084-converter-uk.png",
+      "masks": [],
+      "ms": 243.1866,
+      "ner": "model",
+      "rules": 0.5892999999999999,
+      "rss": 272.38671875
+    },
+    {
+      "file": "085-converter-en.png",
+      "masks": [],
+      "ms": 212.2561,
+      "ner": "model",
+      "rules": 1.171,
+      "rss": 277.48828125
+    },
+    {
+      "file": "086-events-uk.png",
+      "masks": [],
+      "ms": 1363.7647,
+      "ner": "model",
+      "rules": 1.9862,
+      "rss": 272.06640625
+    },
+    {
+      "file": "087-events-en.png",
+      "masks": [],
+      "ms": 1169.2026,
+      "ner": "model",
+      "rules": 1.7546,
+      "rss": 273.0546875
+    },
+    {
+      "file": "088-events-uk.png",
+      "masks": [],
+      "ms": 1115.4968000000001,
+      "ner": "model",
+      "rules": 3.7878,
+      "rss": 272.33984375
+    },
+    {
+      "file": "089-events-en.png",
+      "masks": [],
+      "ms": 869.4918,
+      "ner": "model",
+      "rules": 1.5573,
+      "rss": 273.40625
+    },
+    {
+      "file": "090-events-uk.png",
+      "masks": [],
+      "ms": 809.2367,
+      "ner": "model",
+      "rules": 2.3617,
+      "rss": 272.50390625
+    },
+    {
+      "file": "091-reader-en.png",
+      "masks": [],
+      "ms": 852.4331000000001,
+      "ner": "model",
+      "rules": 1.1798,
+      "rss": 280.453125
+    },
+    {
+      "file": "092-reader-uk.png",
+      "masks": [],
+      "ms": 647.7728000000001,
+      "ner": "model",
+      "rules": 5.4484,
+      "rss": 273.40625
+    },
+    {
+      "file": "093-reader-en.png",
+      "masks": [],
+      "ms": 1374.9911,
+      "ner": "model",
+      "rules": 3.357,
+      "rss": 281.4453125
+    },
+    {
+      "file": "094-reader-uk.png",
+      "masks": [],
+      "ms": 1010.5321,
+      "ner": "model",
+      "rules": 2.2752,
+      "rss": 273.0078125
+    },
+    {
+      "file": "095-reader-en.png",
+      "masks": [],
+      "ms": 1228.0315,
+      "ner": "model",
+      "rules": 3.1212,
+      "rss": 279.9921875
+    },
+    {
+      "file": "096-basket-uk.png",
+      "masks": [
+        {
+          "bottom": 35,
+          "kind": "name",
+          "right": 103,
+          "tier": "medium",
+          "x": 52,
+          "y": 16
+        },
+        {
+          "bottom": 129,
+          "kind": "name",
+          "right": 122,
+          "tier": "medium",
+          "x": 59,
+          "y": 110
+        }
+      ],
+      "ms": 1789.4239,
+      "ner": "model",
+      "rules": 3.0077,
+      "rss": 273.08203125
+    },
+    {
+      "file": "097-basket-en.png",
+      "masks": [
+        {
+          "bottom": 415,
+          "kind": "name",
+          "right": 200,
+          "tier": "low",
+          "x": 123,
+          "y": 395
+        }
+      ],
+      "ms": 1163.3458,
+      "ner": "model",
+      "rules": 2.6029,
+      "rss": 276.55078125
+    },
+    {
+      "file": "098-basket-uk.png",
+      "masks": [
+        {
+          "bottom": 34,
+          "kind": "name",
+          "right": 100,
+          "tier": "medium",
+          "x": 52,
+          "y": 18
+        },
+        {
+          "bottom": 129,
+          "kind": "name",
+          "right": 117,
+          "tier": "medium",
+          "x": 58,
+          "y": 111
+        },
+        {
+          "bottom": 552,
+          "kind": "name",
+          "right": 176,
+          "tier": "medium",
+          "x": 122,
+          "y": 530
+        }
+      ],
+      "ms": 768.1286,
+      "ner": "model",
+      "rules": 1.8892,
+      "rss": 273.3359375
+    },
+    {
+      "file": "099-basket-en.png",
+      "masks": [
+        {
+          "bottom": 286,
+          "kind": "name",
+          "right": 222,
+          "tier": "low",
+          "x": 124,
+          "y": 263
+        }
+      ],
+      "ms": 1542.7146,
+      "ner": "model",
+      "rules": 1.9819999999999998,
+      "rss": 273.421875
+    },
+    {
+      "file": "100-basket-uk.png",
+      "masks": [
+        {
+          "bottom": 210,
+          "kind": "name",
+          "right": 203,
+          "tier": "medium",
+          "x": 69,
+          "y": 172
+        },
+        {
+          "bottom": 416,
+          "kind": "name",
+          "right": 217,
+          "tier": "medium",
+          "x": 162,
+          "y": 394
+        }
+      ],
+      "ms": 1032.8498,
+      "ner": "model",
+      "rules": 1.5865,
+      "rss": 277.6640625
+    }
+  ]
+}

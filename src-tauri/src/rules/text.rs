@@ -19,6 +19,10 @@ pub(crate) struct TextMatch {
 }
 
 pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
+    detect_with(text, true)
+}
+
+pub(crate) fn detect_with(text: &str, general: bool) -> Vec<TextMatch> {
     let mut hits = Vec::new();
     let mut offset = 0;
     // Never join two different fields across a newline. Count the original
@@ -44,7 +48,7 @@ pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
         if let Some(cells) = table.as_ref().and_then(|t| t.row(line)) {
             for (span, field) in cells {
                 let cell = &line[span.clone()];
-                if field == Field::Person && is_name_cell(cell) {
+                if general && field == Field::Person && is_name_cell(cell) {
                     hits.push(Contact {
                         span: base + span.start..base + span.end,
                         kind: "name",
@@ -100,6 +104,10 @@ pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
             }
         }
         hits.extend(repeats);
+    }
+    if !general {
+        hits.retain(|h| h.kind != "name");
+        return positions(text, hits);
     }
     // Structured names whose punctuation would otherwise split the match.
     static SPECIAL: LazyLock<Regex> = LazyLock::new(|| {
@@ -185,6 +193,10 @@ pub(crate) fn detect(text: &str) -> Vec<TextMatch> {
             .get(i)
             .is_some_and(|s| s.start <= hit.span.start && hit.span.end <= s.end)
     });
+    positions(text, hits)
+}
+
+fn positions(text: &str, mut hits: Vec<Contact>) -> Vec<TextMatch> {
     hits.sort_by_key(|hit| hit.span.start);
 
     // One forward pass, even when a very long input has many matches.

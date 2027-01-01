@@ -1,0 +1,615 @@
+{
+  "machine": "Windows 10, Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "threadpoolctl": "3.6.0",
+    "joblib": "1.5.2"
+  },
+  "seed": 61,
+  "results": [
+    {
+      "dataset": "screens",
+      "model": "logistic",
+      "features": [
+        "aspect",
+        "capitals",
+        "column_peers",
+        "confidence_min",
+        "given_tokens",
+        "initials",
+        "joined",
+        "letters",
+        "lowercase_repeats",
+        "nearby_amount",
+        "nearby_email",
+        "nearby_handle",
+        "nearby_icons",
+        "nearby_label",
+        "nearby_link",
+        "nearby_numbers",
+        "nearby_percent",
+        "nearby_phone",
+        "nearby_time",
+        "numeric_below",
+        "numeric_peers",
+        "person_max",
+        "person_mean",
+        "preceding_colon",
+        "relative_height",
+        "repeated",
+        "same_row",
+        "short_peers",
+        "similar_width_peers",
+        "surname_tokens",
+        "upper_tokens",
+        "words"
+      ],
+      "fit_ms": 65.6857,
+      "threshold": 0.04998730893503065,
+      "validation": {
+        "tp": 37,
+        "fp": 82,
+        "fn": 0,
+        "tn": 1060,
+        "precision": 0.31092436974789917,
+        "recall": 1.0,
+        "f1": 0.47435897435897434
+      },
+      "size_bytes": 2133,
+      "sha256": "6edceb76ec3c29cd54971f92cb71942e2cc91bb6b634d7643e8575a9c1756a2c",
+      "timings": {
+        "1": {
+          "median_ms": 0.52315,
+          "p95_ms": 1.479655
+        },
+        "16": {
+          "median_ms": 0.50845,
+          "p95_ms": 0.57639
+        }
+      },
+      "memory": {
+        "base_mib": 31.515625,
+        "total_mib": 101.0625,
+        "extra_mib": 69.546875,
+        "private_delta_mib": 86.4140625
+      },
+      "test": {
+        "tp": 44,
+        "fp": 100,
+        "fn": 1,
+        "tn": 895,
+        "precision": 0.3055555555555556,
+        "recall": 0.9777777777777777,
+        "f1": 0.4656084656084656
+      },
+      "default_test": {
+        "tp": 42,
+        "fp": 27,
+        "fn": 3,
+        "tn": 968,
+        "precision": 0.6086956521739131,
+        "recall": 0.9333333333333333,
+        "f1": 0.7368421052631579
+      },
+      "active": {
+        "tp": 44,
+        "fp": 3,
+        "fn": 1,
+        "tn": 5,
+        "precision": 0.9361702127659575,
+        "recall": 0.9777777777777777,
+        "f1": 0.9565217391304348
+      },
+      "challenge": {
+        "tp": 44,
+        "fp": 16,
+        "fn": 1,
+        "tn": 26,
+        "precision": 0.7333333333333333,
+        "recall": 0.9777777777777777,
+        "f1": 0.8380952380952381
+      },
+      "misses": [
+        {
+          "row": 11,
+          "score": 0.014291007322073685,
+          "active": true
+        }
+      ]
+    },
+    {
+      "dataset": "screens",
+      "model": "forest",
+      "features": [
+        "aspect",
+        "capitals",
+        "column_peers",
+        "confidence_min",
+        "given_tokens",
+        "initials",
+        "joined",
+        "letters",
+        "lowercase_repeats",
+        "nearby_amount",
+        "nearby_email",
+        "nearby_handle",
+        "nearby_icons",
+        "nearby_label",
+        "nearby_link",
+        "nearby_numbers",
+        "nearby_percent",
+        "nearby_phone",
+        "nearby_time",
+        "numeric_below",
+        "numeric_peers",
+        "person_max",
+        "person_mean",
+        "preceding_colon",
+        "relative_height",
+        "repeated",
+        "same_row",
+        "short_peers",
+        "similar_width_peers",
+        "surname_tokens",
+        "upper_tokens",
+        "words"
+      ],
+      "fit_ms": 504.2483,
+      "threshold": 0.05743734691519103,
+      "validation": {
+        "tp": 37,
+        "fp": 64,
+        "fn": 0,
+        "tn": 1078,
+        "precision": 0.36633663366336633,
+        "recall": 1.0,
+        "f1": 0.5362318840579711
+      },
+      "size_bytes": 589584,
+      "sha256": "a83e203b2697d359edcc3288094d71b5440881957c4685295168387cebd1cc35",
+      "timings": {
+        "1": {
+          "median_ms": 8.253599999999999,
+          "p95_ms": 19.408814999999997
+        },
+        "16": {
+          "median_ms": 8.233049999999999,
+          "p95_ms": 19.12316
+        }
+      },
+      "memory": {
+        "base_mib": 31.26953125,
+        "total_mib": 108.3984375,
+        "extra_mib": 77.12890625,
+        "private_delta_mib": 59.875
+      },
+      "test": {
+        "tp": 44,
+        "fp": 77,
+        "fn": 1,
+        "tn": 918,
+        "precision": 0.36363636363636365,
+        "recall": 0.9777777777777777,
+        "f1": 0.5301204819277109
+      },
+      "default_test": {
+        "tp": 40,
+        "fp": 8,
+        "fn": 5,
+        "tn": 987,
+        "precision": 0.8333333333333334,
+        "recall": 0.8888888888888888,
+        "f1": 0.8602150537634409
+      },
+      "active": {
+        "tp": 44,
+        "fp": 3,
+        "fn": 1,
+        "tn": 5,
+        "precision": 0.9361702127659575,
+        "recall": 0.9777777777777777,
+        "f1": 0.9565217391304348
+      },
+      "challenge": {
+        "tp": 44,
+        "fp": 14,
+        "fn": 1,
+        "tn": 28,
+        "precision": 0.7586206896551724,
+        "recall": 0.9777777777777777,
+        "f1": 0.8543689320388349
+      },
+      "misses": [
+        {
+          "row": 17,
+          "score": 0.03675402807392271,
+          "active": true
+        }
+      ]
+    },
+    {
+      "dataset": "screens",
+      "model": "lightgbm",
+      "features": [
+        "aspect",
+        "capitals",
+        "column_peers",
+        "confidence_min",
+        "given_tokens",
+        "initials",
+        "joined",
+        "letters",
+        "lowercase_repeats",
+        "nearby_amount",
+        "nearby_email",
+        "nearby_handle",
+        "nearby_icons",
+        "nearby_label",
+        "nearby_link",
+        "nearby_numbers",
+        "nearby_percent",
+        "nearby_phone",
+        "nearby_time",
+        "numeric_below",
+        "numeric_peers",
+        "person_max",
+        "person_mean",
+        "preceding_colon",
+        "relative_height",
+        "repeated",
+        "same_row",
+        "short_peers",
+        "similar_width_peers",
+        "surname_tokens",
+        "upper_tokens",
+        "words"
+      ],
+      "fit_ms": 152.0896,
+      "threshold": 0.022278266171356517,
+      "validation": {
+        "tp": 37,
+        "fp": 37,
+        "fn": 0,
+        "tn": 1105,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "size_bytes": 145252,
+      "sha256": "30138ce46507ae5919152a5ff38d74d7d051b9120f77a54ec0e05a1ea47aab00",
+      "timings": {
+        "1": {
+          "median_ms": 0.26705,
+          "p95_ms": 0.54575
+        },
+        "16": {
+          "median_ms": 0.6087,
+          "p95_ms": 1.272634999999999
+        }
+      },
+      "memory": {
+        "base_mib": 31.33203125,
+        "total_mib": 99.171875,
+        "extra_mib": 67.83984375,
+        "private_delta_mib": 51.8828125
+      },
+      "test": {
+        "tp": 44,
+        "fp": 51,
+        "fn": 1,
+        "tn": 944,
+        "precision": 0.4631578947368421,
+        "recall": 0.9777777777777777,
+        "f1": 0.6285714285714286
+      },
+      "default_test": {
+        "tp": 41,
+        "fp": 15,
+        "fn": 4,
+        "tn": 980,
+        "precision": 0.7321428571428571,
+        "recall": 0.9111111111111111,
+        "f1": 0.8118811881188119
+      },
+      "active": {
+        "tp": 44,
+        "fp": 2,
+        "fn": 1,
+        "tn": 6,
+        "precision": 0.9565217391304348,
+        "recall": 0.9777777777777777,
+        "f1": 0.967032967032967
+      },
+      "challenge": {
+        "tp": 44,
+        "fp": 9,
+        "fn": 1,
+        "tn": 33,
+        "precision": 0.8301886792452831,
+        "recall": 0.9777777777777777,
+        "f1": 0.8979591836734694
+      },
+      "misses": [
+        {
+          "row": 17,
+          "score": 0.003994085003615383,
+          "active": true
+        }
+      ]
+    },
+    {
+      "dataset": "text",
+      "model": "logistic",
+      "features": [
+        "capitals",
+        "followed_by_colon",
+        "greeting",
+        "in_quotes",
+        "initials",
+        "joined",
+        "letters",
+        "line_end",
+        "line_start",
+        "lowercase_repeats",
+        "nearby_amount",
+        "nearby_email",
+        "nearby_handle",
+        "nearby_label",
+        "nearby_link",
+        "nearby_numbers",
+        "nearby_percent",
+        "nearby_phone",
+        "nearby_time",
+        "numeric_peers",
+        "preceding_colon",
+        "repeated",
+        "row_separators",
+        "same_row",
+        "short_peers",
+        "upper_tokens",
+        "words"
+      ],
+      "fit_ms": 7.712,
+      "threshold": 0.06326248139889169,
+      "validation": {
+        "tp": 102,
+        "fp": 66,
+        "fn": 0,
+        "tn": 22,
+        "precision": 0.6071428571428571,
+        "recall": 1.0,
+        "f1": 0.7555555555555555
+      },
+      "size_bytes": 1973,
+      "sha256": "7c55a18152f4eb133d9f2bba134e6b7e24cf0383454165e64bc694f422c40b9c",
+      "timings": {
+        "1": {
+          "median_ms": 0.9224,
+          "p95_ms": 1.253235
+        },
+        "16": {
+          "median_ms": 0.3793,
+          "p95_ms": 0.57739
+        }
+      },
+      "memory": {
+        "base_mib": 31.0078125,
+        "total_mib": 100.25390625,
+        "extra_mib": 69.24609375,
+        "private_delta_mib": 85.3828125
+      },
+      "test": {
+        "tp": 75,
+        "fp": 96,
+        "fn": 0,
+        "tn": 55,
+        "precision": 0.43859649122807015,
+        "recall": 1.0,
+        "f1": 0.6097560975609756
+      },
+      "default_test": {
+        "tp": 34,
+        "fp": 13,
+        "fn": 41,
+        "tn": 138,
+        "precision": 0.723404255319149,
+        "recall": 0.4533333333333333,
+        "f1": 0.5573770491803278
+      },
+      "active": {
+        "tp": 75,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "misses": []
+    },
+    {
+      "dataset": "text",
+      "model": "forest",
+      "features": [
+        "capitals",
+        "followed_by_colon",
+        "greeting",
+        "in_quotes",
+        "initials",
+        "joined",
+        "letters",
+        "line_end",
+        "line_start",
+        "lowercase_repeats",
+        "nearby_amount",
+        "nearby_email",
+        "nearby_handle",
+        "nearby_label",
+        "nearby_link",
+        "nearby_numbers",
+        "nearby_percent",
+        "nearby_phone",
+        "nearby_time",
+        "numeric_peers",
+        "preceding_colon",
+        "repeated",
+        "row_separators",
+        "same_row",
+        "short_peers",
+        "upper_tokens",
+        "words"
+      ],
+      "fit_ms": 304.1338,
+      "threshold": 0.03613297528317389,
+      "validation": {
+        "tp": 102,
+        "fp": 63,
+        "fn": 0,
+        "tn": 25,
+        "precision": 0.6181818181818182,
+        "recall": 1.0,
+        "f1": 0.7640449438202247
+      },
+      "size_bytes": 920669,
+      "sha256": "1450b33007fc7819e13de2d6b909c7a189b27be102d7ad124ef2e9ec1507cb4e",
+      "timings": {
+        "1": {
+          "median_ms": 8.7674,
+          "p95_ms": 22.066229999999994
+        },
+        "16": {
+          "median_ms": 15.475999999999999,
+          "p95_ms": 32.27371499999998
+        }
+      },
+      "memory": {
+        "base_mib": 30.54296875,
+        "total_mib": 108.78515625,
+        "extra_mib": 78.2421875,
+        "private_delta_mib": 61.17578125
+      },
+      "test": {
+        "tp": 75,
+        "fp": 93,
+        "fn": 0,
+        "tn": 58,
+        "precision": 0.44642857142857145,
+        "recall": 1.0,
+        "f1": 0.6172839506172839
+      },
+      "default_test": {
+        "tp": 34,
+        "fp": 21,
+        "fn": 41,
+        "tn": 130,
+        "precision": 0.6181818181818182,
+        "recall": 0.4533333333333333,
+        "f1": 0.5230769230769231
+      },
+      "active": {
+        "tp": 75,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "misses": []
+    },
+    {
+      "dataset": "text",
+      "model": "lightgbm",
+      "features": [
+        "capitals",
+        "followed_by_colon",
+        "greeting",
+        "in_quotes",
+        "initials",
+        "joined",
+        "letters",
+        "line_end",
+        "line_start",
+        "lowercase_repeats",
+        "nearby_amount",
+        "nearby_email",
+        "nearby_handle",
+        "nearby_label",
+        "nearby_link",
+        "nearby_numbers",
+        "nearby_percent",
+        "nearby_phone",
+        "nearby_time",
+        "numeric_peers",
+        "preceding_colon",
+        "repeated",
+        "row_separators",
+        "same_row",
+        "short_peers",
+        "upper_tokens",
+        "words"
+      ],
+      "fit_ms": 35.7608,
+      "threshold": 0.0066212377431059295,
+      "validation": {
+        "tp": 102,
+        "fp": 78,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.5666666666666667,
+        "recall": 1.0,
+        "f1": 0.723404255319149
+      },
+      "size_bytes": 177566,
+      "sha256": "776599df8fb752784a521fbd8a06e95bb47d7024a8cb22d7ccc109884c06e481",
+      "timings": {
+        "1": {
+          "median_ms": 0.26635,
+          "p95_ms": 0.3218849999999999
+        },
+        "16": {
+          "median_ms": 0.18964999999999999,
+          "p95_ms": 0.36745
+        }
+      },
+      "memory": {
+        "base_mib": 30.40625,
+        "total_mib": 98.34765625,
+        "extra_mib": 67.94140625,
+        "private_delta_mib": 53.21484375
+      },
+      "test": {
+        "tp": 75,
+        "fp": 136,
+        "fn": 0,
+        "tn": 15,
+        "precision": 0.35545023696682465,
+        "recall": 1.0,
+        "f1": 0.5244755244755245
+      },
+      "default_test": {
+        "tp": 32,
+        "fp": 13,
+        "fn": 43,
+        "tn": 138,
+        "precision": 0.7111111111111111,
+        "recall": 0.4266666666666667,
+        "f1": 0.5333333333333333
+      },
+      "active": {
+        "tp": 75,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "misses": []
+    }
+  ]
+}

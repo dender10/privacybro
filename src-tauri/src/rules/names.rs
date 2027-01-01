@@ -746,6 +746,58 @@ fn complete_name(row: &[Word], person_field: bool) -> bool {
     capitals >= 2 || capitals == 1 && strong >= 1
 }
 
+fn placeholder(text: &str) -> Option<&'static str> {
+    let value = text.trim_matches(|c: char| c.is_whitespace() || "*†‡.,:()[]".contains(c));
+    match value.to_lowercase().as_str() {
+        "none" => Some("none"),
+        "unavailable" => Some("unavailable"),
+        "немає" => Some("немає"),
+        "відсутнє" => Some("відсутнє"),
+        _ => None,
+    }
+}
+
+// Only consider an entire isolated cell. A placeholder can otherwise seed
+// a high-confidence name and spread to matching rows in the column.
+fn empty_cell(row: &[Word], rows: &[Vec<Word>]) -> bool {
+    let [cell] = row else { return false };
+    if placeholder(&cell.text).is_some() {
+        return true;
+    }
+    // Bilingual OCR sometimes reads one English cell as Cyrillic. Only
+    // accept a substitution if a nearby aligned cell confirms the spelling.
+    if cell.text.is_ascii() {
+        return false;
+    }
+    let latin: String = cell
+        .text
+        .chars()
+        .map(|c| match c {
+            'М' | 'Л' | 'Ш' | 'И' | 'Н' => 'N',
+            'п' => 'n',
+            'о' => 'o',
+            'е' => 'e',
+            'а' => 'a',
+            'і' => 'i',
+            _ => c,
+        })
+        .collect();
+    let Some(target) = placeholder(&latin) else {
+        return false;
+    };
+    let h = (cell.bottom - cell.y).max(8);
+    rows.iter().any(|row| {
+        let [other] = row.as_slice() else {
+            return false;
+        };
+        let dy = cell.y.abs_diff(other.y);
+        dy > h
+            && dy <= 10 * h
+            && (cell.right.abs_diff(other.right) <= h / 2 || cell.x.abs_diff(other.x) <= h / 2)
+            && placeholder(&other.text) == Some(target)
+    })
+}
+
 pub(super) fn detect(
     input: &[Vec<Word>],
     width: u32,
@@ -754,6 +806,8 @@ pub(super) fn detect(
 ) -> Vec<Detection> {
     let mut repaired = input.to_vec();
     repair_fragments(&mut repaired);
+    super::web::clear_actions(&mut repaired, input, width, height);
+    repaired.retain(|row| !empty_cell(row, input));
     // A commemorative street name is not a contact. Exclude just the street
     // segment from both the candidate and repeated-name passes.
     // A single damaged glyph can invalidate a whole uppercase holder.
@@ -793,6 +847,7 @@ pub(super) fn detect(
         }
     }
     let lines = &repaired[..];
+    let layout = super::interface::Layout::new(lines, width, height);
     let mailboxes: Vec<_> = lines
         .iter()
         .flatten()
@@ -1080,6 +1135,18 @@ pub(super) fn detect(
             }
             let score = group.iter().filter_map(|w| w.person).fold(0f32, f32::max);
             let is_given = given(&key(&first.text));
+            if !multi
+                && !inline
+                && !is_given
+                && !surname(&key(&first.text))
+                && fields_context
+                    .metrics
+                    .as_ref()
+                    .is_some_and(|grid| grid.control(words, i, height))
+            {
+                i += 1;
+                continue;
+            }
             let pattern = multi
                 && (is_given
                     || group.iter().any(|w| {
@@ -1147,6 +1214,53 @@ pub(super) fn detect(
                                     && local.split(['.', '_', '-']).any(|s| s == part)
                             }))
                 });
+            // A high model score on one capitalized word does not identify
+            // its role. Keep personal evidence and check the surrounding UI
+            // before inserting an isolated token into the repeat dictionary.
+            if !labelled
+                && !person_field
+                && !participant
+                && !roster
+                && !pattern
+                && !is_given
+                && !surname(&key(&first.text))
+                && !byline
+                && !compound
+                && layout.caption(words, i, end)
+            {
+                i = end;
+                continue;
+            }
+            if !multi
+                && !labelled
+                && !participant
+                && !person_field
+                && !is_given
+                && score < 0.4
+                && layout.route(words, i)
+            {
+                i = end;
+                continue;
+            }
+            let icon_pair = group.len() == 2
+                && first.text.chars().count() <= 2
+                && first.person.unwrap_or_default() < 0.2
+                && group[1].person.unwrap_or_default() < 0.2
+                && !given(&key(&group[1].text))
+                && !surname(&key(&group[1].text));
+            if (!multi || icon_pair)
+                && !inline
+                && !is_given
+                && !surname(&key(&first.text))
+                && !participant
+                && !person_field
+                && layout
+                    .role(words, i, labelled)
+                    .is_some_and(|role| !multi || role == super::interface::Role::FileMetadata)
+            {
+                i = end;
+                continue;
+            }
             // In an app header even a single brand can score highly as a
             // person. A clock aligned with the title adds contrary evidence.
             if !multi && !labelled && !is_given && !surname(&key(&first.text)) && i == 0 {
@@ -1225,35 +1339,100 @@ pub(super) fn detect(
             }
         }
     }
+    let mut unique = merge_readings(out);
+    suggest_variants(&known, lines, &mut unique, width, height);
+    unique
+}
+
+// The page pass and a more detailed crop can read different parts of
+// the same word. Keep all covered pixels and the stronger default tier.
+// Merely touching padded rectangles are still independent names.
+fn merge_readings(mut out: Vec<Detection>) -> Vec<Detection> {
     out.sort_by_key(|d| (d.y, d.x));
     let mut unique: Vec<Detection> = Vec::new();
-    for d in out {
-        if let Some(prev) = unique
-            .iter_mut()
-            .find(|p| p.x.abs_diff(d.x) <= 5 && p.y.abs_diff(d.y) <= 4)
-        {
-            // Two OCR passes may agree on the start but only one captures
-            // the suffix. Prefer the complete high-confidence reading.
-            if (prev.tier == "low" && d.tier != "low")
-                || (d.tier == "high"
-                    && d.right > prev.right + 5
-                    && d.value.split_whitespace().count() > prev.value.split_whitespace().count()
-                    && d.value.chars().next().map(|c| c.is_uppercase())
-                        == prev.value.chars().next().map(|c| c.is_uppercase()))
+    for mut d in out {
+        let mut i = 0;
+        while i < unique.len() {
+            let p = &unique[i];
+            let overlap = p.right.min(d.right).saturating_sub(p.x.max(d.x));
+            let vertical = p.bottom.min(d.bottom).saturating_sub(p.y.max(d.y));
+            if overlap * 2 < (p.right - p.x).min(d.right - d.x)
+                || vertical * 3 < 2 * (p.bottom - p.y).min(d.bottom - d.y)
             {
-                *prev = d
+                i += 1;
+                continue;
             }
-        } else {
-            unique.push(d);
+            let prev = unique.remove(i);
+            if prev.right - prev.x > d.right - d.x {
+                d.value = prev.value;
+            }
+            if prev.tier == "high" || d.tier == "low" {
+                d.tier = prev.tier;
+            }
+            d.x = d.x.min(prev.x);
+            d.y = d.y.min(prev.y);
+            d.right = d.right.max(prev.right);
+            d.bottom = d.bottom.max(prev.bottom);
         }
+        unique.push(d);
     }
-    suggest_variants(&known, lines, &mut unique, width, height);
     unique
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn scored_cell(text: &str, y: u32, score: f32) -> Word {
+        Word {
+            text: text.into(),
+            x: 180,
+            right: 220,
+            y,
+            bottom: y + 14,
+            person: Some(score),
+            conf: 90.,
+            column: None,
+        }
+    }
+
+    #[test]
+    fn placeholders_cannot_seed_or_inherit_name_repeats() {
+        let rows = vec![
+            vec![scored_cell("Мопе", 10, 0.06)],
+            vec![scored_cell("Мопе", 55, 0.995)],
+            vec![scored_cell("None*", 100, 0.99)],
+            vec![scored_cell("None", 145, 0.99)],
+            vec![scored_cell("Немає", 190, 0.99)],
+            vec![scored_cell("Unavailable", 235, 0.99)],
+        ];
+        assert!(super::super::detect(&rows, 400, 300).is_empty());
+    }
+
+    #[test]
+    fn placeholder_lookalikes_need_an_aligned_reference() {
+        let mut reference = scored_cell("None", 100, 0.99);
+        reference.x += 90;
+        reference.right += 90;
+        let mut last = scored_cell("None", 155, 0.99);
+        last.x += 45;
+        last.right += 45;
+        let rows = vec![
+            vec![scored_cell("Мопе", 55, 0.995)],
+            vec![reference],
+            vec![scored_cell("Anna", 155, 0.99), last],
+            vec![scored_cell("Nora", 200, 0.99)],
+        ];
+        let found = super::super::detect(&rows, 400, 300);
+        for y in [55, 155, 200] {
+            assert!(found
+                .iter()
+                .any(|d| d.kind == "name" && d.y <= y && d.bottom >= y + 14));
+        }
+        assert!(found
+            .iter()
+            .any(|d| d.kind == "name" && d.y <= 155 && d.bottom >= 169 && d.right >= 265));
+    }
 
     #[test]
     fn international_screenshot_fields_are_single_masks() {

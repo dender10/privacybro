@@ -15,13 +15,17 @@ fn check(text: &str, limit: usize) -> Result<(), &'static str> {
 #[tauri::command]
 pub(crate) async fn scan_text(
     text: String,
+    profiles: tauri::State<'_, crate::profiles::Profiles>,
     state: tauri::State<'_, Arc<Engines>>,
 ) -> Result<Vec<TextMatch>, &'static str> {
     check(&text, 100_000)?;
+    let profile = profiles.snapshot()?;
     let scanner = state.inner().clone();
-    tauri::async_runtime::spawn_blocking(move || scanner.scan(|workers| workers.text.scan(&text).0))
-        .await
-        .map_err(|_| "scan_failed")
+    tauri::async_runtime::spawn_blocking(move || {
+        scanner.scan(|workers| workers.text.scan_profile(&text, &profile))
+    })
+    .await
+    .map_err(|_| "scan_failed")
 }
 
 #[tauri::command]

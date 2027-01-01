@@ -275,6 +275,23 @@ class OcrTests(unittest.TestCase):
         gray[40:, :] = 255
         self.assertEqual(ink_extensions([row], gray), [])
 
+    def test_clipped_uppercase_word_stops_before_next_word(self):
+        from ocr import ink_extensions
+        font = ImageFont.truetype("arialbd.ttf", 22)
+        img = Image.new("L", (360, 72), 255)
+        draw = ImageDraw.Draw(img)
+        draw.text((18, 10), "SORENSEN", font=font, fill=0)
+        y, x = np.where(np.array(img) < 210)
+        left, top, end, bottom = map(int, (x.min(), y.min(), x.max()+1, y.max()+1))
+        clip = left + int(font.getlength("SOREN"))
+        draw.text((end+6, 10), "WINS", font=font, fill=0)
+        row = [dict(text="SOREN", x=left, y=top, right=clip, bottom=bottom)]
+        for gray in (np.array(img), 255-np.array(img)):
+            edges = ink_extensions([row], gray)
+            self.assertEqual(len(edges), 1)
+            self.assertGreaterEqual(edges[0][6], end-1)
+            self.assertLess(edges[0][6], end+6)
+
     def test_clipped_email_descenders_at_multiple_sizes(self):
         from ocr import ink_extensions
         for size in (24, 32, 40, 48):
@@ -384,6 +401,38 @@ class OcrTests(unittest.TestCase):
         self.assertIs(caches[0], caches[1])
         self.assertIs(caches[2], caches[3])
         self.assertIsNot(caches[1], caches[2])
+
+    def test_grayscale_handoff_matches_pillow_on_strided_crops(self):
+        from ocr import read_lines
+        readers = Readers()
+        for dark in (False, True):
+            gray = cv2.imdecode(np.frombuffer(fixture(dark), np.uint8), cv2.IMREAD_GRAYSCALE)
+            crop = gray[8:293, 11:826]
+            self.assertFalse(crop.flags.c_contiguous)
+            actual = read_lines(readers.page, crop, crop.shape)
+            self.assertTrue(actual)
+            class PillowReader:
+                def SetImageBytes(self, data, width, height, channels, stride):
+                    readers.page.SetImage(Image.fromarray(crop))
+
+                def SetSourceResolution(self, dpi):
+                    pass
+
+                def __getattr__(self, name):
+                    return getattr(readers.page, name)
+
+            expected = read_lines(PillowReader(), crop, crop.shape)
+            self.assertTrue(actual == expected)
+
+    def test_contact_batch_preserves_priority_and_recovers_from_reader_error(self):
+        readers = Readers()
+        boxes = [(i, 2, 80, 14) for i in range(7)]
+        def recognize(engine, gray, box):
+            return box[0]
+        with patch("ocr.contact_rows", side_effect=recognize):
+            self.assertEqual(readers.contact_batch(None, boxes), list(range(7)))
+            with patch.object(readers, "_other_contacts", side_effect=RuntimeError):
+                self.assertEqual(readers.contact_batch(None, boxes), list(range(7)))
 
     def test_empty(self):
         black = np.zeros((100, 100, 3), np.uint8)

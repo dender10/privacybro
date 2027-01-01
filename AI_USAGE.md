@@ -222,3 +222,87 @@ OpenAI Codex GPT-6 changed Rust worker ownership and Python request handling, ad
 ## P053.3 · Screenshot latency
 
 OpenAI Codex GPT-6 used local Python, Rust and PowerShell to profile OCR, overlap layout and name checks, add regression tests and run a paired timing comparison. The exact request is recorded privately. No delegation, new model training or remote inference.
+
+## P053.4 · Screenshot speed
+
+OpenAI Codex GPT-6 used Git, PowerShell, Python and the Rust benchmark harness. Codex compared grayscale input methods, tested the effect of disabling inversion, implemented parallel crop checks, added regression tests and compared both worker versions on all 153 synthetic images. The user request is recorded privately. No delegation, additional training or external inference.
+
+## P054 · Windows region capture
+
+OpenAI Codex GPT-6 used local Rust, TypeScript, PowerShell, Python, Node, headless Edge and WebView2. Codex implemented the tray, registered hotkey, GDI region capture, temporary WebView, workflow preference, bilingual UI and regression tests. The exact request is stored in the ignored private archive. No delegated agents, remote model inference or new training.
+
+## P054.1 · Windows startup
+
+Codex GPT-6 updated the Rust subsystem attribute, rebuilt the Windows development executable and verified its PE header with PowerShell.
+
+## P054.2 · Clean region selection
+
+OpenAI Codex GPT-6 used PowerShell, Python, Rust, TypeScript, Node, Edge and WebView2. Codex designed a native frozen-frame picker and added synthetic pixel and message tests. The private archive records the request. No uploaded screenshot was copied into project files or fixtures.
+
+## P054.3 · False positives in performance tables
+
+OpenAI Codex GPT-6 investigated a user report with a local, in-memory OCR replay. It implemented screenshot layout checks in Rust and wrote three synthetic regression tests. PowerShell, Python, Cargo and Node ran the checks and the Windows build. The original numeric reading is uncertain because the supplied image already included markings.
+
+## P054.4 · Empty table cells in screenshots
+
+OpenAI Codex GPT-6 used local Python OCR and a temporary Rust diagnostic program to reproduce a screenshot report. Codex implemented and tested isolated placeholder recognition in the Rust name detector, used PowerShell and Node to build the app, and restarted it at the user's request. The private prompt archive excludes the attachment.
+
+## P055 · Everyday screens without private data
+
+OpenAI Codex GPT-6 authored bilingual synthetic examples, offline rendering templates, a local scanner benchmark and an interactive results gallery. Codex used PowerShell, Node, Edge with Playwright, Python and Rust, inspected sample renderings, corrected a table alignment issue and verified two runs of the final corpus. The original user prompt is recorded privately.
+
+## P056 · Distinguishing interface labels from people
+
+OpenAI Codex GPT-6 designed the role checks, updated screenshot rules, added fabricated counterexamples, implemented the regression runner and updated the offline gallery. Codex used Rust, Python, PowerShell, Node and Edge via Playwright to inspect layout and compare masks with the saved baselines. The private archive records the user's request. No new weights or training were used.
+
+## P057 · Browser controls and social context
+
+OpenAI Codex GPT-6 used PowerShell, Rust, Python, TypeScript and Node to investigate five marked examples locally, implement contextual screenshot rules and editor labels, and build targeted regression tests. No attachment was copied to the repository. The private archive records the request. No new model was trained or added.
+
+## P057 fresh benchmark of 100 screenshots (2026-12-31)
+
+OpenAI Codex GPT-6 authored 100 fabricated scenes, rendered local browser fixtures, adapted the existing scanner harness, ran the P057 benchmark and built the offline report. Files include scripts/p057-cases.mjs, scripts/p057-kit.mjs, scripts/p057.mjs, scripts/everyday.py, scripts/p057.py, scripts/p057-report.mjs and PrivacyBro-P057/. The detector was unchanged. The local name model was active in all 100 results. The fixtures share 25 design families and cannot establish accuracy on live sites or coverage of sensitive data. Prompt details are in the ignored local archive.
+
+## P058 | Context for everyday screenshots (2026-12-31)
+
+OpenAI Codex GPT-6 used PowerShell, Rust, Python, Node, Playwright and offline Microsoft Edge to investigate the fabricated P057 examples, implement and test layout rules, build the Windows app, and prepare a comparison report. It examined the synthetic source layouts and derived token shapes, positions and confidence signals without storing OCR text. The local OCR and person models were unchanged. The original 100 screens guided tuning and cannot serve as a blind test. The prompt and work summary are in the private archive.
+
+## P059 | New UI layouts and independent checks (2026-12-31)
+
+OpenAI Codex GPT-6 generated the local HTML scenes, extended the Rust screenshot rules, added tests and prepared the comparison gallery and metrics. Playwright and offline Microsoft Edge rendered 100 invented screenshots. The work used PowerShell, Python 3.12, Node, Rust and the existing local OCR and name models. No model training, private account content or live website screenshots were used. The results on the 20 reserved examples were opened only after the detector was frozen. They share basic controls with the development examples. This is a small synthetic evaluation with no recorded human review. The verbatim prompt remains in the private archive.
+
+## P060 | Offline contextual features and training data (2026-12-31)
+
+OpenAI Codex GPT-6 built the offline Rust and Python feature extractors, candidate labeling, grouped splits, data loader, tests and [dataset documentation](PrivacyBro-P060/README.md). It used PowerShell, the existing Rust/Python scanner, Node and local benchmark fixtures. It consulted the Infomatrix materials. All labels derive from fabricated data, pixel annotations, synthetic text ranges or explicitly clean screens. Numeric name scores reuse the existing local person recognizer. No new model was trained or downloaded. The current run is not human-reviewed and does not establish future model accuracy. The user prompt is in the ignored private archive.
+
+## P061 | 2026-12-31 | Local name classifiers
+
+OpenAI Codex (GPT-6) wrote and ran the offline comparison scripts, selected fixed settings and validation cutoffs, reviewed numeric errors and documented results. Six models were trained locally from the project's synthetic P060 matrices using scikit-learn and LightGBM. No pretrained weights or external AI API were used for these fits. The additional agreement check was proposed after inspecting test mistakes. Raw prompts remain private. No model controls a live decision.
+
+## P062 | 2026-12-31 | Frozen ensemble evaluation
+
+OpenAI Codex GPT-6 designed the synthetic fixtures and paired evaluation, generated the screens, executed the frozen P061 models and checked aggregate and per-image results. No model training, threshold changes or user screenshots. Prompt archived privately.
+
+## P063 | 2027-01-01 | Personal protection
+
+OpenAI Codex (GPT-6) implemented the Windows user-scoped DPAPI store, the shared Rust profile matcher, optional general detection, OCR-only worker routing, bilingual editor, documentation and regression tests. No training, downloads of weights or external inference were added. The previous three-model experiment remains offline. The user prompt is recorded privately. No personal profile was collected from the user.
+
+## P063 | 2027-01-01 | Local profile behavior check
+
+Codex ran a user-requested local profile evaluation with generated examples, using the existing detector and local OCR. The case report contains outcomes only and remains outside the public project files.
+
+## P064 | 2027-01-01 | Personal matching variants
+
+OpenAI Codex (GPT-6) implemented Rust profile variants, generated synthetic checks, reproduced the earlier cases locally and tested the Windows build. No external model or training was added. User-provided profile values were used locally for this requested evaluation. The private report contains outcomes and case descriptions only.
+
+## P064 | 2027-01-01 | Profile save correction
+
+OpenAI Codex (GPT-6) reconstructed a stale two-instance save with fabricated data and implemented local revision checks, locked replacement, verification and bilingual error messages. The requested recovery used local input in memory and the app’s encrypted store. No profile contents are published.
+
+## P064 | 2027-01-01 | Windows editor recovery
+
+OpenAI Codex (GPT-6) examined process metadata and the native editor and preview flow, implemented Windows WebView2 recovery and an acknowledged in-memory transfer, and wrote regression tests using fabricated images. No OCR, detector or model settings changed.
+
+## P064 | 2027-01-01 | GitHub checkpoint
+
+OpenAI Codex (GPT-6) reviewed the Windows checkout for the GitHub checkpoint, checked private file exclusions and validated the benchmark file formats. No new model was trained or added.

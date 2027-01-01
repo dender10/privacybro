@@ -12,7 +12,6 @@ from time import perf_counter
 import cv2
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
 import tesserocr as tess
 
 # Isolated Python (-I) excludes the script directory from imports.
@@ -70,7 +69,11 @@ def read_lines(reader, image, original_shape, offset=(0, 0)):
     h, w = original_shape
     ih, iw = image.shape
     lines = {}
-    reader.SetImage(Image.fromarray(image))
+    # PIL's BMP handoff supplied 96 DPI. Without it, Tesseract can
+    # change line segmentation. Pack strided grayscale crops row by row.
+    pixels = image.tobytes()
+    reader.SetImageBytes(pixels, iw, ih, 1, iw)
+    reader.SetSourceResolution(96)
     try:
         for row in reader.GetTSVText(0).splitlines():
             cols = row.split("\t", 11)
@@ -504,7 +507,17 @@ def contact_ink(gray):
     return ink
 
 
-def retry_contacts(lines, gray, reader, page=None, layout=None):
+def contact_rows(reader, gray, box):
+    x, y, w, h = box
+    left, top = max(0, x-1), max(0, y-2)
+    crop = gray[top:y+h+2, left:x+w+1]
+    if np.median(crop) < 142:
+        crop = 255 - crop
+    enlarged = cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
+    return read_lines(reader, enlarged, crop.shape, (left, top))
+
+
+def retry_contacts(lines, gray, reader, page=None, layout=None, batch=None):
     """Recover small contacts and repair merged headings in mixed layouts."""
     if len(lines) < 3:
         return
@@ -533,6 +546,7 @@ def retry_contacts(lines, gray, reader, page=None, layout=None):
 
     candidates = [tuple(map(int, r)) for r in runs
                   if 7 <= r[3] <= 16 and 55 <= r[2] <= 330 and r[2] >= 4*r[3]]
+    selected = []
     for x, y, w, h, _ in sorted(candidates, key=priority, reverse=True):
         if not budget:
             break
@@ -543,12 +557,14 @@ def retry_contacts(lines, gray, reader, page=None, layout=None):
         if nearby and all(a["conf"] > 75 and "@" not in a["text"] and not any(c.isdigit() for c in a["text"]) for a in nearby):
             continue
         budget -= 1
-        left, top = max(0, int(x)-1), max(0, int(y)-2)
-        crop = gray[top:y+h+2, left:x+w+1]
-        if np.median(crop) < 142:
-            crop = 255 - crop
-        enlarged = cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
-        for row in read_lines(reader, enlarged, crop.shape, (left, top)):
+        selected.append((x, y, w, h))
+
+    if batch is not None and len(selected) >= 4:
+        results = batch(gray, selected)
+    else:
+        results = (contact_rows(reader, gray, box) for box in selected)
+    for (x, y, w, h), rows in zip(selected, results, strict=True):
+        for row in rows:
             for word in row:
                 token = word["text"].strip("(),.;")
                 if re.fullmatch(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|\+380\d{9}", token):
@@ -867,7 +883,7 @@ def tilted_form(gray):
     return skew
 
 
-def retry_document_rows(lines, gray, page, reader, skew=None):
+def retry_document_rows(lines, gray, page, reader, skew=None, pool=None):
     """Recover small secondary print and skewed forms, in original coordinates."""
     if gray.size > 6_000_000:
         return
@@ -954,8 +970,21 @@ def retry_document_rows(lines, gray, page, reader, skew=None):
             if nearby and nearby[0]["conf"] >= 90 and len(nearby[0]["text"]) != 4:
                 continue
             budget -= 1
-            for engine in (page,reader):
-                row = crop(x,y,w,h,engine)
+            # Keep the bilingual result first. The English fallback uses
+            # its own reader and may run while the bilingual crop is read.
+            pending = pool.submit(crop, x, y, w, h, reader) if pool else None
+            try:
+                primary = crop(x, y, w, h, page)
+            finally:
+                if pending is not None and not pending.cancel():
+                    pending.exception()  # Join even if the primary read failed.
+            for first in (True, False):
+                if first:
+                    row = primary
+                elif pending is not None and not pending.cancelled():
+                    row = pending.result()
+                else:
+                    row = crop(x, y, w, h, reader)
                 label = compact(row).lower()
                 if label in ("паспорт","passport","idcard","id-картка","чек№","чек","id-kartka","iban") or (
                         label.startswith("id-") and len(label) in (8,9)):
@@ -1018,6 +1047,36 @@ def retry_sparse_page(lines, gray, reader):
         reader.SetPageSegMode(tess.PSM.AUTO)
 
 
+def capital_tail(gray, word, bg):
+    """Follow the end of a clipped uppercase word up to a word-sized gap."""
+    x, y, r, b = (word[k] for k in ("x", "y", "right", "bottom"))
+    h = b - y
+    text = word.get("text", "")
+    if not (len(text) >= 3 and text.isalpha() and text.isupper() and r-x >= h):
+        return r
+    # Uppercase strokes share a baseline. Only follow a run that starts
+    # inside the OCR box, and never bridge a normal space to the next word.
+    start = max(x, r-h)
+    strip = gray[y:b, start:r+4*h]
+    ink = cv2.absdiff(strip, bg) > 45
+    active = np.flatnonzero(ink.sum(axis=0) >= max(2, h//6))
+    before = active[active < r-start]
+    if not len(before):
+        return r
+    end = int(before[-1])
+    for col in active[active >= r-start]:
+        if col-end > 1+max(1, h//5):
+            break
+        end = int(col)
+    if start+end+1 <= r or end == strip.shape[1]-1:
+        return r
+    # Ignore underlines and rules crossing a text box.
+    tail = ink[:, r-start:end+1]
+    if np.count_nonzero(tail.any(axis=1)) < h*.6:
+        return r
+    return start+end+1
+
+
 def ink_extensions(lines, gray):
     """Return only clipped glyphs. Original word geometry stays intact for layout."""
     result = []
@@ -1056,6 +1115,7 @@ def ink_extensions(lines, gray):
                     continue
                 bounds = [min(bounds[0], a), min(bounds[1], c),
                           max(bounds[2], a+w), max(bounds[3], c+t)]
+            bounds[2] = max(bounds[2], capital_tail(gray, word, bg))
             if max(x-bounds[0], y-bounds[1], bounds[2]-r, bounds[3]-b) >= 3:
                 result.append([x, y, r, b, *bounds])
     return result
@@ -1066,10 +1126,34 @@ class Readers:
         if not tess.tesseract_version().startswith("tesseract 5.5.4"):
             raise RuntimeError("Expected Tesseract 5.5.4")
         self.layout = ThreadPoolExecutor(max_workers=1)
+        self.contact_reader = None
         self.page = tess.PyTessBaseAPI(path=DATA, lang="eng+ukr", psm=tess.PSM.AUTO)
         self.line = tess.PyTessBaseAPI(path=DATA, lang="eng", psm=tess.PSM.SINGLE_LINE)
         if not {"eng", "ukr"}.issubset(self.page.GetLoadedLanguages()):
             raise RuntimeError("Missing OCR language")
+
+    def _other_contacts(self, gray, boxes):
+        # Only the single layout thread uses this optional English reader.
+        if self.contact_reader is None:
+            self.contact_reader = tess.PyTessBaseAPI(path=DATA, lang="eng", psm=tess.PSM.SINGLE_LINE)
+        return [contact_rows(self.contact_reader, gray, box) for box in boxes]
+
+    def contact_batch(self, gray, boxes):
+        # The ranking and the budget are fixed before dispatch. Interleave
+        # results in the original order regardless of which reader finishes first.
+        other = self.layout.submit(self._other_contacts, gray, boxes[1::2])
+        try:
+            even = [contact_rows(self.line, gray, box) for box in boxes[::2]]
+        finally:
+            if not other.cancel():
+                other.exception()
+        if other.cancelled() or other.exception() is not None:
+            odd = [contact_rows(self.line, gray, box) for box in boxes[1::2]]
+        else:
+            odd = other.result()
+        rows = [None] * len(boxes)
+        rows[::2], rows[1::2] = even, odd
+        return rows
 
     def scan(self, png, edges=None, warm_names=None):
         rgb = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR_RGB)
@@ -1099,11 +1183,11 @@ class Readers:
                 trim_blank_edges(lines, original)
             lines.extend(table_regions(original, self.page, rgb, lines, grid))
             lines.extend(note_lines(rgb, original, self.line, notes))
-            retry_contacts(lines, original, self.line, self.page, contacts)
+            retry_contacts(lines, original, self.line, self.page, contacts, self.contact_batch)
             retry_contact_gaps(lines, rgb, original, self.page, self.line)
             retry_mail_rows(lines, original, self.line)
             if layout is not None:
-                retry_document_rows(lines, original, self.page, self.line, layout.result())
+                retry_document_rows(lines, original, self.page, self.line, layout.result(), self.layout)
             normalize_fields(lines)
             lines[:] = [row for row in lines if row]
             for row in lines:
@@ -1143,14 +1227,14 @@ class ImageScanner:
                 pending = pool.submit(people.score, snapshot, cache)
 
         try:
-            lines = readers.scan(png, edges, warm_names)
+            lines = readers.scan(png, edges, warm_names if people is not None else None)
         finally:
             if pending is not None:
                 pending.result()
         result = dict(lines=lines, edges=edges, first=self.first,
                       setup_ms=self.setup if self.first else 0,
                       scan_ms=round((perf_counter() - start) * 1000))
-        status, init, inference = people.score(result["lines"], cache)
+        status, init, inference = people.score(result["lines"], cache) if people is not None else ("idle", 0, 0)
         result.update(ner=status, ner_setup_ms=init, ner_ms=inference)
         self.first = False
         return result

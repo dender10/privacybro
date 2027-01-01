@@ -592,3 +592,91 @@ Warm batch time for texts changed from 9.46 to 9.49 seconds and screenshots from
 ## P053.3 · Screenshot latency
 
 The preloaded scanner processed 153 synthetic screenshots in 230.34 seconds, down from 262.07 seconds (12.1%). Median time fell from 1,532 to 1,400 ms and P95 from 4,004 to 3,227 ms. 119 images were faster. Every mask matched P053.2. The same pixel scores apply, with 784/829 default targets, 829/829 with suggestions, zero default extras and 27 optional extras. [Matched timing report](PrivacyBro-Performance-P053.3/P053.3.md). These are warm scanner times. Startup, clipboard operations and rendering were excluded.
+
+## P053.4 · Screenshot speed
+
+In an alternating run of 153 synthetic screenshots, the preloaded median changed from 521.34 to 512.71 ms and P95 from 1,525.06 to 1,443.21 ms. Total time fell from 102.86 to 98.39 seconds. The slowest scan increased from 2,481 to 2,536 ms. 122 scans were under one second before and 128 afterwards. All mask locations, categories, tiers and continuation boxes matched the saved baseline. The earlier 1,400 ms P053.3 median came from a different session. Both versions met the target in this session. [Full timing report](PrivacyBro-Performance-P053.4/P053.4.md).
+
+## P054 · Windows region capture
+
+Synthetic checks covered reverse drags, negative monitor coordinates, settings and save failures, Quick Review confirmation, opaque copy pixels including wrapped masks, Automatic coverage of optional masks, Manual handoff, cancelling an in-flight scan, and scan failures. Native tests used a memory bitmap and a separate hidden WebView2 session with a tray icon. No user desktop pixels or real clipboard writes were needed. The P053.4 timings measure scanner performance only. End-to-end capture latency remains unmeasured.
+
+## P054.2 · Native selection tests
+
+The 88 regular Rust tests passed with 6 ignored. The isolated tray and WebView2 test also passed, along with 27 OCR tests and the headless Edge editor and capture checks. Synthetic tests checked all pixels of a crop with distinct corner colors, all drag directions, cancellation, and a hidden native selection through the preview to an intercepted copy. The Windows development executable rebuilt successfully. Physical desktop capture, mixed-DPI behavior and live drag latency were not measured.
+
+## P054.3 · False positives in performance tables
+
+Two false person boxes fell to zero in a local replay after approximating the removal of existing markup in memory. A synthetic row that reproduced the phone suggestion went from one suggestion to zero in the performance table. The original unmarked numeric row was unavailable. The tests retained a known given name and labelled and international phone numbers.
+
+All 540 synthetic text predictions matched P051. All 153 synthetic screenshot mask sets matched P053.2 exactly. Default coverage remained 1,039/1,080 text targets and 784/829 screenshot targets, with zero default extras. With suggestions the corresponding counts remained 1,064/1,080 and 829/829, with 63 and 27 extras. The reported case is outside these suites. The Windows development build succeeded and 91 Rust tests passed with 6 ignored.
+
+## P054.4 · Empty table cells in screenshots
+
+The supplied marked screenshot produced two person detections before the change and zero afterwards. This separate diagnostic was not added to the benchmark. Two new tests cover placeholder repetition, cross-script OCR, a similar token in a different column and a full name containing a placeholder word. All 540 synthetic text results and all 153 screenshot mask sets matched the saved baselines. The Windows suite passed 93 tests with 6 ignored.
+
+## P055 · Everyday screens without private data
+
+Two scans of all [60 synthetic screenshots](PrivacyBro-Everyday/README.md) matched exactly. Quick Review selected 42 false name masks on 21 screens (35%). Automatic also included one false phone mask, giving 43 false detections on 22 screens (36.7%). There were 38 screens with no detections. The 30 English screens had 11 false detections, the 30 Ukrainian screens 32. The Ukrainian project board alone accounted for nine masks, including seven occurrences of the same label. The phone suggestion spanned a product price, rating and review count. These are negative examples only. They cannot measure missed private data. [View the offline gallery](PrivacyBro-Everyday/index.html).
+
+## P056 · Distinguishing interface labels from people
+
+The Windows run of scripts/p056.py checked 540 pasted texts and 213 screenshots. All 540 text predictions matched P051. All 153 legacy mask sets matched P053.2 exactly, including positions, categories, tiers and wrapped regions. Default target coverage stayed at 1,039/1,080 for text and 784/829 for screenshots. Including suggestions stayed at 1,064/1,080 and 829/829 respectively. The original optional extras remained at 63 for text and 27 for screenshots.
+
+On 60 synthetic screens without private data, Quick Review went from 42 false masks on 21 screens to zero. Automatic went from 43 on 22 screens to zero. The 43 comprised 42 name masks and one phone suggestion. This set was used for tuning. [Compare the local overlays](PrivacyBro-Everyday/index.html). The Windows development build succeeded and 97 tests passed with six ignored.
+
+## P057 · Browser controls and social context
+
+Only focused tests were requested. The final Windows build succeeded. Fifteen selected Rust tests and three OCR tests passed. Sample screenshots 01, 02, 04 and 06 retained all 31 baseline masks exactly. Everyday cases 16 UK, 19 EN and 20 UK stayed clear. The full 213 screenshots and 540 texts were not rerun.
+
+A local replay of an already marked video page removed a toolbar false positive, detected four handle occurrences and retained the byline under a more specific category. The marked account example retained both detections in the targeted replay. Some marked images produced OCR clipping warnings. Overlays affect recognition and opaque redactions prevent checking the original content. Tests for short controls, duplicate boxes, numeric link fragments and surname extension used fabricated data. These checks cannot establish unchanged coverage across the full corpus.
+
+## P057 fresh benchmark of 100 screenshots (2026-12-31)
+
+On [100 new synthetic screens with no private data](PrivacyBro-P057/README.md), P057 returned 54 false positives on 34 screens. Quick Review preselected 50 on 30 screens. Four additional screens had only an optional suggestion. The remaining 66 screens had no flags. Names accounted for 53 masks and phone numbers for one. Ukrainian interfaces had 44 flags on 25 of 50 screens and English interfaces had 10 on 9 of 50. These scenes measure false positives only. The two language groups have different tasks and shared layouts, so this comparison cannot isolate language as a cause.
+
+## P058 | Context for everyday screenshots (2026-12-31)
+
+[P057 and P058 overlays](PrivacyBro-P057/p058.html) show the same 100 frozen synthetic scenes. Quick Review fell from 50 false masks on 30 screens to zero. Four low confidence suggestions on four more screens were eliminated. Including all suggestions, 54 false positives on 34 screens became zero. The prior 60 clean examples also stayed clear.
+
+Across the 153 legacy screens, default target coverage remained 784/829 and coverage including suggestions remained 829/829. One overlapping handle and damaged phone became one phone suggestion covering their combined bounds. All other mask records matched P057. Optional extras changed from 28 to 27. All 540 pasted texts retained the same predictions, with 1,039/1,080 default and 1,064/1,080 including suggestions. The Windows build passed and 112 active Rust tests passed with six ignored. These synthetic regression results cannot predict future false positive rates.
+
+## P059 | New UI layouts and independent checks (2026-12-31)
+
+[P059 benchmark and scoring method](PrivacyBro-P059/README.md) · [Offline comparison](PrivacyBro-P059/index.html)
+
+On the new 100 clean screenshots, the count fell from 63 false positives on 32 screens to eight on six. Default masks fell from 61 to six and low confidence suggestions stayed at two. On 80 development screens the count fell from 53 to zero. The 20 held-out examples changed from ten to eight with six affected screens in both versions. Seven remaining detections were shopping labels and one was a converter heading.
+
+All 313 earlier screenshot mask sets and all 540 pasted-text predictions matched their references. Default coverage was 784/829 screenshot fields and 1,039/1,080 text fields. Including optional suggestions, these counts were 829/829 and 1,064/1,080. See the report for precision and F1 on the combined sample. Warm scan medians were 717 and 675 ms, with median summed scanner and worker working sets of 272.4 and 271.8 MiB. Timing differences include normal run-to-run variation. The Windows development build succeeded. 118 Rust tests passed and six were ignored.
+
+## P060 | Offline contextual features and training data (2026-12-31)
+
+The [data card](PrivacyBro-P060/README.md) covers 5,045 screenshot candidates (243 names) and 887 text candidates (449 names), 5,932 total. The screen training split has 161 positive and 2,665 negative examples. Its challenge subset includes 103 difficult negative candidates from historical errors. None of the active P059 false positives on clean screenshots are available to tune the model. All eight are reserved for testing.
+
+P060 matched all 413 P059 screenshot mask sets and 540 pasted-text predictions. The additional offline extraction pass measured 0.134 ms median and 0.452 ms P95 on 413 screens. It is outside the app execution path. No new whole-app latency or memory comparison was made. Three Rust feature tests and five Python tests passed. No model accuracy or training time is claimed.
+
+## P061 | 2026-12-31 | Local name classifiers
+
+[Six local fits](PrivacyBro-P061/README.md) used 2,826 screenshot and 471 text training rows. LightGBM had the best screenshot F1 (62.86%) but missed one of 45 names. Random Forest led text F1 (61.73%) with 75 of 75 names retained. These are synthetic candidate metrics. The five P060 and three P061 tests passed, pip check found no broken requirements and 32 scanner files matched the P060 snapshot. No new end-to-end OCR run or live filtering.
+
+## P062 | 2026-12-31 | Frozen ensemble evaluation
+
+[P062](PrivacyBro-P062/README.md) tested 100 unique synthetic screenshots. Default false alarms 96 to 60, including suggestions 100 to 64. Both covered 95 of 100 fields. Component-based median estimates 1267.3 to 1277.3 ms and 276.7 to 391.4 MiB. No app deployment.
+
+## P063 | 2027-01-01 | Personal protection
+
+The desktop build succeeded. 123 Rust tests passed and six opt-in tests were ignored. The five new tests cover Windows encryption and persistence, corruption and deletion, matching and UTF-16 positions, optional name behavior, padded image masks and a real OCR pass on a fabricated contact card. All 28 Python tests passed. Headless Edge checked editing, failure handling, deletion, language, compact layouts, capture and the editors. The native WebView2 test explicitly opted into general detection for its historical sample. The P062 batch and complete historical datasets were not rerun. These checks do not measure real-world recall or guarantee detection of every saved value.
+
+## P064 | 2027-01-01 | Personal matching variants
+
+The P064 desktop build succeeded and 128 Rust tests passed with six opt-in tests ignored. A private local replay used 10 synthetic screenshots and 50 texts under one profile. Default screenshot coverage rose from 44/50 to 50/50 fields and positive text coverage from 31/45 to 45/45. All five clean texts stayed unflagged. No unrelated masks occurred. Additional checks included 20 negative texts, nine positive texts, two cross-script probes and 10 clean synthetic screens. This measures a known regression set with limited layouts. It cannot predict accuracy or false positives on unseen material.
+
+## P064 | 2027-01-01 | Profile save correction
+
+Before the correction a stale second editor overwrote the two-address, one-phrase fixture with a one-address, zero-phrase profile. Afterward it saw the new settings, rejected the stale write and retained all entries on reload. 129 Rust tests passed, six ignored. All 28 Python tests and headless editor and capture checks passed. No broader accuracy benchmark was run.
+
+## P064 | 2027-01-01 | Windows editor recovery
+
+The local Windows build passed TypeScript and Vite, the browser UI checks, 28 Python tests and 130 standard Rust tests. Seven Rust tests were ignored by default. Two of the seven passed separately with `node scripts/cargo.mjs test --capture` and `node scripts/cargo.mjs test --recovery`. Five optional checks were not run.
+
+The recovery test closed the controller while retaining the native host. Separate runs terminated only the browser or only the renderer belonging to a disposable test instance with its own WebView2 data folder. Both process exits triggered replacement without restarting the Rust host. Each test checked an editable synthetic screenshot, missing-event timeout, cancellation and retry. No physical capture, personal screenshot or clipboard write was used in those tests. Production restart showed one PrivacyBro process and 12 editor buttons. These checks do not establish the original Windows failure trigger or guarantee recovery of in-memory documents.
